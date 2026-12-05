@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 04 Dec 2026 17:33:22 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 17:36:53 +0000</lastBuildDate>
+<item>
+<title>Messy Exports Are the Real Input Format</title>
+<link>https://aleksarriola-max.github.io/#essay-124</link>
+<guid isPermaLink="false">essay-124</guid>
+<category>AI Systems</category>
+<pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+<description>When I built Tallyhound, I made a decision early that shaped everything else: it reads QuickBooks, Xero, Sage and bank exports exactly as they come out of those systems, without asking anyone to clean them first. That meant handling inconsistent date formats, merged header rows, vendor names typed t</description>
+</item>
 <item>
 <title>A Skeptic Agent Is Worth Its Extra Cost</title>
 <link>https://aleksarriola-max.github.io/#essay-123</link>

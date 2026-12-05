@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 124,
+  "tag": "AI Systems",
+  "date": "December 5, 2026",
+  "title": "Messy Exports Are the Real Input Format",
+  "body": [
+   "When I built Tallyhound, I made a decision early that shaped everything else: it reads QuickBooks, Xero, Sage and bank exports exactly as they come out of those systems, without asking anyone to clean them first. That meant handling inconsistent date formats, merged header rows, vendor names typed three different ways and amounts stored as text. It was the least interesting code in the project and probably the most important.",
+   "A tool that requires clean inputs is a tool that requires someone to prepare them, and that someone is usually the finance staff it was meant to help. If using the audit console means an hour of spreadsheet cleanup first, it will be used once and abandoned. Accepting the messy format moves the burden from the user to the software, which is where it belongs, and it makes adoption a matter of dropping in a file.",
+   "It also matters for correctness. Every time a person reformats data by hand before analysis, they introduce a chance to change it. In audit work, the original export is the evidence. Tallyhound checks every quoted line against the source file, and that check only means something if the source file is the one the accounting system actually produced, not a tidied copy someone edited along the way.",
+   "I think AI engineering discussions spend too much time on models and too little on ingestion. The impressive part of a system is rarely the reasoning step. It is whether the system can take the data people really have, in the shape they really have it, and do something reliable with it. Most AI pilots I have seen fail not at the model but at the first file a real user uploads."
+  ]
+ },
+ {
   "id": 123,
   "tag": "AI Systems",
   "date": "December 4, 2026",
