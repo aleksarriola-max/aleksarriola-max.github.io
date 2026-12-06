@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 125,
+  "tag": "AI Systems",
+  "date": "December 6, 2026",
+  "title": "Idempotency Is the Agent Property Nobody Demos",
+  "body": [
+   "Agent demos show a request going in and a result coming out. What they rarely show is what happens when a step times out halfway and the framework retries it. If that step sent an email, filed a ticket or moved money, a naive retry does it twice. Idempotency, the property that repeating an action produces the same result as doing it once, is invisible when it works and very expensive when it does not.",
+   "I ran into this while building systems with real side effects, from on-chain workflows to tools that touch payment runs. Networks drop connections. Model providers return errors after partially completing a call. An agent loop that resumes from a checkpoint may replay the last tool call because it never received confirmation. None of these failures is rare at scale, and each one turns a single intended action into a duplicate that someone has to unwind by hand.",
+   "The fixes are old ideas from distributed systems. Give every action a unique request key and have the tool refuse to execute the same key twice. Separate deciding to act from acting, so the decision can be retried freely while the action is guarded. Record completed actions in a ledger the agent checks before doing anything with consequences. None of this involves the model at all, which is exactly why it is easy to forget.",
+   "I think idempotency is a good example of why agent engineering is mostly systems engineering. The model decides what should happen, but the surrounding code decides whether it happens once, twice or not at all. Teams that treat agents as clever prompts tend to discover this in production. Teams that treat them as distributed systems with a reasoning component tend to design for it from the beginning."
+  ]
+ },
+ {
   "id": 124,
   "tag": "AI Systems",
   "date": "December 5, 2026",
