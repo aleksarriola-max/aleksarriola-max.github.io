@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 126,
+  "tag": "AI Systems",
+  "date": "December 7, 2026",
+  "title": "Prompts Deserve Diffs Like Any Other Code",
+  "body": [
+   "For a long time I edited prompts the way most people do: in place, in a text box, whenever an output looked wrong. Then I noticed that a small wording change meant to fix one case had quietly broken three others, and I had no record of what the prompt used to say. That was the moment I started treating prompts as source code, with version control, review and the same discipline I would give any function.",
+   "A prompt is a behavioral specification for a component that cannot be unit tested in the usual way. Changing one sentence can shift output format, tone, refusal behavior and accuracy at the same time. Without a diff, there is no way to connect a change in behavior to a change in instructions. With a diff, a regression becomes a question with an answer: which line changed, and which outputs changed with it.",
+   "In practice this means a few simple habits. Prompts live in files, not inline strings scattered through the codebase. Every change is committed with a note on what problem it was meant to fix. A small set of saved inputs gets rerun after each change, and the outputs are compared side by side. It is not elaborate, but it turns prompt editing from guesswork into something closer to engineering.",
+   "The underlying point is that natural language does not exempt a component from software discipline. If anything, it needs more, because its failure modes are subtle and its behavior is harder to predict. The teams I have seen struggle with AI reliability usually have excellent practices for their code and none for their prompts, even though the prompts often carry more of the system’s actual logic."
+  ]
+ },
+ {
   "id": 125,
   "tag": "AI Systems",
   "date": "December 6, 2026",

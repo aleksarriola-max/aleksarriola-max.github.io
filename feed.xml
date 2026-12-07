@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 06 Dec 2026 17:33:49 +0000</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 22:18:28 +0000</lastBuildDate>
+<item>
+<title>Prompts Deserve Diffs Like Any Other Code</title>
+<link>https://aleksarriola-max.github.io/#essay-126</link>
+<guid isPermaLink="false">essay-126</guid>
+<category>AI Systems</category>
+<pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+<description>For a long time I edited prompts the way most people do: in place, in a text box, whenever an output looked wrong. Then I noticed that a small wording change meant to fix one case had quietly broken three others, and I had no record of what the prompt used to say. That was the moment I started treat</description>
+</item>
 <item>
 <title>Idempotency Is the Agent Property Nobody Demos</title>
 <link>https://aleksarriola-max.github.io/#essay-125</link>
