@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 07 Dec 2026 22:18:28 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 21:00:56 +0000</lastBuildDate>
+<item>
+<title>Building a Market Console With No Backend</title>
+<link>https://aleksarriola-max.github.io/#essay-127</link>
+<guid isPermaLink="false">essay-127</guid>
+<category>AI Systems</category>
+<pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+<description>DeepBook Market OS combines spot, margin and prediction markets on Sui into a single console, and it runs entirely on live on-chain data with no backend of its own. That was a deliberate constraint, not a shortcut. Every number on the screen is read directly from the chain, which means there is no p</description>
+</item>
 <item>
 <title>Prompts Deserve Diffs Like Any Other Code</title>
 <link>https://aleksarriola-max.github.io/#essay-126</link>

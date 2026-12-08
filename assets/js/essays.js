@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 127,
+  "tag": "AI Systems",
+  "date": "December 8, 2026",
+  "title": "Building a Market Console With No Backend",
+  "body": [
+   "DeepBook Market OS combines spot, margin and prediction markets on Sui into a single console, and it runs entirely on live on-chain data with no backend of its own. That was a deliberate constraint, not a shortcut. Every number on the screen is read directly from the chain, which means there is no private database that could drift from the truth and no server I have to keep alive for the product to work.",
+   "The constraint forced better design decisions than I expected. Without a backend to precompute aggregates, I had to think carefully about what the console actually needs to show and how to derive it efficiently from public state. Without mock inputs, every edge case in the real markets showed up immediately, including thin order books and stale prices. The product could not look better than the data, which kept it honest.",
+   "It also changes the trust model. A typical trading dashboard asks users to believe that the company behind it is reporting market data faithfully. A client that reads the chain directly lets anyone verify what they see against the same public source. For financial interfaces, that property matters more than polish. The most valuable thing a market tool can offer is confidence that the numbers are not curated.",
+   "I think the no-backend pattern is underrated beyond crypto. Many internal tools carry a database whose only purpose is to cache data that already exists in an authoritative system somewhere else, and that cache becomes a second source of truth that slowly diverges. Reading from the source directly is often slower to build and occasionally slower to run, but it removes an entire category of reconciliation problems before they start."
+  ]
+ },
+ {
   "id": 126,
   "tag": "AI Systems",
   "date": "December 7, 2026",
