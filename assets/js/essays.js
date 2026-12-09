@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 128,
+  "tag": "AI Systems",
+  "date": "December 9, 2026",
+  "title": "Smart Contracts Make You Write Down the Rules You Were Hiding",
+  "body": [
+   "The Adaptive Funding Engine is a scholarship and grant system on Sui where payouts change with performance. Recipients earn bonuses for early delivery, lose value for delays, and unused funds recycle to waitlisted applicants. Writing those rules as Move smart contracts taught me something I had not expected: most funding programs run on rules nobody has written down precisely, and code does not let you leave them vague.",
+   "A human committee can say that delays will be handled case by case. A contract has to specify exactly how much value a recipient loses per day late, when the clock starts, and what happens at the boundary. Every ambiguity becomes a design decision. Several times I realized the fair answer was not obvious, and the discomfort of choosing was a sign that the original program had simply been deferring those decisions to whoever happened to be reviewing.",
+   "The recycling rule was the clearest case. In most grant programs, unspent money sits idle or gets returned at the end of a cycle, while qualified applicants wait. Encoding a path from unused funds to the waitlist forced me to define what unused means, how long to wait before reallocating, and who goes next. Each answer is debatable, but at least it is visible and the same for everyone.",
+   "I think this is the underappreciated value of putting logic into code, whether on a blockchain or not. It makes implicit policy explicit, and explicit policy can be criticized and improved. Opaque discretion feels flexible, but it often hides inconsistency. A rule written precisely may be imperfect, yet it is applied identically to every recipient, and its flaws are there for anyone to read and argue with."
+  ]
+ },
+ {
   "id": 127,
   "tag": "AI Systems",
   "date": "December 8, 2026",
