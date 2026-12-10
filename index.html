@@ -1028,6 +1028,9 @@ input[type=range]{accent-color:var(--coral);width:100%}
             <h3 style="font-size:30px;margin:0;line-height:0.95;text-transform:uppercase">{{ p.title }}</h3>
             <p style="margin:0;font-size:14px;text-wrap:pretty">{{ p.t }}</p>
             <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3"><span class="tag tag-accent">{{ t }}</span></sc-for></div>
+            <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}">
+              <figure style="margin:0;display:flex;flex-direction:column;gap:4px"><video controls preload="none" playsinline muted sc-camel-poster="{{ p.poster }}" sc-camel-src="{{ p.video }}" width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--ink);background:#0d1210"></video><figcaption style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.75">Product tour · filmed on the live app</figcaption></figure>
+            </sc-if>
             <sc-if value="{{ p.notify }}" hint-placeholder-val="{{ false }}">
               <form action="https://formsubmit.co/7de7b36c0758d41cbb9764858b22da3f" method="POST" target="_blank" style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed var(--ink);background:var(--paper)">
                 <label for="notify-tallyhound" style="font-size:13px;text-wrap:pretty">The full version with the AI agents runs on my own computer, so it is only open at times. Leave your email and I'll send you the link when it's on.</label>
