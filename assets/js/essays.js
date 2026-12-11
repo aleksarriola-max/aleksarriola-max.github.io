@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 129,
+  "tag": "AI Systems",
+  "date": "December 11, 2026",
+  "title": "Small Models for Narrow Jobs",
+  "body": [
+   "PitMind and MatchMind both run on IBM Granite models rather than the largest frontier systems available. People sometimes assume that was a budget decision. It was partly that, but mostly it was a fit decision. Each app asks the model to do a narrow, well-specified job: explain a strategy decision from telemetry, or check whether a claim about a match is supported by the evidence. For narrow jobs, a smaller model is often the better engineering choice.",
+   "Smaller models are faster, which matters when an explanation needs to appear alongside live data. They are cheaper to call repeatedly, which matters when a second validation pass doubles the number of calls. And their behavior is easier to constrain, because there is less general capability pulling the output toward creative answers. In a hallucination-sensitive context, a model with fewer ideas of its own can actually be an advantage.",
+   "The trade-off is that small models need more structure around them. They depend on well-shaped inputs, explicit instructions and output formats that leave little room for drift. That structure is work, but it is work I would want to do anyway, because it is what makes a system testable. A large model can hide a sloppy pipeline behind fluent output. A small one exposes it immediately, which helps during development.",
+   "My rule now is to start with the smallest model that can plausibly do the job and only move up when a specific failure demands it. Defaulting to the biggest model treats capability as free, and it rarely is. It costs latency, money and predictability. Choosing the model to match the task, rather than choosing the task to justify the model, has made every project I have shipped simpler to run."
+  ]
+ },
+ {
   "id": 128,
   "tag": "AI Systems",
   "date": "December 9, 2026",
