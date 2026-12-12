@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 130,
+  "tag": "AI Systems",
+  "date": "December 12, 2026",
+  "title": "Fallbacks Should Fail Loudly",
+  "body": [
+   "Most of the AI apps I have deployed have a fallback path for when the model is unavailable, slow or returns something unusable. The question I have learned to ask is not whether a fallback exists, but whether the user can tell when it is active. A fallback that silently substitutes a weaker answer for a stronger one can be worse than an error, because the user keeps trusting output that no longer deserves the same trust.",
+   "The temptation to degrade quietly is strong. A visible failure looks bad in a demo, and a smooth experience feels more professional. But when a system switches from a model-generated explanation to a template, or from live data to a cached snapshot, the meaning of what the user sees has changed. If the interface looks identical, the user has no way to adjust how much weight they give it.",
+   "So I now mark degraded states explicitly. If data is cached, the screen shows when it was last refreshed. If an AI step was skipped, the output says so. If a validation pass could not run, the result is labeled unverified rather than presented as checked. These labels cost almost nothing to build, and they preserve the one thing a system cannot easily rebuild once lost: the user’s ability to calibrate trust.",
+   "I think graceful degradation has been misunderstood as hiding problems. Graceful should mean the system keeps being useful, not that it keeps looking the same. A good fallback lowers its own confidence in public. That honesty is what lets people keep relying on a tool through its bad moments, instead of discovering later that it was guessing while presenting itself as certain. It is a small design habit with an outsized effect on how much people are willing to depend on a tool."
+  ]
+ },
+ {
   "id": 129,
   "tag": "AI Systems",
   "date": "December 11, 2026",
