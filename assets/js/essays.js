@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 131,
+  "tag": "Perspective",
+  "date": "December 13, 2026",
+  "title": "Winning in One Day Was Mostly About What We Left Out",
+  "body": [
+   "Lifeline placed first among forty teams at the Dell and NVIDIA Local AI Hackathon, and it was built end to end in a single day. People ask what the secret was. I think the honest answer is that we spent a surprising amount of the morning deciding what not to build. A one-day deadline does not reward ambition. It rewards a team that agrees early on the smallest version of the idea that still matters.",
+   "We had plenty of ideas that would have made Lifeline more impressive on paper: more data sources, more dashboards, more automation. Each one would have added a place for the system to break during the demo. Instead we focused on one complete loop, from damage data to a ranked queue to a human-approved dispatch plan, running locally on a single workstation. A finished loop beats three half-built features every time.",
+   "The constraint also clarified what the product was for. When you cannot build everything, you are forced to name the one decision the system supports. For Lifeline, that decision was which collapsed structure a rescue team should go to next, and who approves it. Everything we kept served that question. Everything that did not serve it, however interesting, waited for another day that never needed to come.",
+   "I have tried to bring that discipline into longer projects, where it is much harder to hold. With weeks instead of hours, scope expands quietly because there always seems to be time for one more thing. The hackathon taught me to ask, at regular intervals, what the smallest complete version looks like right now, and whether I am building toward it or around it. That single question has saved me more time than any tool I use."
+  ]
+ },
+ {
   "id": 130,
   "tag": "AI Systems",
   "date": "December 12, 2026",

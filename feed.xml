@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 12 Dec 2026 01:59:40 +0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 00:44:52 +0000</lastBuildDate>
+<item>
+<title>Winning in One Day Was Mostly About What We Left Out</title>
+<link>https://aleksarriola-max.github.io/#essay-131</link>
+<guid isPermaLink="false">essay-131</guid>
+<category>Perspective</category>
+<pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+<description>Lifeline placed first among forty teams at the Dell and NVIDIA Local AI Hackathon, and it was built end to end in a single day. People ask what the secret was. I think the honest answer is that we spent a surprising amount of the morning deciding what not to build. A one-day deadline does not reward</description>
+</item>
 <item>
 <title>Fallbacks Should Fail Loudly</title>
 <link>https://aleksarriola-max.github.io/#essay-130</link>
