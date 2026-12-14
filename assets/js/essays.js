@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 132,
+  "tag": "Perspective",
+  "date": "December 14, 2026",
+  "title": "Selling Ice Cream in Winter Taught Me to Question the Premise",
+  "body": [
+   "When I worked on a winter strategy for Far Out Ice Cream, the brief sounded almost like a contradiction. How does an ice cream shop grow during the months when nobody wants ice cream? The obvious answer is to wait for spring. The more useful answer came from questioning what the shop was actually selling. It was not only a cold dessert. It was a place to go, a treat to share, and a brand people liked.",
+   "Once the premise shifted, the options multiplied. Affogatos and warm apple crisp kept the product while changing the temperature. A seasonal flavor calendar gave regulars a reason to come back on a schedule. Holiday gift kits turned the brand into something people could give rather than only consume. Culinary school partnerships and a catering launch plan opened channels that do not depend on foot traffic on a cold afternoon.",
+   "None of these ideas required inventing a new business. They came from treating the slow season as a design problem rather than a weather problem. The constraint was real, but it applied to one way of selling, not to the relationship the shop had built with its customers. Once I separated those two things, winter looked less like a gap in revenue and more like an underused asset.",
+   "I think about that project whenever a situation seems defined by a limitation. The first framing of a problem usually takes the current form of the business as fixed and asks how to survive around the obstacle. The better question is what the business really provides, and whether there is another form of it that the obstacle does not touch. Most constraints are narrower than they first appear."
+  ]
+ },
+ {
   "id": 131,
   "tag": "Perspective",
   "date": "December 13, 2026",
