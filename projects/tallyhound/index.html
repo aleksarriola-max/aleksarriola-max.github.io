@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open-source audit console for accounts payable. Fixed rules and local AI agents propose findings (payments made twice under re-keyed invoice numbers, split orders, unverified bank changes, big payments to brand-new vendors), every quoted line is checked against the source file, a Skeptic agent tries to disprove each one, and a person makes every decision. Reads QuickBooks, Xero, Sage and bank exports as they come; a payment gate holds or releases each line of a run before money leaves.">
+  <title>Tallyhound | Aleks Arriola</title>
+  <link rel="stylesheet" href="/projects/project.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Portfolio"><a href="/#coding">← Coding Projects</a></nav>
+    <header>
+      <p class="kicker">Agentic AI × audit · Open source</p>
+      <h1>Tallyhound</h1>
+      <p class="intro">Open-source audit console for accounts payable. Fixed rules and local AI agents propose findings (payments made twice under re-keyed invoice numbers, split orders, unverified bank changes, big payments to brand-new vendors), every quoted line is checked against the source file, a Skeptic agent tries to disprove each one, and a person makes every decision. Reads QuickBooks, Xero, Sage and bank exports as they come; a payment gate holds or releases each line of a run before money leaves.</p>
+      <ul class="tags" aria-label="Technologies and topics"><li>Python</li><li>Streamlit</li><li>Local AI (Ollama)</li><li>Audit &amp; Controls</li></ul>
+      <div class="actions"><a class="action" href="https://tallyhound-kfzkutbxmxdsrynlmppoll.streamlit.app/">Try the free demo ↗</a><a class="action" href="https://github.com/aleksarriola-max/Tallyhound">Code ↗</a></div>
+    </header>
+    <section id="tour" aria-labelledby="tour-heading">
+      <h2 id="tour-heading">Video tour</h2>
+      <video controls playsinline preload="metadata" poster="/assets/videos/projects/tallyhound-poster.jpg" aria-label="Tallyhound video tour"><source src="/assets/videos/projects/tallyhound.mp4" type="video/mp4"></video>
+<p><a href="/assets/videos/projects/tallyhound.mp4">Open the MP4 directly</a></p>
+    </section>
+    <section aria-labelledby="walkthrough">
+      <h2 id="walkthrough">How it works</h2>
+      <ol><li>Import accounts-payable exports and run the audit against the uploaded records.</li><li>Review flagged payments alongside the source rows and the Skeptic agent’s objections.</li><li>Use the payment gate to record a human hold or release decision.</li></ol>
+    </section>
+  </main>
+</body>
+</html>

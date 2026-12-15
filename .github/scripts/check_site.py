@@ -3,18 +3,23 @@
 Catches the classes of bug that shipped before: a Download button pointing at a
 missing .xlsx, and a github.com/YOUR-HANDLE placeholder."""
 import re, os, glob, sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 errors=[]
-html=sorted(glob.glob('*.html'))
+html=sorted(glob.glob('*.html') + glob.glob('projects/**/index.html', recursive=True))
 for f in html:
     c=open(f,encoding='utf-8').read()
     # 1) local file references must exist
-    for m in re.finditer(r'(?:href|src)="([^"]+)"', c):
+    for m in re.finditer(r'(?:href|src|poster)="([^"]+)"', c):
         u=m.group(1)
         if u.startswith(('http://','https://','//','#','mailto:','tel:','javascript:','data:')) or u.strip()=='' or '{{' in u:
             continue
-        path=u.split('#')[0].split('?')[0]
-        if path and not os.path.exists(path):
+        path = unquote(urlsplit(u).path)
+        target = Path(path.lstrip('/')) if path.startswith('/') else Path(f).parent / path
+        if target.is_dir():
+            target /= 'index.html'
+        if not target.is_file():
             errors.append(f"{f}: broken link -> {u}  (file not found)")
     # 2) obvious placeholders that must never ship
     for pat in ['YOUR-HANDLE','yourusername','your-handle','REPLACE_ME','REPLACEME','lorem ipsum','TODO:','FIXME','your-email@','placeholder.com','example-user']:
@@ -25,7 +30,7 @@ for f in html:
 data='assets/js/portfolio-data.js'
 if os.path.exists(data):
     d=open(data,encoding='utf-8').read()
-    for m in re.finditer(r"['\"]([\w./-]+\.(?:pdf|docx|xlsx|jpg|jpeg|png|webp|svg|gif))['\"]", d):
+    for m in re.finditer(r"['\"]([\w./-]+\.(?:pdf|docx|xlsx|jpg|jpeg|png|webp|svg|gif|mp4|webm))['\"]", d):
         u=m.group(1)
         if not u.startswith(('http','//')) and not os.path.exists(u):
             errors.append(f"{data}: broken link -> {u}  (file not found)")

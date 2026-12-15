@@ -71,6 +71,19 @@ body.constellation-on button[sc-camel-on-click*="propose"] { transition: transfo
 body.constellation-on button[sc-camel-on-click*="propose"]:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -6px rgba(146,172,155,0.45); }
 body.constellation-on button[sc-camel-on-click*="propose"]:active { transform: translateY(0); box-shadow: none; }
 </style>
+<style>
+#coding-projects .coding-project { color: var(--ink); }
+#coding-projects .coding-project .project-title { color: inherit; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .15em; }
+#coding-projects .project-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+#coding-projects .project-actions a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
+#coding-projects .coding-project a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+body.constellation-on #coding-projects .coding-project { background: #17241e !important; color: #eef4e7; border-color: #96ae9d !important; }
+body.constellation-on #coding-projects .coding-project .tag,
+body.constellation-on #coding-projects .coding-project .btn-ghost,
+body.constellation-on #coding-projects .coding-project dt,
+body.constellation-on #coding-projects .coding-project > div:first-of-type { color: inherit !important; }
+body.constellation-on #coding-projects .coding-project form { background: #eef4e7 !important; color: #17241e; }
+</style>
 </head>
 <body>
 <noscript>
@@ -987,7 +1000,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
 </sc-if>
 
 <sc-if value="{{ isCoding }}" hint-placeholder-val="{{ false }}">
-  <section data-screen-label="Coding" style="padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px)">
+  <section data-screen-label="Coding" id="coding-projects" style="padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px)">
     <div style="max-width:1160px;margin:0 auto">
       <div data-reveal="1" style="margin-bottom:28px"><div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Engineering &amp; Tech</div><h1 data-letters="1" style="font-size:clamp(48px,6vw,88px);margin:0;text-transform:uppercase;line-height:0.9">Coding Projects</h1></div>
       <div data-reveal="1" data-choreo="scanner" style="background:var(--ink);color:var(--paper);margin-bottom:40px;box-shadow:10px 10px 0 var(--coral)">
@@ -1004,12 +1017,12 @@ input[type=range]{accent-color:var(--coral);width:100%}
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:36px"><sc-for list="{{ codingChips }}" as="c" hint-placeholder-count="6"><button class="btn" sc-camel-on-click="{{ c.go }}" style="background:{{ c.bg }};color:{{ c.fg }};border-color:{{ c.bd }}">{{ c.label }}</button></sc-for></div>
       <sc-if value="{{ showLifeline }}" hint-placeholder-val="{{ true }}">
-      <article data-reveal="1" class="blueprint" style="padding:clamp(22px,3vw,36px);margin-bottom:36px;display:flex;flex-direction:column;gap:18px;background:var(--butter);border-color:var(--ink);box-shadow:10px 10px 0 var(--ink)">
+      <article class="blueprint coding-project" style="padding:clamp(22px,3vw,36px);margin-bottom:36px;display:flex;flex-direction:column;gap:18px;background:var(--butter);border-color:var(--ink);box-shadow:10px 10px 0 var(--ink)">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink)"><span>1st Place Local AI Hackathon — Dell &amp; NVIDIA · Team project</span><span>Mission specs</span></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px">
           <div style="display:flex;flex-direction:column;gap:12px">
-            <h2 style="font-size:clamp(36px,4vw,54px);margin:0;line-height:0.95;text-transform:uppercase">Lifeline — from orbit to heartbeat</h2>
+            <h2 style="font-size:clamp(36px,4vw,54px);margin:0;line-height:0.95;text-transform:uppercase"><a class="project-title" href="projects/lifeline/">Lifeline — from orbit to heartbeat</a></h2>
             <p style="margin:0;text-wrap:pretty">Lifeline is a human-in-the-loop triage and dispatch system for post-earthquake search and rescue, engineered end-to-end in a single day and placed first among 40 competing teams. It fuses Copernicus EMS structural damage grading with Maxar pre/post-event satellite imagery into a probabilistic survivor-likelihood score for every collapsed structure in the affected area, continuously re-weighted as new life-sign telemetry comes in. A constrained vehicle-routing layer built on Google OR-Tools converts that ranking into optimized multi-team dispatch plans, which a human commander reviews and authorizes over a live Telegram command channel.</p>
             <p style="margin:0;text-wrap:pretty">The entire reasoning stack runs as local inference on a single Dell Pro Max workstation — no external API calls, no cloud dependency — and is engineered to communicate its own epistemic limits: every ranking is surfaced as a decision aid rather than a verdict, and the system is explicit about which inputs are live sensor data versus simulated for the demo.</p>
           </div>
@@ -1019,20 +1032,21 @@ input[type=range]{accent-color:var(--coral);width:100%}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
           <sc-for list="{{ gallery }}" as="im" hint-placeholder-count="5"><a href="{{ im.src }}" target="_blank" class="duotone" style="display:block;aspect-ratio:4/3;background:var(--color-neutral-300)"><img sc-camel-src="{{ im.src }}" alt="{{ im.alt }}" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"></a></sc-for>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary" data-case="lifeline" sc-camel-on-click="{{ goLifelineCase }}">Read the full case study →</button><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=dO4nQzA0oh4" target="_blank" style="text-decoration:none">Watch the demo ↗</a><a class="btn btn-ghost" href="https://github.com/SGGmilagro/lifeline" target="_blank" style="text-decoration:none">View team repo ↗</a></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary" data-case="lifeline" sc-camel-on-click="{{ goLifelineCase }}">Read the full case study →</button><a class="btn btn-ghost" href="projects/lifeline/#tour" style="text-decoration:none">Watch the video tour →</a><a class="btn btn-ghost" href="https://github.com/SGGmilagro/lifeline" target="_blank" style="text-decoration:none">View team repo ↗</a></div>
       </article>
       </sc-if>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px">
         <sc-for list="{{ codingList }}" as="p" hint-placeholder-count="6">
-          <article data-reveal="1" data-key="{{ p.title }}" class="blueprint" style="padding:24px;display:flex;flex-direction:column;gap:12px;background:{{ p.c }};border-color:var(--ink);box-shadow:6px 6px 0 var(--ink);transition:box-shadow .25s" data-tilt="1" style-hover="box-shadow:12px 12px 0 var(--ink)">
+          <article data-key="{{ p.title }}" class="blueprint coding-project" style="padding:24px;display:flex;flex-direction:column;gap:12px;background:{{ p.c }};border-color:var(--ink);box-shadow:6px 6px 0 var(--ink);transition:box-shadow .25s" data-tilt="1" style-hover="box-shadow:12px 12px 0 var(--ink)">
             <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
             <div style="padding-bottom:10px;border-bottom:1px dashed var(--ink);font-size:11px;letter-spacing:0.14em;text-transform:uppercase">Term sheet · No. {{ p.n }}</div><span data-stamp="1" style="position:absolute;top:14px;right:16px;z-index:2;transform:rotate(-8deg);border:2px solid var(--ink);padding:3px 10px;font-family:var(--font-heading);font-weight:400;font-size:15px;letter-spacing:0.12em;text-transform:uppercase;background:var(--coral);color:var(--ink)">{{ p.stamp }}</span><span style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase">{{ p.kicker }}</span>
-            <h3 style="font-size:30px;margin:0;line-height:0.95;text-transform:uppercase">{{ p.title }}</h3>
+            <h3 style="font-size:30px;margin:0;line-height:0.95;text-transform:uppercase"><a class="project-title" href="{{ p.detailUrl }}">{{ p.title }}</a></h3>
             <p style="margin:0;font-size:14px;text-wrap:pretty">{{ p.t }}</p>
             <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3"><span class="tag tag-accent">{{ t }}</span></sc-for></div>
-            <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}">
-              <figure style="margin:0;display:flex;flex-direction:column;gap:4px"><video controls preload="none" playsinline muted sc-camel-poster="{{ p.poster }}" sc-camel-src="{{ p.video }}" width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--ink);background:#0d1210"></video><figcaption style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.75">Product tour · filmed on the live app</figcaption></figure>
-            </sc-if>
+            <div class="project-actions">
+              <a href="{{ p.detailUrl }}">Project details →</a>
+              <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}"><a href="{{ p.tourUrl }}">Watch the video tour →</a></sc-if>
+            </div>
             <sc-if value="{{ p.notify }}" hint-placeholder-val="{{ false }}">
               <form action="https://formsubmit.co/7de7b36c0758d41cbb9764858b22da3f" method="POST" target="_blank" style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed var(--ink);background:var(--paper)">
                 <label for="notify-tallyhound" style="font-size:13px;text-wrap:pretty">The full version with the AI agents runs on my own computer, so it is only open at times. Leave your email and I'll send you the link when it's on.</label>
@@ -1734,7 +1748,7 @@ class Component extends DCLogic {
     D.marketing = D.marketing.map(c => ({ ...c, fig: this.FIGS[c.title] || null }));
     D.roles = D.roles.map(r => ({ ...r, metric: this.METRICS[r.org] || null }));
     D.financeFlagships = D.financeFlagships.map(f => ({ ...f, stats: f.stats.map(x => { const m = String(x.v).match(/^(\d+)(.*)$/); return { ...x, num: m ? +m[1] : x.v, suf: m ? m[2] : '' }; }) }));
-    D.featured = D.featured.map((p, i) => ({ ...p, c: ['var(--mint)', 'var(--lilac)', 'var(--sky)'][i % 3], stamp: ['Most innovative', 'Live', 'Verified'][i] }));
+    D.featured = D.featured.map((p, i) => ({ ...p, detailUrl: 'projects/' + p.slug + '/', tourUrl: 'projects/' + p.slug + '/#tour', c: ['var(--mint)', 'var(--lilac)', 'var(--sky)'][i % 3], stamp: ['Most innovative', 'Live', 'Verified'][i] }));
     const P = this.PAL;
     D.cases = D.cases.map(c => ({ ...c, s: c.s.map((x, i) => ({ ...x, n: String(i + 1).padStart(2, '0') })) }));
     const { wacc, g, page } = this.state, w = wacc / 100, gg = g / 100;
