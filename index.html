@@ -1748,7 +1748,7 @@ class Component extends DCLogic {
     D.marketing = D.marketing.map(c => ({ ...c, fig: this.FIGS[c.title] || null }));
     D.roles = D.roles.map(r => ({ ...r, metric: this.METRICS[r.org] || null }));
     D.financeFlagships = D.financeFlagships.map(f => ({ ...f, stats: f.stats.map(x => { const m = String(x.v).match(/^(\d+)(.*)$/); return { ...x, num: m ? +m[1] : x.v, suf: m ? m[2] : '' }; }) }));
-    D.featured = D.featured.map((p, i) => ({ ...p, detailUrl: 'projects/' + p.slug + '/', tourUrl: 'projects/' + p.slug + '/#tour', c: ['var(--mint)', 'var(--lilac)', 'var(--sky)'][i % 3], stamp: ['Most innovative', 'Live', 'Verified'][i] }));
+    D.featured = D.featured.map((p, i) => ({ ...p, c: ['var(--mint)', 'var(--lilac)', 'var(--sky)'][i % 3], stamp: ['Most innovative', 'Live', 'Verified'][i] }));
     const P = this.PAL;
     D.cases = D.cases.map(c => ({ ...c, s: c.s.map((x, i) => ({ ...x, n: String(i + 1).padStart(2, '0') })) }));
     const { wacc, g, page } = this.state, w = wacc / 100, gg = g / 100;
@@ -1766,7 +1766,7 @@ class Component extends DCLogic {
     const pages = [['home', 'Home'], ['cases', 'Case Studies'], ['coding', 'Coding'], ['client', 'Client Work'], ['finance', 'Finance'], ['experience', 'Experience'], ['writing', 'Writing'], ['certs', 'Certifications'], ['recs', 'Recommendations']];
     const nav = pages.map(([id, label], i) => { const on = id === page; return { label, n: String(i).padStart(2, '0'), go: this.nav(id), bg: on ? this.PAL[i % 5] : 'transparent', fg: on ? 'var(--ink)' : (this.state.narrow ? 'var(--paper)' : 'var(--paper)'), nc: on ? 'var(--ink)' : this.PAL[i % 5], bd: on ? 'var(--paper)' : 'transparent' }; });
     const cf = this.state.cf;
-    const codingList = (cf === 'All' ? D.coding : D.coding.filter(p => p.cats.includes(cf))).map((p, i) => ({ ...p, c: ['var(--mint)', 'var(--sky)', 'var(--lilac)', 'var(--butter)'][i % 4], n: String(i + 2).padStart(2, '0'), stamp: p.cats.includes('Award Winners') ? 'Award' : p.cats.includes('Live Apps') ? 'Live' : 'Shipped' }));
+    const codingList = (cf === 'All' ? D.coding : D.coding.filter(p => p.cats.includes(cf))).map((p, i) => ({ ...p, detailUrl: 'projects/' + p.slug + '/', tourUrl: 'projects/' + p.slug + '/#tour', c: ['var(--mint)', 'var(--sky)', 'var(--lilac)', 'var(--butter)'][i % 4], n: String(i + 2).padStart(2, '0'), stamp: p.cats.includes('Award Winners') ? 'Award' : p.cats.includes('Live Apps') ? 'Live' : 'Shipped' }));
     const st = this.state, OK = 'oklch(0.74 0.1 160)', FL = 'oklch(0.63 0.15 28)';
     const prof = this.PROFILES[st.co];
     const lights = this.MODELS.map((name, i) => { const f = prof.f[i]; return { name, c: [OK, 'var(--coral)', FL, 'transparent'][f], o: f === 3 ? '1px dashed var(--paper)' : 'none' }; });
