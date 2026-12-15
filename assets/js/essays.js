@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 133,
+  "tag": "Perspective",
+  "date": "December 15, 2026",
+  "title": "A Loyalty Program Is Only as Good as Its Neighbors",
+  "body": [
+   "For Kaktus Somabay, a luxury resort on Egypt’s Red Sea coast, I designed a guest experience and loyalty strategy. I expected most of the work to be about points, tiers and rewards. Instead, the part that mattered most was the local partnership ecosystem around the resort. A loyalty program that only rewards guests with more of the same resort feels like a discount. One that connects them to the place feels like a reason to return.",
+   "Guests rarely remember a resort for its room upgrade. They remember the dive, the dinner in town, the guide who knew the coast. Most of those experiences sit outside the hotel’s walls and outside its direct control. Building partnerships with local operators let the loyalty program reward guests with access the resort could not provide alone, while sending business to the surrounding community that makes the destination worth visiting.",
+   "This changed how I think about competitive advantage in hospitality. A rival resort can copy a points structure in a week. It cannot easily copy a web of relationships with the best local operators, built on trust and repeat business. The boutique retail concept and wellness programming followed the same logic, drawing on the place rather than on generic luxury amenities that any property could install.",
+   "The broader lesson I took is that loyalty is rarely built by a single company acting alone. People are loyal to experiences, and experiences usually involve several parties. Designing a program around the whole ecosystem is harder to coordinate, but it produces something competitors struggle to replicate. I now look for that pattern in any strategy problem: where does the real value sit, and who else is already providing part of it?"
+  ]
+ },
+ {
   "id": 132,
   "tag": "Perspective",
   "date": "December 14, 2026",
