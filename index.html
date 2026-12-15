@@ -75,15 +75,68 @@ body.constellation-on button[sc-camel-on-click*="propose"]:active { transform: t
 #coding-projects .coding-project { color: var(--ink); }
 #coding-projects .coding-project .project-title { color: inherit; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .15em; }
 #coding-projects .project-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
-#coding-projects .project-actions a { color: inherit; font-weight: 700; text-underline-offset: .2em; }
-#coding-projects .coding-project a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#coding-projects .project-actions a,
+#coding-projects .project-actions button { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+#coding-projects .project-actions button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; cursor: pointer; }
+#coding-projects [data-expand-tour][aria-expanded="false"] .tour-shrink,
+#coding-projects [data-expand-tour][aria-expanded="true"] .tour-expand { display: none; }
+#coding-projects .project-player { width: min(100%, 28rem); }
+@media (max-width: 600px) { #coding-projects .project-player { width: min(90%, 18rem); } }
+#coding-projects .coding-project:has([data-expand-tour][aria-expanded="true"]) { grid-column: 1 / -1; }
+#coding-projects .coding-project:has([data-expand-tour][aria-expanded="true"]) .project-player { width: min(100%, 60rem); }
+#coding-projects .project-player video,
+#coding-projects .project-player iframe,
+#coding-projects .project-player button { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #66776f; border-radius: 6px; background: #0d1210; }
+#coding-projects .project-player video { object-fit: contain; }
+#coding-projects .project-player button { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
+#coding-projects .project-player button[hidden] { display: none; }
+#coding-projects .project-player button img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#coding-projects .project-player button span { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; background: rgb(0 0 0 / 45%); font-size: 1.15rem; font-weight: 700; }
+#coding-projects .project-player :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#coding-projects .coding-project a:focus-visible,
+#coding-projects .coding-project button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 body.constellation-on #coding-projects .coding-project { background: #17241e !important; color: #eef4e7; border-color: #96ae9d !important; }
-body.constellation-on #coding-projects .coding-project .tag,
+body.constellation-on #coding-projects .coding-project .tag { background: #23372d !important; color: #eef4e7 !important; border-color: #869e8e !important; }
 body.constellation-on #coding-projects .coding-project .btn-ghost,
 body.constellation-on #coding-projects .coding-project dt,
 body.constellation-on #coding-projects .coding-project > div:first-of-type { color: inherit !important; }
 body.constellation-on #coding-projects .coding-project form { background: #eef4e7 !important; color: #17241e; }
 </style>
+<script>
+document.addEventListener('click', event => {
+  const trigger = event.target.closest?.('#coding-projects [data-play-tour], #coding-projects [data-expand-tour]');
+  if (!trigger || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const player = trigger.closest('.coding-project').querySelector('.project-player');
+  if (trigger.hasAttribute('data-expand-tour')) {
+    trigger.setAttribute('aria-expanded', String(trigger.getAttribute('aria-expanded') !== 'true'));
+    trigger.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  const video = player?.querySelector('video');
+  if (video?.getAttribute('src')) {
+    event.preventDefault();
+    video.focus({ preventScroll: true });
+    video.play().catch(() => {});
+    return;
+  }
+  const poster = player?.querySelector('button[data-play-tour]');
+  if (!poster) return;
+  event.preventDefault();
+  const existingFrame = player.querySelector('iframe');
+  if (existingFrame) {
+    existingFrame.focus();
+    return;
+  }
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube-nocookie.com/embed/dO4nQzA0oh4?autoplay=1&playsinline=1';
+  frame.title = 'Lifeline hackathon demo';
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  poster.hidden = true;
+  player.append(frame);
+  frame.focus();
+});
+</script>
 </head>
 <body>
 <noscript>
@@ -1032,7 +1085,11 @@ input[type=range]{accent-color:var(--coral);width:100%}
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
           <sc-for list="{{ gallery }}" as="im" hint-placeholder-count="5"><a href="{{ im.src }}" target="_blank" class="duotone" style="display:block;aspect-ratio:4/3;background:var(--color-neutral-300)"><img sc-camel-src="{{ im.src }}" alt="{{ im.alt }}" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"></a></sc-for>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary" data-case="lifeline" sc-camel-on-click="{{ goLifelineCase }}">Read the full case study →</button><a class="btn btn-ghost" href="projects/lifeline/#tour" style="text-decoration:none">Watch the video tour →</a><a class="btn btn-ghost" href="https://github.com/SGGmilagro/lifeline" target="_blank" style="text-decoration:none">View team repo ↗</a></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-secondary" data-case="lifeline" sc-camel-on-click="{{ goLifelineCase }}">Read the full case study →</button><a class="btn btn-ghost" href="projects/lifeline/#tour" data-play-tour="true" style="text-decoration:none">Watch the video tour ↓</a><a class="btn btn-ghost" href="https://github.com/SGGmilagro/lifeline" target="_blank" style="text-decoration:none">View team repo ↗</a></div>
+        <div class="project-actions"><button type="button" data-expand-tour="true" aria-expanded="false"><span class="tour-expand">Expand video</span><span class="tour-shrink">Shrink video</span></button></div>
+        <div class="project-player">
+          <button type="button" data-play-tour="true" aria-label="Play Lifeline video tour"><img src="images/lifeline-team-3.jpg" alt="" loading="lazy"><span>▶ Play demo</span></button>
+        </div>
       </article>
       </sc-if>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px">
@@ -1045,8 +1102,13 @@ input[type=range]{accent-color:var(--coral);width:100%}
             <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3"><span class="tag tag-accent">{{ t }}</span></sc-for></div>
             <div class="project-actions">
               <a href="{{ p.detailUrl }}">Project details →</a>
-              <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}"><a href="{{ p.tourUrl }}">Watch the video tour →</a></sc-if>
+              <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}"><a href="{{ p.tourUrl }}" data-play-tour="true">Watch the video tour ↓</a><button type="button" data-expand-tour="true" aria-expanded="false"><span class="tour-expand">Expand video</span><span class="tour-shrink">Shrink video</span></button></sc-if>
             </div>
+            <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}">
+              <div class="project-player">
+                <video controls="controls" sc-camel-plays-inline="{{ true }}" preload="none" src="{{ p.video }}" poster="{{ p.poster }}" aria-label="{{ p.title }}"></video>
+              </div>
+            </sc-if>
             <sc-if value="{{ p.notify }}" hint-placeholder-val="{{ false }}">
               <form action="https://formsubmit.co/7de7b36c0758d41cbb9764858b22da3f" method="POST" target="_blank" style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px dashed var(--ink);background:var(--paper)">
                 <label for="notify-tallyhound" style="font-size:13px;text-wrap:pretty">The full version with the AI agents runs on my own computer, so it is only open at times. Leave your email and I'll send you the link when it's on.</label>
