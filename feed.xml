@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 15 Dec 2026 05:55:09 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 03:59:52 +0000</lastBuildDate>
+<item>
+<title>Personas Are Hypotheses, Not Characters</title>
+<link>https://aleksarriola-max.github.io/#essay-134</link>
+<guid isPermaLink="false">essay-134</guid>
+<category>Perspective</category>
+<pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+<description>Part of the US market entry strategy I built for Explurger, a gamified travel-social app, was customer persona mapping. Personas have a reputation problem. Too often they become fictional characters with names, hobbies and stock photos, admired in a slide deck and never tested. I tried to treat them</description>
+</item>
 <item>
 <title>A Loyalty Program Is Only as Good as Its Neighbors</title>
 <link>https://aleksarriola-max.github.io/#essay-133</link>

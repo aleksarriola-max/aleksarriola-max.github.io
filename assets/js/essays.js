@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 134,
+  "tag": "Perspective",
+  "date": "December 16, 2026",
+  "title": "Personas Are Hypotheses, Not Characters",
+  "body": [
+   "Part of the US market entry strategy I built for Explurger, a gamified travel-social app, was customer persona mapping. Personas have a reputation problem. Too often they become fictional characters with names, hobbies and stock photos, admired in a slide deck and never tested. I tried to treat them differently, as a set of hypotheses about who would adopt the app first and why, each one specific enough to be proven wrong.",
+   "A useful persona states a belief that can fail. Instead of describing a traveler who loves adventure, I tried to describe a behavior: someone who already posts trips publicly and would respond to rewards for doing so. That framing connects directly to the conversion funnel. If the persona is right, certain channels and messages should outperform others. If they do not, the persona needs revision, not more decoration.",
+   "This mattered especially for the three-phase launch roadmap. Each phase assumed a particular group would carry adoption forward to the next. If the early group was misidentified, every later phase would rest on a broken assumption. Treating personas as hypotheses meant building in early signals that could confirm or challenge them before the larger investments in later phases were committed. A roadmap built on untested personas is really a sequence of bets placed all at once, with no chance to learn between them.",
+   "I have come to see this as a general habit worth keeping. Any time a strategy rests on a description of people, the description should be held loosely and tested quickly. Characters are comfortable because they cannot be wrong. Hypotheses are uncomfortable because they can. The discomfort is the point, since it is the only way a plan learns anything from the market it is trying to enter."
+  ]
+ },
+ {
   "id": 133,
   "tag": "Perspective",
   "date": "December 15, 2026",
