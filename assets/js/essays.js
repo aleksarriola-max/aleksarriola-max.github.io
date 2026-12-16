@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 135,
+  "tag": "Perspective",
+  "date": "December 16, 2026",
+  "title": "The Mid-Sized Voice Usually Moves More People",
+  "body": [
+   "In my research on the GLP-1 weight-loss medication market, one finding kept surprising people who read it: mid-sized creators outperformed headline influencers in conversion. The largest accounts generated reach and attention, but the creators with moderate audiences and closer relationships with their followers moved more people to act. Reach and influence turned out to be different quantities, and the difference was large enough to change where a marketer should spend.",
+   "The reason seems to be trust density. A creator with a few hundred thousand engaged followers often speaks to a community that knows them, asks questions and expects honest answers. A massive account speaks to a crowd. When the topic is personal, as health decisions are, people weigh advice from someone who feels like a peer more heavily than advice from someone who feels like a broadcast. The Priority Map and Virality Map made this visible.",
+   "I have noticed the same pattern outside marketing, including in my own career. The people who have shaped my decisions most were rarely the most famous voices in finance or AI. They were practitioners with moderate followings who explained their reasoning, answered questions and were specific about what they had actually done. Their audiences were smaller, but their advice was easier to trust and much easier to act on.",
+   "So I try to optimize for that kind of influence in my own work. Publishing essays and maintaining projects in public is not about reaching the largest audience possible. It is about being useful and credible to the people who are working on similar problems. A small group that trusts your reasoning is worth more than a large one that has merely seen your name, in marketing and in building a career."
+  ]
+ },
+ {
   "id": 134,
   "tag": "Perspective",
   "date": "December 16, 2026",
