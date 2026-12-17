@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 136,
+  "tag": "Perspective",
+  "date": "December 17, 2026",
+  "title": "A Headline Metric Hides the Work That Earned It",
+  "body": [
+   "On my portfolio, my internship at The 1525 is summarized by a single figure: four hundred times analyst throughput. It is a striking number, and it is accurate as a headline. But I have learned to be careful with headline metrics, including my own, because a single number compresses away almost everything that made it possible. Most of the real work behind that figure was understanding a process well enough to know which parts could be automated safely.",
+   "Automation gains of that scale do not come from clever code alone. They come from mapping how analysts actually spend their time, finding the steps that are repetitive and rule-based, and separating them from the steps that need judgment. Getting that separation wrong produces a tool that is fast and wrong. Getting it right means the automated parts free people to spend more time on the parts that only they can do.",
+   "That is also why I value the recommendation from Jason Sizer more than the metric. He described my ability to work through ambiguity and deliver polished work without constant supervision. That description is about process, not output. A throughput figure tells you what happened once. A description of how someone works tells you whether it is likely to happen again in a different setting with different problems.",
+   "When I read other people’s portfolios now, I look past headline numbers to the reasoning around them. What was the baseline? What did the person decide not to automate? What did they have to learn about the work first? Those answers say much more about capability than any multiplier. I try to hold my own work to the same standard, and to treat a big number as an invitation to explain, not a substitute for it."
+  ]
+ },
+ {
   "id": 135,
   "tag": "Perspective",
   "date": "December 16, 2026",
