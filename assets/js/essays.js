@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 137,
+  "tag": "Perspective",
+  "date": "December 18, 2026",
+  "title": "What I Noticed Across Fifteen Different Firms",
+  "body": [
+   "Over forty-two Forage simulations, I worked through tasks modeled on more than fifteen firms, from Goldman Sachs and J.P. Morgan to Lloyds, Standard Chartered, Fidelity International and BCG. Each simulation was short, and none of them made me an expert in that firm. But doing so many in sequence revealed patterns that a single internship would probably not show me, because I could compare how different institutions frame similar problems.",
+   "The most consistent pattern was how much the work centered on communication rather than calculation. Whether the task was a credit memo, a client email or a market summary, the analysis was usually the shorter part. The longer part was deciding what the reader needed, in what order, and how much detail they could absorb. Banks, consultancies and asset managers all seemed to value the same thing: conclusions stated clearly before the supporting evidence.",
+   "The differences were instructive too. Risk-focused tasks emphasized what could go wrong and how to measure it. Advisory tasks emphasized what a client wanted to achieve. Consulting tasks emphasized structuring an ambiguous problem before solving it. Moving between them taught me that the same financial facts can support very different conclusions depending on the question being asked, and that knowing the question is half of the job.",
+   "I would not claim that simulations replace real experience. They are compressed and idealized by design. But as a way to survey an industry before committing to one corner of it, they were valuable. They helped me see which kinds of problems I enjoyed thinking about, and they gave me a vocabulary for talking to people across finance that I would otherwise have built much more slowly. That breadth now helps me decide where depth is worth pursuing."
+  ]
+ },
+ {
   "id": 136,
   "tag": "Perspective",
   "date": "December 17, 2026",
