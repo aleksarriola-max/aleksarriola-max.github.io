@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 138,
+  "tag": "Perspective",
+  "date": "December 19, 2026",
+  "title": "What I Want to Have Shipped Before I Graduate",
+  "body": [
+   "I graduate from Hult with a BBA in May 2027, and I have started thinking about the time between now and then as a portfolio window rather than a countdown. The question I ask is not what courses I will finish, but what will exist in public by that date that did not exist before. Coursework matters, but it is mostly invisible to anyone outside the classroom. Shipped work is visible, testable and easy to evaluate.",
+   "I do not mean a long list of new projects. I already maintain several live apps, and the hidden cost of maintenance is real. The goal is depth over count: projects that are more reliable, better documented and closer to how professionals would actually use them. Tallyhound being open source is part of that. A tool other people can read, run and criticize is worth more than another demo only I understand.",
+   "I also want the writing to keep compounding. These essays started as a way to think in public, and over time they have become a record of how my thinking has changed. By graduation, I would like that record to show a clear arc from learning the tools of finance and AI to forming independent judgments about how they should be combined. That arc is harder to fake than any single credential.",
+   "Setting goals this way has changed how I spend weeks. When a choice comes up between a new certificate and improving something already live, I tend to choose the improvement. When I am tempted to start something fresh, I ask whether finishing something existing would matter more. Graduation is a fixed date, and treating it as a deadline for useful, public work has made the time ahead feel concrete."
+  ]
+ },
+ {
   "id": 137,
   "tag": "Perspective",
   "date": "December 18, 2026",
