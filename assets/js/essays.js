@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 139,
+  "tag": "Perspective",
+  "date": "December 20, 2026",
+  "title": "My Marketing Classes Made My Finance Tools Usable",
+  "body": [
+   "I study finance and marketing together, and for a while I treated them as separate tracks: one for building analysis, the other for client strategy work. The more tools I built, the more I realized the marketing side was quietly improving the finance side. Knowing how to model a company is one skill. Knowing how to make someone want to use that model, and understand what it is telling them, is a different one.",
+   "The clearest example is how I present output. The Red-Flag Scanner produces a composite score, but the earnings-quality risk card exists because a number alone does not tell a reader what to do. The valuation kit produces a report and a slide deck because different audiences absorb information in different formats. Those decisions came from thinking about audience and message, which is what marketing coursework trains you to do first.",
+   "Marketing also taught me to respect the first few seconds of attention. A finance tool that requires reading documentation before it shows anything useful loses most potential users immediately. Leading with a clear result, then letting interested readers drill into the method, is the same structure as a good landing page. I resisted that idea at first because it felt like simplifying, but it turned out to be about prioritizing.",
+   "I now think the combination is more valuable than either discipline on its own. Plenty of people can build a correct model, and plenty can craft a persuasive message. Fewer can do both for the same product, which is often where projects succeed or quietly fail. The analysis has to be right, but it also has to reach the person who needs it in a form they will actually use."
+  ]
+ },
+ {
   "id": 138,
   "tag": "Perspective",
   "date": "December 19, 2026",
