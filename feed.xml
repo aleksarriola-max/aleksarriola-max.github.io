@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 20 Dec 2026 14:58:34 +0000</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 18:25:06 +0000</lastBuildDate>
+<item>
+<title>Awards Are Lagging Indicators</title>
+<link>https://aleksarriola-max.github.io/#essay-140</link>
+<guid isPermaLink="false">essay-140</guid>
+<category>Perspective</category>
+<pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+<description>PitMind received the Most Innovative recognition in the IBM SkillsBuild AI Builders Challenge, and I am proud of it. But I have come to think of awards the way an analyst thinks of reported earnings: they are lagging indicators. By the time a project is recognized, the habits that produced it were f</description>
+</item>
 <item>
 <title>My Marketing Classes Made My Finance Tools Usable</title>
 <link>https://aleksarriola-max.github.io/#essay-139</link>

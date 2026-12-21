@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 140,
+  "tag": "Perspective",
+  "date": "December 21, 2026",
+  "title": "Awards Are Lagging Indicators",
+  "body": [
+   "PitMind received the Most Innovative recognition in the IBM SkillsBuild AI Builders Challenge, and I am proud of it. But I have come to think of awards the way an analyst thinks of reported earnings: they are lagging indicators. By the time a project is recognized, the habits that produced it were formed months earlier, through work nobody was judging. The award reports the result. It says much less about what is coming next.",
+   "The habits behind PitMind were not glamorous. Learning how Formula 1 telemetry is structured. Building the Driver Soul, Momentum and Race Forecast models one at a time and checking whether their outputs made sense to people who follow the sport. Designing separate Fan and Engineer modes because the two audiences needed different levels of explanation. None of that work felt award-worthy while I was doing it, and most of it was repetitive.",
+   "Treating awards as lagging indicators changes how I respond to them. It is tempting to treat recognition as proof that the current approach is right and should be repeated exactly. But the conditions that produced one success rarely repeat. What transfers is the process: choosing a domain I care about, learning it properly and building for a specific user. Those leading indicators are what I try to protect, regardless of outcomes.",
+   "I think this applies to any visible milestone in a career, whether an offer, a promotion or a public result. Each one is information about the past. The more useful question is always what I am doing this week that will show up in results a year from now. If the answer is nothing, then the most recent win is already the high point, and no amount of celebrating it will change that."
+  ]
+ },
+ {
   "id": 139,
   "tag": "Perspective",
   "date": "December 20, 2026",
