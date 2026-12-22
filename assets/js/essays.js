@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 141,
+  "tag": "Finance",
+  "date": "December 22, 2026",
+  "title": "The Bug Was in the Data, Not the Formula",
+  "body": [
+   "One of the quotes that rotates on my GitHub profile is Warren Buffett’s line that “risk comes from not knowing what you’re doing.” I used to read it as advice about picking stocks. Building the Red-Flag Scanner taught me it applies just as much to the tools that do the picking. The most serious defect I found in the scanner was not in any formula. It was in data I assumed I understood.",
+   "Some companies tagged certain SEC filing fields differently from others, and the parser was reading those nonstandard tags without complaint. The result was a handful of health scores that looked plausible but were wrong. Rechecking the Altman or Beneish formulas would never have found the problem, because the formulas were fine. What found it was reconciling the data at each stage: raw filing, cleaned value, model input. The error showed up as a gap between the first two.",
+   "That experience changed where I spend my checking time. My instinct had been to audit the clever part of the system, the eleven models and the composite score. Buffett’s line pushed me toward the boring part instead. If I do not know exactly how a number travels from a filing into a ratio, I do not really know what my scanner is measuring, no matter how carefully the math was written.",
+   "I now treat reconciliation as the first test, not the last. Before I trust any output, I want to be able to trace one company’s score back through its ratios to the exact source field. That traceability is what the scanner promises reviewers, and it is also what protects me from myself. Knowing what you are doing, in practice, mostly means knowing where your inputs came from and what happened to them along the way."
+  ]
+ },
+ {
   "id": 140,
   "tag": "Perspective",
   "date": "December 21, 2026",

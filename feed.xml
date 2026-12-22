@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 21 Dec 2026 18:25:06 +0000</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 16:19:59 +0000</lastBuildDate>
+<item>
+<title>The Bug Was in the Data, Not the Formula</title>
+<link>https://aleksarriola-max.github.io/#essay-141</link>
+<guid isPermaLink="false">essay-141</guid>
+<category>Finance</category>
+<pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+<description>One of the quotes that rotates on my GitHub profile is Warren Buffett’s line that “risk comes from not knowing what you’re doing.” I used to read it as advice about picking stocks. Building the Red-Flag Scanner taught me it applies just as much to the tools that do the picking. The most serious defe</description>
+</item>
 <item>
 <title>Awards Are Lagging Indicators</title>
 <link>https://aleksarriola-max.github.io/#essay-140</link>
