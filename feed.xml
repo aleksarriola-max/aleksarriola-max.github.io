@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 22 Dec 2026 16:19:59 +0000</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 16:07:45 +0000</lastBuildDate>
+<item>
+<title>The Price of Waiting for Confirmation</title>
+<link>https://aleksarriola-max.github.io/#essay-142</link>
+<guid isPermaLink="false">essay-142</guid>
+<category>Finance</category>
+<pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+<description>John Bogle’s line that “time is your friend; impulse is your enemy” sits on my quote list under markets, and I follow it most directly in a design choice inside the Red-Flag Scanner. A company is not flagged because one model looks bad. A flag requires several independent models to agree. That rule </description>
+</item>
 <item>
 <title>The Bug Was in the Data, Not the Formula</title>
 <link>https://aleksarriola-max.github.io/#essay-141</link>

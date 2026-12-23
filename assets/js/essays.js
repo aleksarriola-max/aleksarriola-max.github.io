@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 142,
+  "tag": "Finance",
+  "date": "December 23, 2026",
+  "title": "The Price of Waiting for Confirmation",
+  "body": [
+   "John Bogle’s line that “time is your friend; impulse is your enemy” sits on my quote list under markets, and I follow it most directly in a design choice inside the Red-Flag Scanner. A company is not flagged because one model looks bad. A flag requires several independent models to agree. That rule exists to stop me from reacting to a single noisy reading, which is exactly the kind of impulse Bogle warns against.",
+   "The rule has a cost, and I think it is worth being honest about it. Convergence suppresses false alarms, but it adds lag. The Altman Z-Score often flags a company only after its accruals gap has been widening for years. By the time enough models agree, some of the information has already been priced. Patience protects me from noise, but it also means I am sometimes late to a signal that was real from the start.",
+   "My answer has been to separate early warning from conclusion. The accruals gap tends to move before the solvency models react, so the scanner treats it as a reason to look closer rather than as a verdict. Convergent red flags generate a manual analysis card. A single early signal earns attention, not action. That split lets me be patient about decisions without being blind to what is changing underneath.",
+   "I think this is what Bogle’s advice looks like in a working tool. Time is a friend only if you use the waiting period to gather evidence, not just to sit still. Impulse is an enemy because it confuses one reading with a pattern. The discipline is in building a process where early signals change where I look while only converging evidence changes what I conclude, and in accepting the lag that comes with that."
+  ]
+ },
+ {
   "id": 141,
   "tag": "Finance",
   "date": "December 22, 2026",
