@@ -1,6 +1,6 @@
 // Records a captioned video tour of a live app and saves <slug>.mp4 + <slug>-poster.jpg.
 // node .github/portfolio/record_tour.mjs <slug> [...slugs]
-import {chromium} from 'playwright';
+import {chromium} from 'playwright-core';
 import {readFileSync,writeFileSync,mkdirSync,rmSync,existsSync,statSync,mkdtempSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import http from 'node:http';import path from 'node:path';import os from 'node:os';
