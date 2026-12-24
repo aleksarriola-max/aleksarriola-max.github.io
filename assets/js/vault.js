@@ -1,5 +1,6 @@
 /* The Vault: a wall of safe-deposit boxes on the home page. Each box opens to a small object from one project.
-   Objects were modelled and rendered in Blender (blender/vault.py). Each sprite is 4 by 4 frames of the door opening. */
+   Objects were modelled and rendered in Blender (blender/vault.py). 
+   <slug>.webp is the closed door, <slug>-open.webp is 4 by 4 frames of it opening, <slug>-loop.webp is 6 by 4 frames of the object moving. */
 (function () {
   'use strict';
   var DIR = 'assets/images/vault/', N = 16, still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,7 +20,12 @@
     ['opsflow', 'OpsFlow', 'The AI asks to pay. Code decides if the gate opens.', 'La IA pide pagar. El código decide si se abre la barrera.', 'https://opsflow-hso3.onrender.com/'],
     ['true-cost-switcher', 'True-Cost Switcher', 'What it really costs to swap one investment for another, line by line.', 'Lo que de verdad cuesta cambiar una inversión por otra, línea por línea.', 'https://true-cost-switcher.aleksarriola.workers.dev'],
     ['bookswap', 'BookSwap', 'Swap or sell books with neighbors, and hand them over with a QR code.', 'Cambia o vende libros con tus vecinos y entrégalos con un código QR.', 'https://bookswap-beige.vercel.app'],
-    ['orcen-valuation-kit', 'Orcen Kit', 'One settings file in, a full company valuation out: Excel, report and slides.', 'Entra un archivo de ajustes y sale la valuación completa: Excel, informe y presentación.']
+    ['orcen-valuation-kit', 'Orcen Kit', 'One settings file in, a full company valuation out: Excel, report and slides.', 'Entra un archivo de ajustes y sale la valuación completa: Excel, informe y presentación.'],
+    ['rebound', 'Rebound', 'A skincare bottle that says “not yet” until your skin is ready. In progress for L’Oréal Brandstorm 2027.', 'Un frasco que dice “todavía no” hasta que tu piel esté lista. En construcción para L’Oréal Brandstorm 2027.', 'https://rebound-8xg.pages.dev'],
+    ['by-ear', 'By Ear', 'Camera glasses that guide a blind person’s finger to the right button, out loud.', 'Lentes con cámara que guían en voz alta el dedo de una persona ciega hasta el botón correcto.'],
+    ['storyforge', 'StoryForge', 'Signed proof of what you wrote and what the AI wrote.', 'Una prueba firmada de qué escribiste tú y qué escribió la IA.', 'https://storyforge-client-smoky.vercel.app/'],
+    ['missionmind', 'MissionMind', 'Mission control that explains every choice an autonomous spacecraft makes.', 'Un centro de control que explica cada decisión de una nave autónoma.', 'https://aleksarriola-max.github.io/missionmind/'],
+    ['orcen-tax', 'Orcen Tax', 'One month of figures in, a tax report for Guatemala or the US out.', 'Entra un mes de cifras y sale el informe fiscal, para Guatemala o Estados Unidos.', 'https://aleksarriola-max.github.io/orcen-tax/']
   ];
   var T = {
     en: { h: 'Open a box.', p: 'Every box holds something from a project I built.', all: 'Open every box', shut: 'Close them all', tour: 'Watch the tour', live: 'Try it live', page: 'Read more', more: 'See every project' },
@@ -34,14 +40,14 @@
     '.vt-btn:hover,.vt-btn.is-main{background:#92ac9b;color:#0e1211}.vt-btn.is-main:hover{background:#b7ccbf}' +
     '.vt-wall{display:grid;grid-template-columns:repeat(5,1fr);background:#141d19;box-shadow:0 0 0 1px #2f4238,0 40px 80px -30px #000}' +
     '.vt-box{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:480/566;cursor:pointer;background-size:cover;-webkit-tap-highlight-color:transparent}' +
-    '.vt-box i{position:absolute;inset:0;background-size:400% 400%;opacity:0}.vt-box.is-ready i{opacity:1}' +
+    '.vt-box i,.vt-box b{position:absolute;inset:0;background-size:400% 400%;opacity:0}.vt-box b{background-size:600% 400%}.vt-box.is-ready i,.vt-box.is-alive b{opacity:1}' +
     '.vt-box span{position:absolute;left:4%;right:4%;bottom:0;height:18.5%;display:grid;place-items:center;text-align:center;font:400 clamp(11px,1.45vw,19px)/1.05 var(--font-heading,Georgia,serif);color:#cbd8ce;text-wrap:balance;transition:color .25s}' +
     '.vt-box:hover span,.vt-box.is-on span{color:#f0c566}' +
     '.vt-box:focus-visible{outline:3px solid #f0c566;outline-offset:-3px;z-index:1}' +
     '.is-near .vt-card{position:sticky;bottom:0}.vt-card{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:18px 22px;background:#1b2822;border-top:2px solid #d2a24a;min-height:96px}' +
     '.vt-card h3{font:400 28px/1.1 var(--font-heading,Georgia,serif);margin:0;color:#eef4e7}.vt-card p{margin:5px 0 0;font-size:17px;line-height:1.45;max-width:62ch;color:#dbe5dc}' +
     '.vt-go{display:flex;flex-wrap:wrap;gap:10px}.vt-end{margin:18px 0 0}.vt-end a{color:#cfdad0;text-underline-offset:.25em}' +
-    '@media(max-width:760px){.vt-wall{grid-template-columns:repeat(3,1fr)}.vt-box span{font-size:clamp(11px,3.3vw,17px)}.vt-card{padding:14px 16px;gap:12px}.vt-card h3{font-size:24px}.vt-card p{font-size:16px}}';
+    '.vt-rest{display:none}@media(max-width:760px){.vt-rest{display:grid;place-items:center;text-align:center;padding:8px;color:#cbd8ce;font:400 17px/1.15 var(--font-heading,Georgia,serif);text-underline-offset:.2em}.vt-wall{grid-template-columns:repeat(3,1fr)}.vt-box span{font-size:clamp(11px,3.3vw,17px)}.vt-card{padding:14px 16px;gap:12px}.vt-card h3{font-size:24px}.vt-card p{font-size:16px}}';
   function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
   function Vault() { return Reflect.construct(HTMLElement, [], Vault); }
   Vault.prototype = Object.create(HTMLElement.prototype); Vault.prototype.constructor = Vault; Object.setPrototypeOf(Vault, HTMLElement);
@@ -54,16 +60,19 @@
     this.on = -1; this.every = false;
     this.boxes = B.map(function (b, i) {
       var el = document.createElement('button'); el.type = 'button'; el.className = 'vt-box'; el.style.backgroundImage = 'url(' + DIR + b[0] + '.webp)';
-      el.innerHTML = '<i></i><span></span>'; el.lastChild.textContent = b[1]; el.setAttribute('aria-expanded', 'false'); me.querySelector('.vt-wall').appendChild(el);
-      var x = { el: el, art: el.firstChild, f: 0, want: 0, src: DIR + b[0] + '-open.webp' };
+      el.innerHTML = '<i></i><b></b><span></span>'; el.lastChild.textContent = b[1]; el.setAttribute('aria-expanded', 'false'); me.querySelector('.vt-wall').appendChild(el);
+      var x = { el: el, art: el.firstChild, toy: el.children[1], c: 0, f: 0, want: 0, src: DIR + b[0] + '-open.webp', loop: DIR + b[0] + '-loop.webp' };
       el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { x.hover = true; me.settle(); } });
       el.addEventListener('pointerleave', function () { x.hover = false; me.settle(); });
       el.addEventListener('focus', function () { me.load(x); });
       el.addEventListener('click', function () { me.pick(i); });
       return x;
     });
-    this.querySelector('.vt-all').addEventListener('click', function () { me.every = !me.every; me.words(); me.boxes.forEach(function (x, i) { setTimeout(function () { me.settle(); }, i * 70); x.wave = i * 70 + performance.now(); }); me.settle(); });
-    this.querySelector('.vt-end a').addEventListener('click', function (e) { var n = document.querySelector('aside nav button:nth-of-type(3)'); if (n) { e.preventDefault(); n.click(); } });
+    var rest = document.createElement('a'); rest.className = 'vt-rest'; rest.href = '#coding'; this.querySelector('.vt-wall').appendChild(rest);
+    [].forEach.call(this.querySelectorAll('.vt-end a,.vt-rest'), function (a) { a.addEventListener('click', function (e) { var n = document.querySelector('aside nav button:nth-of-type(3)'); if (n) { e.preventDefault(); n.click(); } }); });
+    this.querySelector('.vt-all').addEventListener('click', function () { me.every = !me.every; me.words(); me.boxes.forEach(function (x, i) { setTimeout(function () { me.settle(); }, i * 70); x.wave = i * 70 + performance.now(); }); me.settle();
+      // On a computer, opening everything wakes everything. Phones skip it to save data.
+      if (me.every && innerWidth > 760 && !(navigator.connection || {}).saveData) setTimeout(function () { me.boxes.forEach(function (x) { me.wake(x); }); }, 1500); });
     this.words(); this.pick(0, true);
     this.mo = new MutationObserver(function () { me.words(); }); this.mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     // When the wall comes into view, fetch the rest so every door is ready.
@@ -71,12 +80,19 @@
     this.io.observe(this.querySelector('.vt-wall'));
     // The info bar follows you only once the wall fills half the screen.
     this.near = new IntersectionObserver(function (e) { me.classList.toggle('is-near', e[0].isIntersecting); }, { rootMargin: '0px 0px -45% 0px' }); this.near.observe(this.querySelector('.vt-wall'));
+    // Nothing moves while the wall is off screen.
+    this.eye = new IntersectionObserver(function (e) { me.vis = e[0].isIntersecting; if (me.vis) me.run(); }); this.eye.observe(this.querySelector('.vt-wall'));
   };
-  Vault.prototype.disconnectedCallback = function () { var me = this; setTimeout(function () { if (me.isConnected) return; if (me.mo) me.mo.disconnect(); if (me.io) me.io.disconnect(); if (me.near) me.near.disconnect(); cancelAnimationFrame(me.raf); me.raf = 0; me.built = false; }, 0); };
+  Vault.prototype.disconnectedCallback = function () { var me = this; setTimeout(function () { if (me.isConnected) return; if (me.mo) me.mo.disconnect(); if (me.io) me.io.disconnect(); if (me.near) me.near.disconnect(); if (me.eye) me.eye.disconnect(); cancelAnimationFrame(me.raf); me.raf = 0; me.built = false; }, 0); };
   Vault.prototype.load = function (x) {
     if (x.img) return; var me = this, im = x.img = new Image();
     im.onload = function () { x.ready = true; x.art.style.backgroundImage = 'url(' + x.src + ')'; x.el.classList.add('is-ready'); me.run(); };
     im.onerror = function () { x.img = null; }; im.src = x.src;
+  };
+  // The moving object is a second, larger picture. It is fetched only for boxes someone opens.
+  Vault.prototype.wake = function (x) {
+    if (x.big || still.matches) return; var me = this, im = x.big = new Image();
+    im.onload = function () { x.toy.style.backgroundImage = 'url(' + x.loop + ')'; x.alive = true; me.run(); }; im.onerror = function () { x.big = null; }; im.src = x.loop;
   };
   Vault.prototype.pick = function (i, quiet) {
     var b = B[i]; this.on = i; if (!quiet) this.seen = true;
@@ -85,14 +101,14 @@
   };
   Vault.prototype.words = function () {
     var L = lang(), t = T[L], b = B[this.on < 0 ? 0 : this.on], q = this.querySelector.bind(this);
-    q('.vt-top h2').textContent = t.h; q('.vt-top p').textContent = t.p; q('.vt-all').textContent = this.every ? t.shut : t.all; q('.vt-end a').textContent = t.more;
+    q('.vt-top h2').textContent = t.h; q('.vt-top p').textContent = t.p; q('.vt-all').textContent = this.every ? t.shut : t.all; q('.vt-end a').textContent = t.more; q('.vt-rest').textContent = t.more;
     q('.vt-card h3').textContent = b[1]; q('.vt-card p').textContent = b[L === 'es' ? 3 : 2];
     var a = q('.vt-go a'); a.href = 'projects/' + b[0] + '/'; a.textContent = b[0] === 'orcen-valuation-kit' ? t.page : t.tour;
     var l = q('.vt-live'); l.hidden = !b[4]; l.style.display = b[4] ? '' : 'none'; if (b[4]) l.href = b[4]; l.textContent = t.live;
   };
   Vault.prototype.settle = function () {
     var me = this, now = performance.now();
-    this.boxes.forEach(function (x, i) { if (x.wave && now < x.wave) return; x.want = (me.seen && i === me.on) || x.hover || me.every ? N - 1 : 0; if (x.want) me.load(x); });
+    this.boxes.forEach(function (x, i) { if (x.wave && now < x.wave) return; x.want = (me.seen && i === me.on) || x.hover || me.every ? N - 1 : 0; if (x.want) { me.load(x); if (x.hover || i === me.on) me.wake(x); } });
     this.run();
   };
   Vault.prototype.run = function () {
@@ -100,9 +116,14 @@
     var tick = function (t) {
       var dt = Math.min(300, t - last), busy = false; last = t;
       me.boxes.forEach(function (x) {
-        if (!x.ready || x.f === x.want) return;
-        x.f = still.matches ? x.want : x.want > x.f ? Math.min(x.want, x.f + dt / 42) : Math.max(x.want, x.f - dt / 26);
-        var k = Math.round(x.f); x.art.style.backgroundPosition = (k % 4) / 3 * 100 + '% ' + Math.floor(k / 4) / 3 * 100 + '%'; if (x.f !== x.want) busy = true;
+        if (!x.ready) return;
+        if (x.f !== x.want) {
+          x.f = still.matches ? x.want : x.want > x.f ? Math.min(x.want, x.f + dt / 42) : Math.max(x.want, x.f - dt / 26);
+          var k = Math.round(x.f); x.art.style.backgroundPosition = (k % 4) / 3 * 100 + '% ' + Math.floor(k / 4) / 3 * 100 + '%'; if (x.f !== x.want) busy = true;
+        }
+        // Once the door is fully open, the object comes to life. The loop starts and ends in the pose the door reveals.
+        var live = x.alive && x.f === N - 1 && me.vis !== false; x.el.classList.toggle('is-alive', live);
+        if (live) { x.c = (x.c + dt / 90) % 24; var c = Math.floor(x.c); x.toy.style.backgroundPosition = (c % 6) / 5 * 100 + '% ' + Math.floor(c / 6) / 3 * 100 + '%'; busy = true; } else x.c = 0;
       });
       me.raf = busy ? requestAnimationFrame(tick) : 0;
     };
