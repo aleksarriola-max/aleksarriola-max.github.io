@@ -1,0 +1,81 @@
+{
+ "slug": "rebound",
+ "title": "Rebound",
+ "repo": "rebound",
+ "date": "2026-12-22",
+ "live": "https://rebound-8xg.pages.dev",
+ "kicker": "Skin health · L’Oréal Brandstorm 2027 · In progress",
+ "kicker_es": "Salud de la piel · L’Oréal Brandstorm 2027 · En construcción",
+ "cats": [
+  "AI & Agents"
+ ],
+ "summary": "A skincare bottle that says “not yet”. After a skin procedure, strong creams have to wait, and how long depends on the person. Tap the bottle with a phone and it answers from that person’s own recovery plan. Rules decide the date, and AI only words the answer. In English, Spanish and French.",
+ "summary_es": "Un frasco de cuidado de la piel que dice “todavía no”. Después de un procedimiento, las cremas fuertes tienen que esperar, y cuánto depende de cada persona. Tocas el frasco con el teléfono y responde según el plan de recuperación de esa persona. Las reglas deciden la fecha y la IA solo redacta la respuesta. En inglés, español y francés.",
+ "tags": [
+  "JavaScript",
+  "3D",
+  "Health",
+  "NFC",
+  "Cloudflare"
+ ],
+ "how": [
+  "The clinic’s dates become the person’s plan.",
+  "Tap the bottle: it says yes, or not yet and when.",
+  "Move through the days and see what waiting changes."
+ ],
+ "note": "Work in progress for L’Oréal Brandstorm 2027. Prototype with invented data. Education only, never a medical assessment. Not made or endorsed by L’Oréal.",
+ "tour": {
+  "url": "https://rebound-8xg.pages.dev/#/",
+  "settle": 6000,
+  "colorScheme": "dark",
+  "steps": [
+   {
+    "say": "After a skin procedure, strong creams have to wait",
+    "wait": 3000,
+    "poster": true
+   },
+   {
+    "say": "Same bottle, three people. Who can use it tonight?",
+    "click": "css=button:has-text(\"Maya\")",
+    "after": 3000
+   },
+   {
+    "click": "css=button:has-text(\"Jordan\")",
+    "after": 3000
+   },
+   {
+    "click": "css=button:has-text(\"Samuel\")",
+    "after": 3000
+   },
+   {
+    "say": "Under the surface, skin is still rebuilding",
+    "scroll": 420,
+    "wait": 3500
+   },
+   {
+    "say": "Maya, nine days in",
+    "goto": "/#/maya/9/today",
+    "wait": 3500
+   },
+   {
+    "scroll": 350,
+    "wait": 2000
+   },
+   {
+    "say": "What if she uses the cream today?",
+    "click": "What if",
+    "after": 3500
+   },
+   {
+    "scroll": 300,
+    "wait": 2500
+   },
+   {
+    "say": "Her shelf shows what waits, and until when",
+    "click": "Shelf",
+    "after": 3500
+   }
+  ]
+ },
+ "private": true
+}
