@@ -56,7 +56,7 @@ window.SITE_I18N = (function () {
  "Everything in the Portfolio": "Todo el portafolio",
  "Systems → risk decisions": "Sistemas → decisiones de riesgo",
  "Coding Projects": "Proyectos de programación",
- "8 live engagements": "8 proyectos en vivo",
+ "7 client projects": "7 proyectos con clientes",
  "Finance Portfolio": "Portafolio de finanzas",
  "Tools & IB simulations": "Herramientas y simulaciones de IB",
  "53 credentials": "53 credenciales",

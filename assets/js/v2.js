@@ -16,7 +16,7 @@ const STATS=[
  {v:LIVE,k:'Live Apps',link:'work',lbl:'Work →'},
  {v:'600+',k:'Companies Screened',link:'finance',lbl:'Scanner →'},
  {v:'11',k:'Risk Models',link:'cases',lbl:'Case study →'},
- {v:'8',k:'Client Projects',link:'client',lbl:'Client work →'},
+ {v:'7',k:'Client Projects',link:'client',lbl:'Client work →'},
  {v:NCERT,k:'Certifications',link:'certs',lbl:'Credentials →'},
 ];
 const ABOUT=[
