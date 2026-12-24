@@ -659,6 +659,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 <script src="assets/js/ds-bundle.js"></script>
 <script src="assets/js/portfolio-data.js?v=20261215-all-tours"></script>
 <script src="assets/js/projects-auto.js"></script>
+<script src="assets/js/vault.js" defer></script>
 <script src="assets/js/essays.js"></script>
 <script src="assets/js/site-i18n.js"></script>
 <script src="assets/js/constellation.js" defer></script>
@@ -814,31 +815,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">Agentic AI</span><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">Quantitative Finance</span><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">LLM Agents</span><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">Financial Modeling</span><p style="flex-basis:100%;margin:6px 0 0;font-size:14px;color:var(--color-accent-200)">Studying &amp; building at the intersection of finance and agentic AI — open to finance &amp; AI opportunities.</p></div>
       </div>
-      <div style="margin-top:56px;border:1px solid var(--color-accent-700)">
-        <div style="overflow-x:auto;border-bottom:1px solid var(--color-accent-700)">
-          <svg ref="{{ svgRef }}" sc-camel-view-box="0 0 1000 290" style="display:block;width:100%;min-width:720px;height:auto;font-family:var(--font-heading)">
-            <line data-draw="1" x1="15" y1="110" x2="985" y2="110" stroke="var(--color-accent-600)"></line>
-            <line x1="500" y1="150" x2="500" y2="212" stroke="var(--color-accent-500)" stroke-dasharray="3 4"></line>
-            <g data-node="1"><rect x="20" y="75" width="140" height="70" fill="var(--color-accent-900)" stroke="var(--color-accent-500)"></rect><text x="34" y="100" font-size="11" letter-spacing="1.5" fill="var(--color-accent-300)">01 · INPUT</text><text x="34" y="127" font-size="20" font-weight="400" fill="var(--color-bg)">Request</text></g>
-            <g data-node="1"><rect x="215" y="75" width="150" height="70" fill="var(--color-accent-900)" stroke="var(--color-accent-500)"></rect><text x="229" y="100" font-size="11" letter-spacing="1.5" fill="var(--color-accent-300)">02 · LLM AGENT</text><text x="229" y="127" font-size="20" font-weight="400" fill="var(--color-bg)">Proposes</text></g>
-            <g data-node="1"><rect ref="{{ gateRef }}" x="420" y="70" width="160" height="80" fill="var(--color-accent-800)" stroke="var(--color-accent-300)" stroke-width="1.5"></rect><text x="434" y="96" font-size="11" letter-spacing="1.5" fill="var(--color-accent-300)">03 · POLICY GATE</text><text x="434" y="125" font-size="20" font-weight="400" fill="var(--color-bg)">Enforces</text><text ref="{{ blockRef }}" x="566" y="96" text-anchor="end" font-size="11" letter-spacing="1.5" fill="var(--color-bg)" opacity="0">BLOCKED</text></g>
-            <g data-node="1"><rect x="635" y="75" width="150" height="70" fill="var(--color-accent-900)" stroke="var(--color-accent-500)"></rect><text x="649" y="100" font-size="11" letter-spacing="1.5" fill="var(--color-accent-300)">04 · ENGINE</text><text x="649" y="127" font-size="20" font-weight="400" fill="var(--color-bg)">Computes</text></g>
-            <g data-node="1"><rect x="840" y="75" width="140" height="70" fill="var(--color-accent-900)" stroke="var(--color-accent-500)"></rect><text x="854" y="100" font-size="11" letter-spacing="1.5" fill="var(--color-accent-300)">05 · OUTPUT</text><text x="854" y="127" font-size="20" font-weight="400" fill="var(--color-bg)">Model · memo</text></g>
-            <g data-node="1"><rect x="420" y="212" width="160" height="56" fill="var(--color-accent-900)" stroke="var(--color-accent-500)" stroke-dasharray="3 4"></rect><text x="434" y="234" font-size="11" letter-spacing="1.5" fill="var(--color-accent-300)">ESCALATE</text><text x="434" y="257" font-size="18" font-weight="400" fill="var(--color-bg)">Human review</text></g>
-            <text x="229" y="172" font-size="12" fill="var(--color-accent-300)">LangGraph · Granite</text>
-            <text x="649" y="172" font-size="12" fill="var(--color-accent-300)">NumPy · SciPy · Move</text>
-            <circle data-pk="1" r="5" cx="15" cy="110" opacity="0"></circle><circle data-pk="1" r="5" cx="15" cy="110" opacity="0"></circle><circle data-pk="1" r="5" cx="15" cy="110" opacity="0"></circle><circle data-pk="1" r="5" cx="15" cy="110" opacity="0"></circle><circle data-pk="1" r="5" cx="15" cy="110" opacity="0"></circle><circle data-pk="1" r="5" cx="15" cy="110" opacity="0"></circle>
-          </svg>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
-          <div style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-300);font-variant-numeric:tabular-nums;border-right:1px solid var(--color-accent-700)">
-            <span>Fig. 0 — The model proposes. Code enforces.</span>
-            <span style="display:flex;gap:18px"><span>Proposed <b ref="{{ cProp }}" style="display:inline-block;min-width:3ch;color:var(--color-bg)">0</b></span><span>Executed <b ref="{{ cExec }}" style="display:inline-block;min-width:3ch;color:var(--color-bg)">0</b></span><span>Escalated <b ref="{{ cEsc }}" style="display:inline-block;min-width:3ch;color:var(--color-bg)">0</b></span></span>
-<button class="btn btn-secondary" sc-camel-on-click="{{ propose }}" style="align-self:flex-start;padding:9px 16px;font-size:14px;color:var(--color-bg);border-color:var(--color-accent-400)">Propose</button>
-          </div>
-          <div ref="{{ logRef }}" style="padding:12px 18px;min-height:150px;display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums"></div>
-        </div>
-      </div>
+      <project-vault></project-vault>
     </div>
   </section>
   </sc-if>
@@ -1920,13 +1897,13 @@ class Component extends DCLogic {
         { v: D.liveApps || 9, suf: '', k: 'Live Apps', link: 'Coding', go: this.nav('coding'), c: P[0] },
         { v: 600, suf: '+', k: 'Companies Screened', link: 'Scanner', go: this.nav('finance'), c: P[1] },
         { v: 11, suf: '', k: 'Risk Models', link: 'Case study', go: this.nav('cases', 'case-scanner'), c: P[2] },
-        { v: 8, suf: '', k: 'Client Projects', link: 'Client work', go: this.nav('client'), c: P[3] },
+        { v: D.client.length + D.marketing.length, suf: '', k: 'Client Projects', link: 'Client work', go: this.nav('client'), c: P[3] },
         { v: 53, suf: '', k: 'Certifications', link: 'Credentials', go: this.nav('certs'), c: P[4] },
       ],
       explore: [
         { n: '01', label: 'Case Studies', sub: 'Systems → risk decisions', go: this.nav('cases') },
-        { n: '02', label: 'Coding Projects', sub: '9 live apps deployed', go: this.nav('coding') },
-        { n: '03', label: 'Client Work', sub: '8 live engagements', go: this.nav('client') },
+        { n: '02', label: 'Coding Projects', sub: `${D.liveApps || 9} live apps deployed`, go: this.nav('coding') },
+        { n: '03', label: 'Client Work', sub: '7 client projects', go: this.nav('client') },
         { n: '04', label: 'Finance Portfolio', sub: 'Tools & IB simulations', go: this.nav('finance') },
         { n: '05', label: 'Experience', sub: 'Internships & roles', go: this.nav('experience') },
         { n: '06', label: 'Writing', sub: `${D.essays.length} essays, one a day`, go: this.nav('writing') },
