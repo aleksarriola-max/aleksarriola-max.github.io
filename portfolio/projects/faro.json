@@ -60,12 +60,12 @@
     "wait": 800
    },
    {
+    "say": "One town, the whole first night: each light is an email",
     "scroll": 1000,
     "wait": 800
    },
    {
-    "say": "One town, the whole first night: each light is an email",
-    "wait": 5000
+    "wait": 4000
    }
   ]
  }
