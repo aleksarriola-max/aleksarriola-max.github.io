@@ -27,5 +27,6 @@
   "film": "docs/by-ear-film.mp4",
   "max": 75,
   "posterAt": 12.5
- }
+ },
+ "live": "https://aleksarriola-max.github.io/by-ear/"
 }
