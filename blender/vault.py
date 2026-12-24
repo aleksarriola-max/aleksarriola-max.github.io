@@ -1,10 +1,13 @@
 # The Vault: one safe-deposit box per project, each with a small object from that project inside.
 # blender -b --factory-startup -P vault.py -- <out folder> <frames> <width> <samples> [slug ...]
+# Each object function returns a function of t (0 to 1) that moves it. At t=0 it is exactly where it was built, so loops are seamless.
+# VAULT_MODE=open (door opens) | loop (object moves) | both | wall (one wide picture of the whole wall)
 import bpy, sys, math, random, os
 from mathutils import Vector, Matrix
 A = sys.argv[sys.argv.index('--') + 1:]
 OUT, N, WPX, SPP = A[0], int(A[1]), int(A[2]), int(A[3]); ONLY = A[4:]
-R = math.radians
+R = math.radians; TAU = 2 * math.pi; MODE = os.environ.get('VAULT_MODE', 'both')
+sin = lambda t: math.sin(TAU * t); cos = lambda t: math.cos(TAU * t); wave = lambda t: .5 - .5 * math.cos(TAU * t)   # wave: 0, 1, 0
 
 def hexc(h):
     h = h.lstrip('#'); c = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
@@ -89,7 +92,13 @@ def lifeline():
         for s in (-1, 1):
             cyl(s * .08, 0, 0, .006, .07, 'steel', (0, R(90), 0)); box(s * .2, 0, 0, .17, .008, .1, 'blue', .003)
             for k in range(3): box(s * (.14 + k * .06), -.006, 0, .004, .004, .1, 'steel', 0)
-    group(since(sat), (.1, .02, .6), (R(-12), R(-16), R(-16)), .95)
+    g = group(since(sat), (.1, .02, .6), (R(-12), R(-16), R(-16)), .95); b = ball(-.36, -.262, .3, .022, 'greenglow')
+    def go(t):
+        g.location.z = .6 + .02 * sin(t); g.rotation_euler.z = R(-16) + R(9) * sin(t); x = -.36 + .72 * t
+        for (a, p), (c, q) in zip(P, P[1:]):
+            if a <= x <= c: b.location = (x, -.262, .3 + p + (q - p) * (x - a) / (c - a))
+        b.scale = [min(1, 12 * t, 12 * (1 - t))] * 3
+    return go
 def pitmind():
     def car():
         box(0, 0, .075, .13, .5, .06, 'red', .025); box(0, .2, .1, .1, .22, .1, 'red', .03); box(0, -.27, .06, .07, .16, .035, 'red', .015)
@@ -99,18 +108,27 @@ def pitmind():
             for y, r in ((-.2, .068), (.23, .076)):
                 cyl(s * .185, y, r, r, .085, 'rubber', (0, R(90), 0), bevel=.012); cyl(s * .23, y, r, r * .5, .006, 'yellow', (0, R(90), 0)); cyl(s * .1, y, r, .008, .14, 'steel', (0, R(90), 0))
         ball(0, .03, .15, .042, 'yellow'); ring(0, .02, .14, .07, .009, 'dark', (R(12), 0, 0)); box(0, .12, .19, .035, .06, .07, 'dark', .01); text('63', 0, -.27, .0785, .055, 'cream', (0, 0, 0), .001)
-    group(since(car), (.05, .04, .044), (0, 0, R(38)), .84)
-    box(0, .05, .02, .66, .6, .04, 'dark', .01); [box(-.3 + i * .12, -.25, .043, .06, .04, .004, 'cream', 0) for i in range(6)]
+    g = group(since(car), (.05, .04, .044), (0, 0, R(38)), .84)
+    box(0, .05, .02, .66, .6, .04, 'dark', .01); dash = [box(-.3 + i * .12, -.25, .043, .06, .04, .004, 'cream', 0) for i in range(6)]
     cyl(.03, .3, .5, .11, .02, 'yellow', (R(90), 0, 0), bevel=.003); text('63', .03, .285, .5, .12, 'dark', ext=.003)
+    def go(t):
+        for i, d in enumerate(dash): d.location.x = -.36 + ((i * .12 + .06 - .48 * t) % .72); d.scale.x = min(1, max(.01, (d.location.x + .36) / .05), max(.01, (.36 - d.location.x) / .05))
+        g.location.z = .044 + .006 * abs(math.sin(TAU * 4 * t)); g.rotation_euler.z = R(38) + R(2.5) * sin(t); g.location.x = .05 + .02 * sin(t)
+    return go
 def vuelta():
-    random.seed(2); y0 = (-.13, -.12, .15); ball(*y0, .135, 'yarn')
+    random.seed(2); y0 = (0, 0, 0); n0 = set(COL.objects); ball(*y0, .135, 'yarn')
     for i in range(34):
         q = Matrix.Rotation(random.uniform(0, 3.14), 3, 'X') @ Matrix.Rotation(random.uniform(0, 3.14), 3, 'Y') @ Matrix.Rotation(random.uniform(0, 3.14), 3, 'Z')
         line([tuple(Vector(y0) + q @ Vector((math.cos(k / 24 * 6.283) * .14, math.sin(k / 24 * 6.283) * .14, random.uniform(-.004, .004)))) for k in range(24)], .0085, 'yarn', True)
+    ya = group([o for o in COL.objects if o not in n0], (-.13, -.12, .15))
     box(.1, .12, .18, .36, .24, .34, 'woolgreen', .035); box(.1, .125, .335, .225, .2, .225, 'woolgreen', .02, (0, R(45), 0))
     for s in (-1, 1): box(.1 + s * .115, .12, .43, .3, .31, .05, 'woolred', .022, (0, R(s * 42), 0))
-    box(.1, .0, .14, .1, .03, .2, 'wool', .015); [box(.1 + s * .11, -.005, .28, .07, .03, .08, 'glow', .01) for s in (-1, 1)]
+    box(.1, .0, .14, .1, .03, .2, 'wool', .015); win = [box(.1 + s * .11, -.005, .28, .07, .03, .08, 'glow', .01) for s in (-1, 1)]
     line([(-.13, -.25, .13), (-.02, -.28, .05), (.08, -.25, .02), (.17, -.12, .06), (.22, -.03, .16), (.21, -.02, .3), (.17, -.02, .4)], .009, 'yarn')
+    def go(t):
+        ya.rotation_euler = (0, R(26) * sin(t), R(8) * sin(t)); ya.location.x = -.13 + .045 * sin(t); ya.scale.z = 1 - .04 * wave(2 * t)
+        for k, w in enumerate(win): w.scale.z = 1 - .85 * max(0, 1 - abs(t - .5) * 14)
+    return go
 def faro():
     random.seed(3)
     for i in range(12): ball(random.uniform(-.24, .24), random.uniform(-.12, .16), .02, random.uniform(.06, .11), 'stone', (1.2, 1, .7), (random.random(), 0, random.random() * 3))
@@ -119,27 +137,38 @@ def faro():
     cyl(0, 0, .505, .1, .018, 'navy', bevel=.004); cyl(0, 0, .555, .05, .085, 'glass'); ball(0, 0, .555, .034, 'glow'); cyl(0, 0, .63, .072, .07, 'red', r2=.008)
     for k in range(10): a = k * .628; cyl(math.cos(a) * .09, math.sin(a) * .09, .535, .003, .045, 'steel')
     ring(0, 0, .558, .09, .003, 'steel'); box(0, -.115, .13, .045, .02, .08, 'wood', .005)
-    o = cyl(.2, -.1, .56, .02, .42, 'beam', (0, R(90), R(-24)), r2=.11); o.visible_shadow = False
+    o = cyl(.21, 0, 0, .02, .42, 'beam', (0, R(90), 0), r2=.11); o.visible_shadow = False; import bmesh; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[q for q in bm.faces if len(q.verts) > 4], context='FACES'); bm.to_mesh(o.data); g = group([o], (0, 0, .56), (0, 0, R(-24)))
+    l = bpy.data.lights.new('spot', 'SPOT'); l.energy = 9; l.color = (1, .82, .5); l.spot_size = R(40); l.shadow_soft_size = .02; q = bpy.data.objects.new('spot', l); q.rotation_euler = (0, R(-90), 0); q.location = (.1, 0, 0); COL.objects.link(q); q.parent = g
+    def go(t): g.rotation_euler.z = R(-24) - TAU * t
+    return go
 def llegue():
+    D = []
     def row():
         for i, (c, a) in enumerate((('teal', 0), ('yellow', 10), ('red', 27), ('blue', 52))):
             def door():
                 box(0, 0, .22, .05, .25, .44, c, .008)
                 for z in (.12, .31): box(-.027, 0, z, .008, .16, .13, 'cream', .005); box(-.032, 0, z, .008, .12, .09, c, .004)
                 ball(-.04, -.095, .215, .017, 'brass')
-            group(since(door), (.27 - i * .165, 0, .0), (0, R(-a), 0), 1)
+            D.append((group(since(door), (.27 - i * .165, 0, .0), (0, R(-a), 0), 1), a, i))
         box(0, 0, -.008, .74, .34, .02, 'cream', .005)
     group(since(row), (.03, .06, .02), (0, 0, R(47)), .92)
+    def go(t):   # they stand up one by one, then the last one falls again
+        for g, a, i in D: g.rotation_euler.y = -R(a) * (1 - ease(min(1, max(0, (t - .08 - .07 * (3 - i)) / .2))) + ease(min(1, max(0, (t - .62 - .06 * i) / .16))) ** 2)
+    return go
 def perfume():
-    box(0, 0, .19, .32, .18, .34, 'glass', .035); box(0, 0, .155, .262, .125, .24, 'amber', .025)
+    n0 = set(COL.objects); box(0, 0, .19, .32, .18, .34, 'glass', .035); box(0, 0, .155, .262, .125, .24, 'amber', .025)
     cyl(0, 0, .385, .055, .05, 'brass', bevel=.006); cyl(0, 0, .47, .075, .13, 'brass', bevel=.014); ring(0, 0, .41, .058, .006, 'brass')
-    box(0, -.094, .17, .17, .004, .12, 'paper', .002); ring(0, -.098, .17, .04, .0025, 'burgundy', (R(90), 0, 0)); text('No 1', 0, -.098, .17, .034, 'burgundy', ext=.001)
+    box(0, -.094, .17, .17, .004, .12, 'paper', .002); ring(0, -.098, .17, .04, .0025, 'burgundy', (R(90), 0, 0)); text('No 1', 0, -.098, .17, .034, 'burgundy', ext=.001); g = group([o for o in COL.objects if o not in n0]); random.seed(5); mist = [(ball(-.09, 0, .47, .0065, 'mist'), random.random(), random.uniform(-.1, .12), random.uniform(-.07, .07)) for k in range(60)]
     box(.24, .14, .2, .2, .02, .34, 'burgundy', .008, (R(-12), 0, R(-14))); ring(.236, .11, .22, .05, .004, 'brass', (R(78), 0, R(-14)))
+    def go(t):
+        g.rotation_euler.z = R(7) * sin(t)
+        for q, d, z, y in mist: p = (t - .1 - .12 * d) / .7; on = 0 < p < 1; q.location = (-.08 - .24 * (1 - (1 - p) ** 2) * (.6 + .4 * d), y * p, .47 + z * p) if on else (0, .1, .2); q.scale = [(.5 + p) * (1 - p) * 1.6 if on else .001] * 3
+    go(0); return go
 def performance():
     box(.08, .12, .25, .34, .035, .46, 'burgundy', .012, (R(-13), 0, R(-9))); g = (R(77), 0, R(-9))
     ring(.093, .075, .29, .085, .006, 'brass', g); ring(.093, .075, .29, .05, .004, 'brass', (R(77), R(90), R(-9))); text('PASSPORT', .087, .052, .13, .05, 'brass', g, .002)
     box(-.05, -.16, .012, .42, .24, .02, 'paper', .004, (0, 0, R(8))); ring(.03, -.17, .025, .06, .005, 'red', (0, 0, 0)); text('OK', .03, -.17, .025, .05, 'red', (0, 0, R(14)), .002)
-    cyl(-.2, -.12, .06, .06, .06, 'dark', bevel=.006); cyl(-.2, -.12, .15, .03, .13, 'wood', r2=.02); ball(-.2, -.12, .235, .046, 'wood')
+    g = group([cyl(0, 0, .06, .06, .06, 'dark', bevel=.006), cyl(0, 0, .15, .03, .13, 'wood', r2=.02), ball(0, 0, .235, .046, 'wood')], (-.2, -.12, 0))
     import bmesh
     me = bpy.data.meshes.new('ball'); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=.1)
     bm.edges.ensure_lookup_table(); L = bm.edges[0].calc_length(); bmesh.ops.bevel(bm, geom=list(bm.verts), offset=L / 3, offset_type='OFFSET', segments=1, affect='VERTICES')
@@ -149,14 +178,25 @@ def performance():
     bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('ball', me); COL.objects.link(o); [me.materials.append(MATS[k]) for k in ('paper', 'dark')]
     for p in me.polygons: p.use_smooth = True
     o.location = (.27, -.19, .1); o.rotation_euler = (.5, .35, .2)
+    def go(t):
+        k = abs(math.sin(TAU * t)); o.location.z = .1 + .16 * k; o.rotation_euler.z = .2 + TAU * t
+        u = ease(min(1, max(0, (t - .05) / .3))) - ease(min(1, max(0, (t - .62) / .3))); g.location = (-.2 + .2 * u, -.12 - .03 * u, .14 * math.sin(math.pi * u) - (.03 if u > .98 else 0) + (.03 if u > .98 else 0) + .012 * u)
+    return go
 
 def nightdesk():
     box(0, .02, .02, .66, .5, .04, 'wood', .01); cyl(.16, .1, .05, .085, .025, 'brass', bevel=.006); line([(.16, .1, .06), (.19, .13, .22), (.15, .13, .38), (.04, .08, .47), (-.05, .02, .47)], .011, 'brass')
     cyl(-.075, .0, .42, .13, .12, 'enamel', (0, R(16), 0), r2=.045); ball(-.09, 0, .385, .038, 'glow')
-    for i in range(3): box(-.1 + i * .01, -.11, .045 + i * .008, .26, .19, .006, 'paper', .002, (0, 0, R(-9 + i * 8)))
-    for k in range(5): box(-.1 + (k % 2) * -.015, -.17 + k * .032, .068, .17 - (k % 3) * .03, .007, .003, 'ink', 0, (0, 0, R(7)))
+    pg = [];
+    for i in range(3): pg.append(box(0, 0, 0, .26, .19, .006, 'paper', .002)) if i == 2 else box(-.1 + i * .01, -.11, .045 + i * .008, .26, .19, .006, 'paper', .002, (0, 0, R(-9 + i * 8)))
+    for k in range(5): pg.append(box((k % 2) * -.015, -.06 + k * .03, .005, .17 - (k % 3) * .03, .007, .003, 'ink', 0))
     cyl(.2, -.13, .085, .045, .085, 'cream', bevel=.008); ring(.25, -.13, .085, .025, .007, 'cream', (R(90), 0, 0)); cyl(.2, -.13, .122, .038, .004, 'dark')
     l = bpy.data.lights.new('k', 'POINT'); l.energy = 2.2; l.color = (1, .72, .38); l.shadow_soft_size = .04; o = bpy.data.objects.new('k', l); o.location = (-.1, -.02, .33); COL.objects.link(o)
+    for p in pg: p.location.x += .13
+    g = group(pg, (-.21, -.11, .061), (0, 0, R(7))); st = [ball(.2, -.13, .15, .012, 'steam') for k in range(6)]
+    def go(t):
+        g.rotation_euler.y = -R(24) * wave(t) ** 2; l.energy = 2.2 * (1 + .1 * sin(3 * t))
+        for k, q in enumerate(st): p = (t + k / 6) % 1; q.location = (.2 + .014 * math.sin(6 * p + k), -.13, .13 + .17 * p); q.scale = [(.4 + 1.6 * p) * min(1, 6 * p) * (1 - p)] * 3
+    return go
 def mercado():
     cyl(0, 0, .03, .33, .06, 'sea', bevel=.01, v=80); ball(.03, .05, .05, .2, 'sand', (1.1, .9, .35)); ball(.12, .14, .08, .13, 'leaf', (1.1, 1, .7))
     for s in (-1, 1):
@@ -165,25 +205,32 @@ def mercado():
     for k in range(6): box(-.03 - .1 + k * .04, .03, .31, .04, .2, .012, ('red', 'cream')[k % 2], .002, (R(18), 0, 0))
     for k in range(6): ball(-.11 + k * .032, -.005, .21, .017, ('yellow', 'red', 'leaf')[k % 3])
     line([(.15, .12, .1), (.17, .13, .28), (.2, .12, .42), (.22, .11, .5)], .014, 'wood')
-    for k in range(7): a = k * .9; line([(.22, .11, .5), (.22 + math.cos(a) * .08, .11 + math.sin(a) * .08, .54), (.22 + math.cos(a) * .16, .11 + math.sin(a) * .15, .47)], .011, 'leaf')
-    o = ball(-.17, -.2, .085, .06, 'wood', (1.3, .62, .5)); cyl(-.17, -.2, .17, .004, .15, 'wood'); box(-.145, -.2, .19, .06, .003, .09, 'cream', .001)
+    palm = [];
+    for k in range(7): a = k * .9; palm.append(line([(.22, .11, .5), (.22 + math.cos(a) * .08, .11 + math.sin(a) * .08, .54), (.22 + math.cos(a) * .16, .11 + math.sin(a) * .15, .47)], .011, 'leaf'))
+    b = group([ball(0, 0, 0, .06, 'wood', (1.3, .62, .5)), cyl(0, 0, .085, .004, .15, 'wood'), box(.025, 0, .105, .06, .003, .09, 'cream', .001)], (-.17, -.2, .085))
+    def go(t): b.location = (-.17 + .13 * wave(t), -.2 - .045 * wave(t), .085 + .006 * sin(2 * t)); b.rotation_euler = (R(7) * sin(2 * t), 0, R(-10) * sin(t)); [setattr(p, 'rotation_euler', (0, R(3) * sin(t + i * .03), 0)) for i, p in enumerate(palm)]
+    return go
 def token():
     for y in (-.1, .1): box(0, y, .055, .72, .018, .03, 'steel', .004)
     for i in range(7): box(-.3 + i * .1, 0, .02, .045, .32, .035, 'wood', .005)
-    a = (R(90), 0, R(12)); cyl(0, 0, .3, .23, .045, 'brass', a, bevel=.01, v=96); d = Vector((math.sin(R(12)), -math.cos(R(12)), 0))
-    for r in (.2, .185): ring(d.x * .024, d.y * .024, .3, r, .005, 'brass', a)
-    text('$', d.x * .022, d.y * .022, .3, .3, 'yellow', a, .012)
+    n0 = set(COL.objects); a = (R(90), 0, 0); cyl(0, 0, 0, .23, .045, 'brass', a, bevel=.01, v=96); d = Vector((0, -1, 0))
+    for r in (.2, .185): ring(d.x * .024, d.y * .024, 0, r, .005, 'brass', a)
+    text('$', d.x * .022, d.y * .022, 0, .3, 'yellow', a, .012); c = group([o for o in COL.objects if o not in n0]); g = group([c], (0, 0, .3), (0, 0, R(12)))
     for x, h in ((-.27, .14), (.27, .2)): cyl(x, .2, h / 2 + .03, .03, h, 'brass', bevel=.004)
+    def go(t): x = .1 * sin(t); g.location.x = x; c.rotation_euler.y = x / .23; g.rotation_euler.z = R(12) + R(10) * sin(t)
+    return go
 def truecost():
     cyl(0, .05, .02, .15, .04, 'wood', bevel=.008); cyl(0, .05, .28, .012, .5, 'brass'); ball(0, .05, .54, .024, 'brass'); t = R(11)
-    def pan(x, z, w):
-        for k in range(3): a = k * 2.094 + .5; line([(x, .05, z), (x + math.cos(a) * .1, .05 + math.sin(a) * .1, z - .22)], .0022, 'brass', kind='POLY')
-        cyl(x, .05, z - .23, .11, .02, 'brass', r2=.115, bevel=.003)
-        if w: [cyl(x + .01 * (k % 2), .05, z - .21 + k * .02, .05, .017, 'yellow', bevel=.003) for k in range(5)]
-        else: box(x, .05, z - .2, .1, .08, .02, 'paper', .002, (0, 0, .3))
-    c, s = math.cos(t) * .24, math.sin(t) * .24; box(0, .05, .53, .5, .018, .018, 'brass', .005, (0, t, 0)); pan(-c, .53 + s, 0); pan(c, .53 - s, 1)
+    def pan(w):
+        o = [line([(0, 0, 0), (math.cos(k * 2.094 + .5) * .1, math.sin(k * 2.094 + .5) * .1, -.22)], .0022, 'brass', kind='POLY') for k in range(3)] + [cyl(0, 0, -.23, .11, .02, 'brass', r2=.115, bevel=.003)]
+        o += [cyl(.01 * (k % 2), 0, -.21 + k * .02, .05, .017, 'yellow', bevel=.003) for k in range(5)] if w else [box(0, 0, -.2, .1, .08, .02, 'paper', .002, (0, 0, .3))]
+        return group(o)
+    bar = box(0, .05, .53, .5, .018, .018, 'brass', .005); L, Q = pan(0), pan(1)
+    def go(u): t = R(11) * cos(u); c, s = math.cos(t) * .24, math.sin(t) * .24; bar.rotation_euler.y = t; L.location = (-c, .05, .53 + s); Q.location = (c, .05, .53 - s)
+    go(0)
     line([(-.02, -.2, .012), (.0, -.21, .012)], .001, 'paper'); o = box(-.02, -.2, .012, .32, .11, .004, 'paper', .001, (0, 0, R(-6)))
     for k in range(5): box(-.13 + k * .055, -.19 - k * .005, .016, .035, .05 + .02 * (k % 2), .002, 'ink', 0, (0, 0, R(-6)))
+    return go
 def bookswap():
     z = 0
     for i, (c, w, h, a) in enumerate((('navy', .44, .075, 4), ('burgundy', .4, .06, -7), ('teal', .42, .085, 10), ('yellow', .34, .055, -14))):
@@ -191,41 +238,111 @@ def bookswap():
             box(0, 0, 0, w, .28, h, c, .006); box(.012, -.004, 0, w - .012, .278, h - .02, 'paper', .001); box(-w / 2 + .012, 0, 0, .026, .284, h + .001, c, .008)
             box(-.02, -.141, 0, w * .4, .003, .01, 'brass', 0)
         group(since(bk), (-.02, .06, z + h / 2), (0, 0, R(a))); z += h
-    for s, x, zz, m in ((1, 0, z + .14, 'brass'),):
+    n0 = set(COL.objects)
+    for s, x, zz, m in ((1, 0, 0, 'brass'),):
         for k in (0, 1):
-            pts = [(math.cos(R(20 + 140 * t / 12 + 180 * k)) * .12 - .02, .04, zz + math.sin(R(20 + 140 * t / 12 + 180 * k)) * .1) for t in range(13)]
+            pts = [(math.cos(R(20 + 140 * t / 12 + 180 * k)) * .12, 0, zz + math.sin(R(20 + 140 * t / 12 + 180 * k)) * .1) for t in range(13)]
             line(pts, .012, m); e = Vector(pts[-1]); d = (e - Vector(pts[-2])).normalized(); cyl(*(e + d * .025), .032, .06, m, d.to_track_quat('Z', 'Y').to_euler(), r2=.001)
+    g = group([o for o in COL.objects if o not in n0], (-.02, .04, z + .14))
+    def go(t): g.rotation_euler.y = -math.pi * ease(t); g.rotation_euler.z = 0
+    return go
 def tallyhound():
+    T = []
     def dog():
         ball(0, .05, .24, .1, 'tan', (.95, 1.75, .95)); ball(0, -.11, .26, .095, 'tan', (.95, 1, 1.05))
         for s in (-1, 1):
             cyl(s * .055, -.12, .1, .026, .22, 'tan', r2=.03); cyl(s * .055, .16, .1, .026, .22, 'tan', r2=.036); ball(s * .055, -.14, .02, .032, 'cream', (1, 1.3, .7)); ball(s * .055, .14, .02, .032, 'cream', (1, 1.3, .7))
-            ball(s * .085, -.2, .43, .05, 'wood', (.4, .75, 1.5), (0, R(-s * 14), 0)); ball(s * .034, -.285, .455, .011, 'dark')
-        cyl(0, -.15, .34, .055, .16, 'tan', (R(28), 0, 0), r2=.05); ball(0, -.22, .45, .075, 'tan'); ball(0, -.3, .42, .045, 'cream', (.9, 1.4, .8)); ball(0, -.358, .432, .017, 'dark')
-        ring(0, -.155, .345, .06, .011, 'red', (R(28), 0, 0)); cyl(0, -.215, .29, .02, .006, 'brass', (R(90), 0, 0)); line([(0, .2, .28), (0, .27, .36), (0, .27, .45)], .014, 'tan')
+        cyl(0, -.15, .34, .055, .16, 'tan', (R(28), 0, 0), r2=.05); T.append(group([ball(0, -.05, .07, .075, 'tan'), ball(0, -.13, .04, .045, 'cream', (.9, 1.4, .8)), ball(0, -.188, .052, .017, 'dark')] + [ball(s * .085, -.03, .05, .05, 'wood', (.4, .75, 1.5), (0, R(-s * 14), 0)) for s in (-1, 1)] + [ball(s * .034, -.115, .075, .011, 'dark') for s in (-1, 1)], (0, -.17, .38)))
+        ring(0, -.155, .345, .06, .011, 'red', (R(28), 0, 0)); cyl(0, -.215, .29, .02, .006, 'brass', (R(90), 0, 0)); T.append(group([line([(0, 0, 0), (0, .07, .08), (0, .07, .17)], .014, 'tan')], (0, .2, .28)))
     group(since(dog), (.04, .02, .012), (0, 0, R(-40)), 1.05)
     box(-.17, -.2, .012, .24, .2, .008, 'paper', .002, (0, 0, R(10)))
     for k in range(3): box(-.15, -.255 + k * .055, .019, .13, .008, .003, 'ink', 0, (0, 0, R(10))); line([(-.262, -.27 + k * .055, .022), (-.25, -.282 + k * .055, .022), (-.23, -.25 + k * .055, .022)], .004, 'greenglow', kind='POLY')
+    def go(t): T[1].rotation_euler.y = R(28) * sin(4 * t); T[0].rotation_euler = (R(20) * wave(t), R(10) * sin(t), R(-8) * sin(t))
+    return go
 def opsflow():
     box(0, .0, .015, .7, .5, .03, 'dark', .006); [box(-.28 + k * .14, -.06, .032, .07, .014, .003, 'cream', 0) for k in range(5)]
     box(.22, .1, .17, .1, .12, .3, 'enamel', .012); ball(.22, .1, .35, .03, 'greenglow'); box(.22, .038, .24, .06, .006, .05, 'greenglow', .003); a = R(38)
     def arm():
         for k in range(9): box(-.03 - k * .058, 0, 0, .058, .024, .036, ('red', 'cream')[k % 2], .002)
         cyl(.02, 0, 0, .035, .05, 'brass', (R(90), 0, 0), bevel=.004)
-    group(since(arm), (.19, .02, .27), (0, a, 0))
+    g = group(since(arm), (.19, .02, .27), (0, a, 0))
     def slip(): box(0, 0, .1, .17, .01, .2, 'paper', .002); text('$420', 0, -.007, .145, .06, 'ink', ext=.001); [box(0, -.007, .1 - k * .025, .11, .002, .006, 'ink', 0) for k in range(3)]
-    group(since(slip), (-.12, -.06, .03), (R(-6), 0, R(12)), 1.05)
+    p = group(since(slip), (-.12, -.06, .03), (R(-6), 0, R(12)), 1.05)
+    def go(t):
+        u = ease(min(1, max(0, t / .22))) - ease(min(1, max(0, (t - .55) / .22))); g.rotation_euler.y = a * (1 - u) + R(2) * math.sin(40 * t) * max(0, .3 - t) * u
+        p.location.x = -.12 - .06 * u; p.location.z = .03 + .01 * abs(math.sin(TAU * 3 * t)) * (t > .78)
+    return go
 def orcen():
     box(0, .1, .015, .64, .26, .03, 'dark', .006); H = [.12, .17, .15, .25, .33, .46]
-    for i, h in enumerate(H): box(-.25 + i * .1, .1, .03 + h / 2, .068, .11, h, 'brass', .006)
-    line([(-.25 + i * .1, .02, .1 + h) for i, h in enumerate(H)], .007, 'greenglow', kind='POLY'); [ball(-.25 + i * .1, .02, .1 + h, .014, 'greenglow') for i, h in enumerate(H)]
+    B = [group([box(0, 0, h / 2, .068, .11, h, 'brass', .006)], (-.25 + i * .1, .1, .03)) for i, h in enumerate(H)]
+    ln = line([(-.25 + i * .1, .02, .1 + h) for i, h in enumerate(H)], .007, 'greenglow', kind='POLY'); dots = [ball(-.25 + i * .1, .02, .1 + h, .014, 'greenglow') for i, h in enumerate(H)]
     box(0, -.17, .02, .3, .2, .035, 'cream', .01, (R(6), 0, R(-8))); [box(-.1 + (k % 4) * .06 + (k // 4) * .004, -.21 + (k // 4) * .045, .046 + (k // 4) * .005, .042, .03, .012, ('ink', 'teal', 'ink')[k % 3], .004, (R(6), 0, R(-8))) for k in range(12)]
+    def go(t):
+        for i, h in enumerate(H):
+            k = 1 - .8 * max(0, math.sin(math.pi * min(1, max(0, (t - i * .07) / .6)))) ** 2; B[i].scale.z = k; z = .1 + h * k; dots[i].location.z = z; ln.data.splines[0].points[i].co.z = z
+    return go
 
-BOXES = [('lifeline', lifeline), ('pitmind', pitmind), ('vuelta', vuelta), ('faro', faro), ('llegue', llegue), ('night-desk', nightdesk), ('performance-passport', performance), ('perfume-passport', perfume), ('token-station', token), ('mercado-bruma', mercado), ('tallyhound', tallyhound), ('opsflow', opsflow), ('true-cost-switcher', truecost), ('bookswap', bookswap), ('orcen-valuation-kit', orcen)]
+# ── five more ──
+def rebound():
+    cyl(-.13, .06, .17, .1, .32, 'amber', bevel=.02); cyl(-.13, .06, .35, .06, .05, 'dark', bevel=.006); cyl(-.13, .06, .43, .034, .12, 'dark', r2=.03, bevel=.004); ball(-.13, .06, .52, .042, 'dark', (1, 1, 1.2)); cyl(-.13, .06, .15, .1015, .15, 'paper')
+    text('not', -.13, -.044, .18, .055, 'ink', ext=.001); text('yet', -.13, -.044, .125, .055, 'ink', ext=.001); ring(-.045, -.03, .27, .034, .006, 'steel', (R(80), 0, R(35)))
+    ph = [box(0, 0, 0, .2, .024, .38, 'dark', .02), box(0, -.0135, 0, .176, .004, .345, 'yellow', .012)]; no = text('Not yet', 0, -.017, .07, .054, 'ink', ext=.001); n7 = text('7', 0, -.017, -.045, .13, 'ink', ext=.001)
+    ys = [box(0, -.0165, 0, .176, .004, .345, 'okay', .012), text('Yes', 0, -.0205, .02, .085, 'ink', ext=.001)]; g = group(ph + [no, n7] + ys, (.19, -.1, .23), (R(-8), R(6), R(-14)))
+    def go(t):
+        k = 1 if .45 < t < .93 else 0
+        for q in ys: q.scale = [1 if k else .001] * 3
+        u = math.sin(math.pi * min(1, max(0, t / .42))) if t < .42 else 0; g.location.x = .19 - .09 * u; g.rotation_euler.z = R(-14) + R(14) * u; g.location.z = .23 + .012 * sin(t)
+    go(0); return go
+def byear():
+    box(-.07, .12, .2, .5, .3, .32, 'cream', .02); box(-.14, -.034, .2, .32, .012, .27, 'dark', .008); box(-.15, -.042, .2, .23, .006, .18, 'warm', .012); cyl(-.15, -.062, .137, .03, .05, 'blue', r2=.062, bevel=.003); [line([(-.165 + k * .03, -.064, .175), (-.172 + k * .03, -.064, .2), (-.158 + k * .03, -.064, .225), (-.165 + k * .03, -.064, .25)], .0035, 'cream') for k in range(2)]
+    box(.025, -.055, .2, .018, .03, .22, 'steel', .006); box(.11, -.036, .2, .11, .012, .28, 'dark', .004); time = text('2:30', .11, -.044, .305, .04, 'greenglow', ext=.001)
+    [ball(.075 + (k % 3) * .035, -.044, .245 - (k // 3) * .042, .008, 'cream', (1, .3, 1)) for k in range(9)]
+    f = group([cyl(0, 0, 0, .02, .16, 'tan', (R(62), 0, 0), bevel=.004), ball(0, -.0, 0, .001, 'tan')], (.11, -.13, .16)); tip = ball(.11, -.06, .2, .021, 'tan'); f2 = group([tip])
+    G = group([ring(s * .075, 0, 0, .055, .009, 'dark', (R(90), 0, 0)) for s in (-1, 1)] + [cyl(0, 0, .012, .006, .05, 'dark', (0, R(90), 0))] + [cyl(s * .135, .07, .01, .005, .15, 'dark', (R(90), 0, 0)) for s in (-1, 1)] + [ball(.128, -.008, .02, .012, 'greenglow')], (-.05, -.02, .47), (R(-6), 0, R(10)), 1.15)
+    rg = [ring(.12, -.03, .5, .05, .004, 'glow', (R(90), 0, 0)) for k in range(3)]
+    K = [(0, 0), (.035, .045), (0, .085), (-.035, .045), (0, 0)]
+    def go(t):
+        i = min(3, int(t * 4)); u = ease(min(1, (t * 4 - i) * 1.8)); a, b = K[i], K[i + 1]; dx, dz = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u; pr = .012 * max(0, math.sin(math.pi * ((t * 4 - i) - .6) / .4)) if (t * 4 - i) > .6 else 0
+        f.location = (.11 + dx, -.13 + pr, .16 + dz - .0); f2.location = (dx, pr, dz)
+        for k, q in enumerate(rg): p = (t * 2 + k / 3) % 1; q.scale = [.25 + 1.15 * p] * 3; q.location = (.2, -.02, .5); q.data.materials[0] = MATS['glow'] if p < .8 else MATS['ghost']
+    go(0); return go
+def storyforge():
+    def clap():
+        box(0, 0, .15, .46, .03, .3, 'dark', .008); [box(-.18 + k * .093, -.017, .27, .05, .003, .045, 'cream', 0, (0, R(25), 0)) for k in range(5)]; text('SCENE 1', -.02, -.017, .19, .05, 'cream', ext=.001); box(0, -.017, .155, .4, .002, .004, 'cream', 0); text('human + AI', -.02, -.017, .11, .046, 'cream', ext=.001); box(0, -.017, .07, .4, .002, .004, 'cream', 0)
+    group(since(clap), (0, .06, .02), (R(-7), 0, R(-8)), 1.05)
+    top = group([box(.23, 0, .022, .46, .03, .045, 'dark', .006)] + [box(.05 + k * .093, -.017, .022, .05, .003, .046, 'cream', 0, (0, R(-25), 0)) for k in range(5)], (-.236, .058, .342), (R(-7), R(-24), R(-8)), 1.05)
+    ch = [ring(-.2 + k * .068, -.2, .045, .034, .009, 'brass', ((R(90) if k % 2 else R(25)), 0, 0)) for k in range(5)]; seal = group([cyl(0, 0, 0, .07, .022, 'red', (R(78), 0, 0), bevel=.007), text('S', 0, -.016, .002, .08, 'yellow', (R(78), 0, 0), .003)], (.2, -.2, .075)); seal.children[0].data.materials[0] = MATS['burgundy']
+    def go(t):
+        u = ease(min(1, t / .16)) ** 2 - ease(min(1, max(0, (t - .3) / .4))); top.rotation_euler.y = R(-24) * (1 - u) - R(5) * math.sin(math.pi * min(1, max(0, (t - .16) / .09)))
+        for k, c in enumerate(ch): c.location.z = .045 + .022 * max(0, math.sin(math.pi * min(1, max(0, (t - .3 - k * .07) / .2))))
+        seal.rotation_euler.y = 0; seal.scale = [1 + .12 * max(0, math.sin(math.pi * min(1, max(0, (t - .65) / .2))))] * 3
+    return go
+def missionmind():
+    pl = ball(.12, .12, .2, .17, 'blue'); [ball(.12 + math.sin(a) * .13, .12 - math.cos(a) * .13, .2 + z, .06, 'leaf', (1, .7, .6)) for a, z in ((-.5, .05), (.3, -.06), (.9, .07))]; ring(.12, .12, .2, .235, .007, 'brass', (R(68), R(14), 0))
+    def rk(): cyl(0, 0, .16, .05, .22, 'cream', bevel=.004); cyl(0, 0, .32, .05, .1, 'red', r2=.004); ball(0, -.045, .2, .021, 'blue'); [box(math.cos(a) * .058, math.sin(a) * .058, .075, .05, .01, .08, 'red', .003, (0, 0, a)) for a in (.5, 2.6, 4.7)]; cyl(0, 0, .045, .032, .03, 'steel', r2=.026)
+    r_ = since(rk); fl = cyl(0, 0, -.03, .003, .12, 'flame', r2=.024); g = group(r_ + [fl], (-.17, -.1, .12), (R(4), R(14), 0), 1.05); mo = ball(0, 0, 0, .026, 'steel'); q = Matrix.Rotation(R(14), 3, 'Y') @ Matrix.Rotation(R(68), 3, 'X'); random.seed(8); [ball(random.uniform(-.3, .32), .33, random.uniform(.1, .7), random.uniform(.003, .007), 'glow') for k in range(16)]
+    def go(t): mo.location = Vector((.12, .12, .2)) + q @ Vector((math.cos(TAU * t - 1) * .235, math.sin(TAU * t - 1) * .235, 0)); g.location.z = .12 + .035 * sin(t); fl.scale = (1, 1, 1 + .3 * sin(6 * t)); pl.rotation_euler.z = TAU * t
+    go(0); return go
+def orcentax():
+    c = [box(0, 0, 0, .3, .42, .05, 'ink', .016), box(0, .14, .028, .25, .08, .006, 'okay', .004), text('42,188', .115, .135, .033, .058, 'ink', (0, 0, 0), .001, 'RIGHT')]; keys = [box(-.09 + (k % 4) * .06, .06 - (k // 4) * .062, .034, .046, .046, .02, 'brass' if k % 4 == 3 else 'cream', .006) for k in range(16)]
+    group(c + keys, (.12, -.02, .2), (R(52), 0, R(-12)), 1); box(.13, .12, .09, .3, .06, .18, 'wood', .01, (R(-20), 0, R(-12)))
+    roll = cyl(-.17, .1, .09, .06, .17, 'paper', (0, R(90), 0)); [cyl(-.17 + s * .1, .1, .09, .072, .016, 'brass', (0, R(90), 0), bevel=.004) for s in (-1, 1)]
+    rows = [box(-.02 * (k % 2), -.006, 0, .11 - .03 * (k % 3), .003, .011, 'ink', 0) for k in range(7)]; rg = group(rows + [box(0, 0, .25, .16, .005, .5, 'paper', .001)], (-.17, .03, .09), (R(-6), 0, 0)); tot = box(-.17, -.15, .015, .2, .13, .012, 'red', .004, (0, 0, R(14))); text('PAID', -.17, -.155, .0225, .06, 'cream', (0, 0, R(14)), .001)
+    def go(t):
+        for k, o in enumerate(rows): z = .02 + ((k * .065 + .455 * t) % .455); o.location.z = z; o.scale.x = min(1, z / .04, (.475 - z) / .03)
+        roll.rotation_euler.x = -TAU * t
+        for k, o in enumerate(keys): o.location.z = .034 - .012 * max(0, 1 - abs(((t * 6 - (k * 5 % 6)) + 3) % 6 - 3) * 3)
+    go(0); return go
+
+BOXES = [('lifeline', lifeline), ('pitmind', pitmind), ('vuelta', vuelta), ('faro', faro), ('llegue', llegue), ('night-desk', nightdesk), ('performance-passport', performance), ('perfume-passport', perfume), ('token-station', token), ('mercado-bruma', mercado), ('tallyhound', tallyhound), ('opsflow', opsflow), ('true-cost-switcher', truecost), ('bookswap', bookswap), ('orcen-valuation-kit', orcen), ('rebound', rebound), ('by-ear', byear), ('storyforge', storyforge), ('missionmind', missionmind), ('orcen-tax', orcentax)]
 
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; M()
 m = bpy.data.materials.new('beam'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); t = nt.nodes.new('ShaderNodeBsdfTransparent'); x = nt.nodes.new('ShaderNodeMixShader')
-e.inputs[0].default_value = hexc('#ffdf9c'); e.inputs[1].default_value = 1.2; x.inputs[0].default_value = .11; nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(e.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0]); MATS['beam'] = m
+e.inputs[0].default_value = hexc('#ffdf9c'); e.inputs[1].default_value = 1.2; x.inputs[0].default_value = .13; nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(e.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0]); MATS['beam'] = m
+for n, c, st, mix in (('mist', '#ffe2b8', .9, .35), ('steam', '#ffffff', .5, .1), ('ghost', '#000000', 0, 0)):
+    k = m.copy(); k.name = n; b = k.node_tree; [setattr(q.inputs[0], 'default_value', hexc(c)) or setattr(q.inputs[1], 'default_value', st) for q in b.nodes if q.type == 'EMISSION']; [setattr(q.inputs[0], 'default_value', mix) for q in b.nodes if q.type == 'MIX_SHADER']; MATS[n] = k
+mat('okay', '#9fe0b4', .5); mat('warm', '#f0913a', .6, emit=.35); mat('flame', '#ff9a3c', .5, emit=5)
+ease = lambda t: t * t * (3 - 2 * t)
 FONT = None
 for f in ('C:/Windows/Fonts/georgia.ttf', 'C:/Windows/Fonts/times.ttf'):
     if os.path.exists(f): FONT = bpy.data.fonts.load(f); break
@@ -265,15 +382,39 @@ try:
     for d in p.devices: d.use = d.type == 'OPTIX'
     sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPTIX'
 except Exception as ex: print('CPU', ex)
-ease = lambda t: t * t * (3 - 2 * t)
 for i, (slug, make) in enumerate(BOXES):
     if ONLY and slug not in ONLY: continue
     COL = bpy.data.collections.new(slug); sc.collection.children.link(COL)
-    objs = since(make); g = group(objs, (.035, .4, Z0), (0, 0, 0), 1.02); num.data.body = f'{i + 1:02d}'
-    for k in ([0, N - 1] if N < 0 else range(N)):
-        t = k / max(1, N - 1); a = ease(t); piv.rotation_euler = (0, 0, -R(84) * a); inner.energy = 9 * a; front.energy = 3.2 * a
-        for o in COL.objects: o.hide_render = k == 0
-        r.filepath = os.path.join(OUT, slug, f'{k:02d}.png'); bpy.ops.render.render(write_still=True)
+    n0 = set(COL.objects); go = make(); g = group([o for o in COL.objects if o not in n0], (.035, .4, Z0), (0, 0, 0), 1.02); num.data.body = f'{i + 1:02d}'
+    def shoot(name):
+        r.filepath = os.path.join(OUT, slug, name); bpy.ops.render.render(write_still=True)
+    def door_at(a): piv.rotation_euler = (0, 0, -R(84) * a); inner.energy = 9 * a; front.energy = 3.2 * a
+    if MODE in ('open', 'both'):
+        for k in range(N):
+            door_at(ease(k / max(1, N - 1)))
+            for o in COL.objects: o.hide_render = k == 0
+            shoot(f'{k:02d}.png')
+    if MODE in ('loop', 'both'):
+        door_at(1); LN = 24
+        for k in ([int(v) for v in os.environ['VAULT_FRAMES'].split(',')] if os.environ.get('VAULT_FRAMES') else range(LN)): go(k / LN); bpy.context.view_layer.update(); shoot(f'l{k:02d}.png')
+    if MODE == 'wall':   # keep this box: move it to its place and give it its own door, frame and lights
+        off = Vector((i % 5, 0, -(i // 5) * 1.18)); a = (1, 1, 1, 1, 1, 1, 1, .3)[i % 8]; go(.0); new = {}
+        g.location += off
+        for o in list(base.objects):
+            if o.name in ('key', 'fill', 'soft') or o.type == 'CAMERA': continue
+            c = o.copy(); new[o] = c; COL.objects.link(c)
+            if o.type == 'LIGHT': c.data = o.data.copy(); c.data.energy = {'inner': 9, 'front': 3.2}[o.name] * a
+            if o is num: c.data = o.data.copy()
+        for o, c in new.items():
+            if o.parent: c.parent = new[o.parent]
+            else: c.location = o.location + off
+        new[piv].rotation_euler = (0, 0, -R(84) * a); print('DONE', slug, flush=True); continue
     for o in list(COL.objects): bpy.data.objects.remove(o, do_unlink=True)
     sc.collection.children.unlink(COL); print('DONE', slug, flush=True)
-if not ONLY: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'vault.blend'))
+if MODE == 'wall':
+    for o in list(base.objects):
+        if o.name not in ('key', 'fill', 'soft') and o.type != 'CAMERA': o.hide_render = True; o.hide_viewport = True
+    for n in ('key', 'fill', 'soft'): o = bpy.data.objects[n]; o.location += Vector((2, 0, -1.8)); o.data.size *= 2; o.data.energy *= 1.9
+    co.location = (4.5, -7.6, -.55); co.rotation_euler = (Vector((1.45, 0, -1.8)) - co.location).to_track_quat('-Z', 'Y').to_euler(); cam.shift_y = 0; cam.lens = 56
+    r.resolution_x = WPX; r.resolution_y = round(WPX * .525); r.filepath = os.path.join(OUT, 'wall.png'); bpy.ops.render.render(write_still=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'Vault_wall.blend'))
