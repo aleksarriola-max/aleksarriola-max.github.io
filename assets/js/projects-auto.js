@@ -40,7 +40,8 @@ window.PROJECTS_ES = {
   "poster": "assets/videos/projects/by-ear-poster.jpg",
   "kicker": "Accessibility · Vision AI · Camera glasses",
   "cats": [
-   "AI & Agents"
+   "AI & Agents",
+   "Live Apps"
   ],
   "t": "Helps a blind person use flat glass panels, like a microwave with no real buttons. Camera glasses watch their finger, a voice says where to move it, and the display is checked after every press. It never starts anything on its own, and it refuses ovens and stoves.",
   "tags": [
@@ -51,6 +52,10 @@ window.PROJECTS_ES = {
    "Accessibility"
   ],
   "links": [
+   {
+    "label": "Launch live app ↗",
+    "href": "https://aleksarriola-max.github.io/by-ear/"
+   },
    {
     "label": "Code ↗",
     "href": "https://github.com/aleksarriola-max/by-ear"
