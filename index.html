@@ -100,6 +100,24 @@ body.constellation-on #coding-projects .coding-project .tag { background: #23372
 body.constellation-on #coding-projects .coding-project .btn-ghost,
 body.constellation-on #coding-projects .coding-project dt,
 body.constellation-on #coding-projects .coding-project > div:first-of-type { color: inherit !important; }
+.quiet-scroll { scrollbar-width: thin; scrollbar-color: #5f7a6b transparent; }
+/* The night sky sits behind Coding and Writing, so their headings must be light. */
+body.constellation-on #coding-projects > div > div:first-of-type,
+body.constellation-on #coding-projects > div > div:first-of-type > div,
+body.constellation-on [data-screen-label="Writing"] > div > div:first-of-type,
+body.constellation-on [data-screen-label="Writing"] > div > div:first-of-type > div,
+body.constellation-on #coding-projects .coding-project .btn-secondary:not(form *) { color: #eef4e7 !important; }
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest),
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest) button,
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest) button *,
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest) p { color: #eef4e7 !important; }
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest) { border-color: #2f4238 !important; }
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest):has([aria-expanded="true"]) { background: #17241e !important; }
+body.constellation-on [data-screen-label="Writing"] [id^="essay-"]:not(#essay-latest):has([aria-expanded="true"]) :is(p, div, li, a, span) { color: #eef4e7 !important; }
+body.constellation-on [data-screen-label="Finance page"] :is(.i6-num, span:has(> .i6-num)) { color: #8a5a12 !important; }
+body.constellation-on #scanner figcaption, body.constellation-on #scanner figcaption * { color: #c9d6cc !important; }
+/* Every other page is light, so the trail of stars must be dark there. */
+body.constellation-on section:not(#coding-projects):not([data-screen-label="Writing"]) .constellation-trail a { color: #24392f !important; }
 body.constellation-on #coding-projects .coding-project form { background: #eef4e7 !important; color: #17241e; }
 </style>
 <script>
@@ -727,7 +745,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
           <span>Fig. 0 — The model proposes. Code enforces.</span>
           <span style="display:flex;gap:18px;font-variant-numeric:tabular-nums"><span>Proposed <b ref="{{ cProp }}" style="display:inline-block;min-width:3ch;color:var(--color-text)">0</b></span><span>Executed <b ref="{{ cExec }}" style="display:inline-block;min-width:3ch;color:var(--color-accent-700)">0</b></span><span>Escalated <b ref="{{ cEsc }}" style="display:inline-block;min-width:3ch;color:var(--color-text)">0</b></span></span>
         </div>
-        <div style="overflow-x:auto">
+        <div class="quiet-scroll" style="overflow-x:auto;overflow-y:hidden">
           <svg ref="{{ svgRef }}" sc-camel-view-box="0 0 1000 290" style="display:block;width:100%;min-width:720px;height:auto;font-family:var(--font-heading)">
             <line data-draw="1" x1="15" y1="110" x2="985" y2="110" stroke="var(--color-neutral-400)" stroke-width="1"></line>
             <line x1="500" y1="150" x2="500" y2="212" stroke="var(--color-neutral-500)" stroke-dasharray="3 4"></line>
@@ -1082,7 +1100,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
           </div>
           <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--color-divider);align-self:start"><sc-for list="{{ D.lifelineSpecs }}" as="s" hint-placeholder-count="6"><dt style="padding:9px 16px 9px 0;border-bottom:1px solid var(--color-divider);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-neutral-700)">{{ s.k }}</dt><dd style="margin:0;padding:9px 0;border-bottom:1px solid var(--color-divider)">{{ s.v }}</dd></sc-for></dl>
         </div>
-        <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink)">From the hackathon</div>
+        <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:inherit">From the hackathon</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
           <sc-for list="{{ gallery }}" as="im" hint-placeholder-count="5"><a href="{{ im.src }}" target="_blank" class="duotone" style="display:block;aspect-ratio:4/3;background:var(--color-neutral-300)"><img sc-camel-src="{{ im.src }}" alt="{{ im.alt }}" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"></a></sc-for>
         </div>
