@@ -41,45 +41,51 @@ async function tour(browser,slug){
   if(url?.startsWith('repo:')){site=await localSite(url.slice(5));url=site.url;}
   if(!url)throw new Error('no live link to record');
   const ctx=await browser.newContext({viewport:{width:W,height:H},locale:cfg.tour?.locale||'en-US',colorScheme:cfg.tour?.colorScheme||'light'});
-  const page=await ctx.newPage();const log=[];let cur=[W/2,H/2],cap='';
+  const page=await ctx.newPage();const smooth=!!cfg.tour?.smooth;
+  if(smooth)await page.clock.install();   // heavy 3D: stop the page's clock and take the film frame by frame
+  const log=[];let cur=[W/2,H/2],cap='';
   page.on('dialog',d=>d.dismiss().catch(()=>{}));
   const res=await page.goto(url,{waitUntil:'load',timeout:90000});
   if(res&&res.status()>=400)throw new Error(`${url} answered ${res.status()}`);
   await sleep(cfg.tour?.settle??5000);
   const steps=cfg.tour?.steps?.length?cfg.tour.steps:[{say:cfg.title},{wait:2500},{scroll:700},{scroll:700},{scroll:700},{wait:1200}];
   const tmp=mkdtempSync(path.join(os.tmpdir(),'frames-'));const frames=[];
-  let posterDone=false;
+  let posterDone=false,rolling=false,film=0;const FPS=15;
+  const cut=async()=>{await page.clock.fastForward(1000/FPS);const n=`${tmp}/${String(frames.length).padStart(5,'0')}.jpg`;await page.screenshot({path:n,type:'jpeg',quality:88});frames.push([n,film]);film+=1/FPS;};
+  const pause=async ms=>{if(!smooth||!rolling)return sleep(ms);for(let i=0;i<Math.max(1,Math.round(ms*FPS/1000));i++)await cut();};
   const show=v=>page.evaluate(v=>['__cap','__cur'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.visibility=v;}),v).catch(()=>{});
   const poster=async()=>{await show('hidden');await page.screenshot({path:`${OUT}/${slug}-poster.jpg`,type:'jpeg',quality:78});posterDone=true;await show('');};
   const run=async s=>{
     if(s.say!==undefined)cap=s.say;
-    if(s.goto){await page.goto(new URL(s.goto,page.url()).href,{waitUntil:'load',timeout:60000});await sleep(s.settle??2000);}
+    if(s.goto){await page.goto(new URL(s.goto,page.url()).href,{waitUntil:'load',timeout:60000});await pause(s.settle??2000);}
     await overlay(page,cap,cur);
     if(s.click||s.type||s.select){
       const el=await find(page,s.click||s.into||s.select);await el.scrollIntoViewIfNeeded().catch(()=>{});
-      const b=await el.boundingBox();if(b){cur=[b.x+b.width/2,b.y+b.height/2];await overlay(page,cap,cur);await sleep(650);}
+      const b=await el.boundingBox();if(b){cur=[b.x+b.width/2,b.y+b.height/2];await overlay(page,cap,cur);await pause(650);}
       if(s.click)await el.click({timeout:6000}).catch(()=>el.dispatchEvent('click'));
       if(s.type){await el.click({timeout:6000});if(s.replace)await el.fill('');await el.pressSequentially(s.type,{delay:65});}
       if(s.select)await el.selectOption(s.option);
-      await sleep(s.after??1400);await overlay(page,cap,cur);
+      await pause(s.after??1400);await overlay(page,cap,cur);
     }
-    if(s.press){await page.keyboard.press(s.press);await sleep(500);}
-    if(s.to){const el=await find(page,s.to);await el.evaluate(e=>e.scrollIntoView({behavior:'smooth',block:'start'}));await sleep(1500);}
-    if(s.scroll){const n=Math.ceil(Math.abs(s.scroll)/22);await page.mouse.move(cur[0],cur[1]);for(let i=0;i<n;i++){await page.mouse.wheel(0,s.scroll/n);await sleep(28);}await sleep(500);}
-    if(s.wait)await sleep(s.wait);
-    if(s.poster)await poster();
+    if(s.press){await page.keyboard.press(s.press);await pause(500);}
+    if(s.to){const el=await find(page,s.to);await el.evaluate(e=>e.scrollIntoView({behavior:'smooth',block:'start'}));await pause(1500);}
+    if(s.scroll){const n=Math.ceil(Math.abs(s.scroll)/(smooth?50:22));await page.mouse.move(cur[0],cur[1]);for(let i=0;i<n;i++){smooth?await page.evaluate(d=>scrollBy({top:d,behavior:'instant'}),s.scroll/n):await page.mouse.wheel(0,s.scroll/n);await pause(28);}await pause(500);}
+    if(s.wait)await pause(s.wait);
+    if(s.poster){await poster();}
   };
   const attempt=async(s,i,tag)=>{try{await run(s);}catch(e){log.push(`${tag} ${i+1}: ${e.message.split('\n')[0]}`);}};
   for(const[i,s]of(cfg.tour?.setup||[]).entries())await attempt(s,i,'setup');   // before the camera starts
-  const cdp=await ctx.newCDPSession(page);let on=true;const t0=Date.now();
+  const t0=Date.now(),late=()=>smooth?film>60:Date.now()-t0>75000;let cdp,on=true;
+  if(smooth){rolling=true;await page.clock.pauseAt(await page.evaluate(()=>Date.now())+2000);}
+  else{cdp=await ctx.newCDPSession(page);
   cdp.on('Page.screencastFrame',f=>{cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});if(!on)return;const n=`${tmp}/${String(frames.length).padStart(5,'0')}.jpg`;writeFileSync(n,Buffer.from(f.data,'base64'));frames.push([n,f.metadata.timestamp]);});
-  await cdp.send('Page.startScreencast',{format:'jpeg',quality:88,maxWidth:W,maxHeight:H});
-  for(const[i,s]of steps.entries()){if(Date.now()-t0>75000){log.push('stopped at 75 seconds');break;}await attempt(s,i,'step');}
-  await overlay(page,cap,cur);await sleep(1200);on=false;await cdp.send('Page.stopScreencast').catch(()=>{});
+  await cdp.send('Page.startScreencast',{format:'jpeg',quality:88,maxWidth:W,maxHeight:H});}
+  for(const[i,s]of steps.entries()){if(late()){log.push('stopped: too long');break;}await attempt(s,i,'step');}
+  await overlay(page,cap,cur);await pause(1200);on=false;await cdp?.send('Page.stopScreencast').catch(()=>{});
   if(!posterDone)await poster();
   await ctx.close();site?.close();
   if(frames.length<5)throw new Error('almost nothing was recorded');
-  const end=frames.at(-1)[1]+.8;
+  const end=frames.at(-1)[1]+(smooth?1/FPS:.8);
   writeFileSync(`${tmp}/list.txt`,frames.map(([n,t],i)=>`file '${n}'\nduration ${Math.max(.001,(frames[i+1]?.[1]??end)-t).toFixed(4)}`).join('\n')+`\nfile '${frames.at(-1)[0]}'\n`);
   for(const crf of[23,28,32]){
     execFileSync('ffmpeg',['-y','-loglevel','error','-f','concat','-safe','0','-i',`${tmp}/list.txt`,'-vf',`fps=30,scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,format=yuv420p`,'-c:v','libx264','-preset','medium','-crf',String(crf),'-movflags','+faststart',`${OUT}/${slug}.mp4`]);
