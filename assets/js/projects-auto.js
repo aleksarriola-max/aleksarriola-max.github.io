@@ -19,7 +19,9 @@ window.PROJECTS_ES = {
  "Prices the real cost of moving between two holdings, such as crypto, a tokenized fund, an ETF or a mutual fund, and says whether lower fees ever pay it back. Every line of the receipt shows its formula, source and date. When a source is missing it says so instead of guessing.": "Calcula el costo real de cambiar entre dos inversiones, como cripto, un fondo tokenizado, un ETF o un fondo mutuo, y dice si las comisiones más bajas llegan a compensarlo. Cada línea del recibo muestra su fórmula, fuente y fecha. Si falta una fuente, lo dice en vez de adivinar.",
  "Fees & payback · TypeScript": "Comisiones y recuperación · TypeScript",
  "A neighborhood book exchange. Swipe through books for sale or swap nearby, list your own with details filled in from public catalogs, then chat, agree on a place to meet and hand it over with a QR code. Includes shelves, wishlists, groups, and reporting and blocking.": "Un intercambio de libros entre vecinos. Desliza entre libros en venta o intercambio cerca de ti, publica los tuyos con datos completados desde catálogos públicos, conversa, acuerda dónde verse y entrégalo con un código QR. Incluye estantes, listas de deseos, grupos, y reportar y bloquear.",
- "Book marketplace · React + Supabase": "Intercambio de libros · React + Supabase"
+ "Book marketplace · React + Supabase": "Intercambio de libros · React + Supabase",
+ "Turns one month of business figures into a tax report for Guatemala or the United States. It shows what is due and when, explains each form, exports to Excel and compares ways to lower the bill. It runs in the browser, so nothing you type leaves your computer. In English and Spanish.": "Convierte un mes de cifras de un negocio en un informe fiscal para Guatemala o Estados Unidos. Muestra qué se debe y cuándo, explica cada formulario, exporta a Excel y compara formas de bajar el impuesto. Funciona en el navegador, así que nada de lo que escribes sale de tu computadora. En inglés y español.",
+ "Tax planning · Guatemala and US": "Planeación fiscal · Guatemala y EE. UU."
 };
 (function (list) {
   var P = window.PORTFOLIO; if (!P || !P.coding) return;
@@ -308,6 +310,34 @@ window.PROJECTS_ES = {
    {
     "label": "Code ↗",
     "href": "https://github.com/aleksarriola-max/bookswap"
+   }
+  ]
+ },
+ {
+  "title": "Orcen Tax",
+  "slug": "orcen-tax",
+  "video": "assets/videos/projects/orcen-tax.mp4",
+  "poster": "assets/videos/projects/orcen-tax-poster.jpg",
+  "kicker": "Tax planning · Guatemala and US",
+  "cats": [
+   "Finance",
+   "Live Apps"
+  ],
+  "t": "Turns one month of business figures into a tax report for Guatemala or the United States. It shows what is due and when, explains each form, exports to Excel and compares ways to lower the bill. It runs in the browser, so nothing you type leaves your computer. In English and Spanish.",
+  "tags": [
+   "JavaScript",
+   "Excel export",
+   "Tax",
+   "Bilingual"
+  ],
+  "links": [
+   {
+    "label": "Launch live app ↗",
+    "href": "https://aleksarriola-max.github.io/orcen-tax/"
+   },
+   {
+    "label": "Code ↗",
+    "href": "https://github.com/aleksarriola-max/orcen-tax"
    }
   ]
  }
