@@ -65,6 +65,7 @@ def page(p):
       <p><a href="/{VID}/{s}.mp4">Open the MP4 directly</a></p>
     </section>{how}{note}
   </main>
+  <script src="/assets/js/project-box.js" defer></script>
 </body>
 </html>
 '''
@@ -96,6 +97,10 @@ def main():
     block=a+'\n## Recent projects\n'+''.join(f"- {p['title']}: {p['summary']} {SITE}/projects/{p['slug']}/\n" for p in ready)+b
     t=re.sub(re.escape(a)+'.*?'+re.escape(b),lambda m:block,t,flags=re.S) if a in t else t.rstrip()+'\n\n'+block+'\n'
     open('llms.txt','w',encoding='utf-8').write(t)
+    tag='<script src="/assets/js/project-box.js" defer></script>'   # older, hand-written project pages get their box too
+    for f in glob.glob('projects/*/index.html'):
+        t=open(f,encoding='utf-8').read()
+        if tag not in t: open(f,'w',encoding='utf-8').write(t.replace('</body>','  '+tag+'\n</body>'))
     print(f'published {len(ready)}: '+', '.join(p['slug'] for p in ready))
     if waiting: print('::warning::waiting for a tour: '+', '.join(p['slug'] for p in waiting))
 if __name__=='__main__': main()
