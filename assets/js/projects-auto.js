@@ -2,6 +2,8 @@
 window.PROJECTS_ES = {
  "Checks that patients understood their discharge instructions before they go home. Alma, a wool nurse, explains the care and asks what you would do. You answer in your own words, in English or Spanish. If something is unclear she explains it another way, and a second miss alerts your real nurse. Plain code judges the answers, not a model.": "Comprueba que el paciente entendió sus instrucciones de alta antes de irse a casa. Alma, una enfermera de lana, explica el cuidado y pregunta qué harías. Respondes con tus palabras, en inglés o español. Si algo no queda claro lo explica de otra forma, y al segundo fallo avisa a tu enfermera real. Las respuestas las juzga código, no un modelo.",
  "Health · Voice AI · Build Break hackathon": "Salud · IA de voz · Hackathon Build Break",
+ "A skincare bottle that says “not yet”. After a skin procedure, strong creams have to wait, and how long depends on the person. Tap the bottle with a phone and it answers from that person’s own recovery plan. Rules decide the date, and AI only words the answer. In English, Spanish and French.": "Un frasco de cuidado de la piel que dice “todavía no”. Después de un procedimiento, las cremas fuertes tienen que esperar, y cuánto depende de cada persona. Tocas el frasco con el teléfono y responde según el plan de recuperación de esa persona. Las reglas deciden la fecha y la IA solo redacta la respuesta. En inglés, español y francés.",
+ "Skin health · L’Oréal Brandstorm 2027 · In progress": "Salud de la piel · L’Oréal Brandstorm 2027 · En construcción",
  "After a disaster, write one email and FARO looks for your family. It asks the person who was found before it tells anyone, because the people searching are not always safe to be found by. The model reads the emails, tested code decides, and every sentence it sends was written by hand. Works in English, Spanish, Portuguese and French.": "Después de un desastre, escribe un correo y FARO busca a tu familia. Le pregunta a la persona encontrada antes de avisar a nadie, porque quien busca no siempre es alguien seguro. El modelo lee los correos, código probado decide, y cada frase que envía fue escrita a mano. Funciona en inglés, español, portugués y francés.",
  "Disaster response · AI agent": "Respuesta a desastres · Agente de IA",
  "Simulates a newcomer family’s first 90 days in Massachusetts, where one late errand can cost them the rent. Every errand is a door that holds up the next. Delay one and see what falls: the license, the job, the first pay, then the home. In English and Spanish, with an official source behind each fact.": "Simula los primeros 90 días de una familia recién llegada a Massachusetts, donde un trámite tarde puede costar la renta. Cada trámite es una puerta que sostiene a la siguiente. Atrasa uno y mira qué cae: la licencia, el trabajo, la primera paga y luego la casa. En inglés y español, con una fuente oficial detrás de cada dato.",
@@ -55,6 +57,31 @@ window.PROJECTS_ES = {
    {
     "label": "Code ↗",
     "href": "https://github.com/aleksarriola-max/vuelta"
+   }
+  ]
+ },
+ {
+  "title": "Rebound",
+  "slug": "rebound",
+  "video": "assets/videos/projects/rebound.mp4",
+  "poster": "assets/videos/projects/rebound-poster.jpg",
+  "kicker": "Skin health · L’Oréal Brandstorm 2027 · In progress",
+  "cats": [
+   "AI & Agents",
+   "Live Apps"
+  ],
+  "t": "A skincare bottle that says “not yet”. After a skin procedure, strong creams have to wait, and how long depends on the person. Tap the bottle with a phone and it answers from that person’s own recovery plan. Rules decide the date, and AI only words the answer. In English, Spanish and French.",
+  "tags": [
+   "JavaScript",
+   "3D",
+   "Health",
+   "NFC",
+   "Cloudflare"
+  ],
+  "links": [
+   {
+    "label": "Launch live app ↗",
+    "href": "https://rebound-8xg.pages.dev"
    }
   ]
  },
