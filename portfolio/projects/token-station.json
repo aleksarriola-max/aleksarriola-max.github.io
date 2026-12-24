@@ -33,35 +33,31 @@
     "poster": true
    },
    {
-    "scroll": 700,
-    "wait": 2000
-   },
-   {
-    "scroll": 800,
-    "wait": 2000
+    "scroll": 560,
+    "wait": 2500
    },
    {
     "say": "Which providers do the funds share?",
     "goto": "/#/network",
-    "wait": 4000
+    "wait": 3500
    },
    {
-    "scroll": 400,
-    "wait": 2000
+    "scroll": 300,
+    "wait": 2500
    },
    {
     "say": "Compare the six funds",
     "goto": "/#/compare",
-    "wait": 3000
+    "wait": 2500
    },
    {
-    "scroll": 400,
-    "wait": 1500
+    "scroll": 350,
+    "wait": 2000
    },
    {
     "say": "Audit a switch from one fund to another",
     "goto": "/#/switch",
-    "wait": 4000
+    "wait": 3500
    },
    {
     "scroll": 600,

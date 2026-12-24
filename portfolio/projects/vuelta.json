@@ -39,16 +39,25 @@
    },
    {
     "say": "Alma explains one part of your care",
-    "wait": 3000
+    "wait": 2500
    },
    {
     "say": "Then she asks what you would do",
     "click": "I'm ready for the question",
-    "after": 3500
+    "after": 3000
    },
    {
-    "scroll": 350,
-    "wait": 2500
+    "say": "Let’s answer wrong on purpose",
+    "click": "A wrong answer",
+    "after": 3000
+   },
+   {
+    "click": "Yes, that's it",
+    "after": 5000
+   },
+   {
+    "say": "She explains it another way, and the nurse’s board updates",
+    "wait": 4000
    },
    {
     "say": "How the answers are tested",
@@ -60,9 +69,9 @@
     "wait": 2000
    },
    {
-    "say": "Try to get past its guardrails",
+    "say": "You can try to get past its guardrails",
     "goto": "#/guardrails",
-    "wait": 3000
+    "wait": 2500
    },
    {
     "scroll": 500,

@@ -50,13 +50,16 @@
     "after": 3000
    },
    {
-    "say": "Add a tax estimate",
-    "click": "css=input[type=checkbox]",
-    "after": 2500
+    "say": "Swap what you hold and what you want",
+    "select": "From (X)",
+    "option": {
+     "index": 1
+    },
+    "after": 3500
    },
    {
-    "scroll": 500,
-    "wait": 2500
+    "scroll": 300,
+    "wait": 3000
    }
   ]
  }

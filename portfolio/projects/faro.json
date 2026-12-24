@@ -39,29 +39,33 @@
    },
    {
     "say": "FARO asks you before it tells anyone",
-    "wait": 5000
+    "wait": 4500
    },
    {
-    "say": "Why asking matters",
+    "say": "Say yes, and your shutters open",
+    "click": "css=label:has-text(\"YES\"), button:has-text(\"YES\")",
+    "after": 1500
+   },
+   {
+    "click": "Send my answer",
+    "after": 7000
+   },
+   {
+    "say": "Why asking first matters",
     "to": "css=#why",
-    "wait": 2500
-   },
-   {
-    "scroll": 900,
-    "wait": 1500
-   },
-   {
-    "scroll": 1100,
-    "wait": 1500
-   },
-   {
-    "say": "One town, the whole first night: each light is an email",
-    "scroll": 1300,
     "wait": 3000
    },
    {
-    "scroll": 1200,
-    "wait": 2000
+    "scroll": 1000,
+    "wait": 800
+   },
+   {
+    "scroll": 1000,
+    "wait": 800
+   },
+   {
+    "say": "One town, the whole first night: each light is an email",
+    "wait": 5000
    }
   ]
  }

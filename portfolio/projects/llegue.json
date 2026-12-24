@@ -22,39 +22,42 @@
  ],
  "note": "No newly arrived family has used it yet, and no lawyer has reviewed the rules.",
  "tour": {
-  "settle": 9000,
+  "settle": 12000,
   "steps": [
    {
     "say": "A family’s first 90 days in the United States",
-    "wait": 3500,
+    "wait": 2500,
     "poster": true
    },
    {
-    "say": "What if one errand is late?",
+    "say": "Every errand is a door. What if one is late?",
     "click": "Make one errand late",
-    "after": 6000
+    "after": 3500
    },
    {
-    "press": "Escape"
+    "say": "The permit is 7 days late",
+    "click": "Let it fall",
+    "after": 7500
+   },
+   {
+    "press": "Escape",
+    "wait": 800
    },
    {
     "say": "What if the license takes 3 more weeks?",
     "click": "wait 3 weeks for the license?",
-    "after": 3500
+    "after": 2500
    },
    {
-    "say": "The whole plan, errand by errand",
-    "scroll": 800,
+    "say": "The April 1 rent falls short",
+    "scroll": 600,
     "wait": 2500
    },
    {
-    "scroll": 800,
-    "wait": 2500
-   },
-   {
-    "scroll": 800,
-    "wait": 2000
+    "scroll": 600,
+    "wait": 1500
    }
-  ]
+  ],
+  "smooth": true
  }
 }
