@@ -1,0 +1,117 @@
+# Publishes new projects to the portfolio.
+#  - Every night: looks for public repos with the topic "portfolio", records a tour,
+#    and opens an issue with the draft. Reply "publish" on the issue to put it live.
+#  - When a file in portfolio/projects/ is committed: records what is missing and publishes it.
+#  - By hand (Actions tab > Run workflow): re-record tours, e.g. after an app changed.
+name: Portfolio Sync
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  push:
+    branches: ["main"]
+    paths: ["portfolio/projects/**"]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      record:
+        description: "Projects to re-record, separated by spaces (empty = only missing tours)"
+        required: false
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: portfolio-sync-${{ github.event_name == 'issue_comment' && github.run_id || 'main' }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  sync:
+    if: github.event_name != 'issue_comment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: find
+        if: github.event_name == 'schedule'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: python3 .github/portfolio/discover.py
+      - id: plan
+        env:
+          FOUND: ${{ steps.find.outputs.slugs }}
+          ASKED: ${{ inputs.record }}
+        run: |
+          for f in portfolio/projects/*.json; do s=$(basename "$f" .json)
+            [ -f "assets/videos/projects/$s.mp4" ] || echo "$s"; done > /tmp/list
+          for s in $FOUND $ASKED; do
+            if [[ "$s" =~ ^[a-z0-9-]+$ && -f "portfolio/projects/$s.json" ]]; then echo "$s"; fi; done >> /tmp/list
+          list=$(sort -u /tmp/list | xargs)
+          echo "To record: $list"; echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: Record tours
+        if: steps.plan.outputs.list != ''
+        env:
+          LIST: ${{ steps.plan.outputs.list }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          mkdir -p /tmp/pw && npm i --prefix /tmp/pw --silent playwright@1.55.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          ln -s /tmp/pw/node_modules node_modules
+          node .github/portfolio/record_tour.mjs $LIST
+          rm node_modules
+      - name: Build pages and check the site
+        run: |
+          if [ -f tour-report.json ]; then { echo '```json'; cat tour-report.json; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; rm tour-report.json; fi
+          python3 .github/portfolio/build.py | tee -a "$GITHUB_STEP_SUMMARY"
+          git add -A
+          python3 .github/scripts/check_site.py
+          python3 .github/scripts/check_secrets.py
+      - name: Publish, or ask first
+        env:
+          FOUND: ${{ steps.find.outputs.slugs }}
+        run: |
+          git diff --cached --quiet && { echo "Nothing new"; exit 0; }
+          if [ -z "$FOUND" ]; then
+            git commit -qm "Portfolio: publish projects and tours"
+            git pull -q --rebase && git push -q
+            gh workflow run static.yml
+          else
+            git checkout -qb portfolio/review && git commit -qm "Portfolio draft: $FOUND" && git push -qf origin portfolio/review
+            b="https://github.com/$GITHUB_REPOSITORY/blob/portfolio/review"
+            { for s in $FOUND; do
+                python3 -c 'import json,sys;p=json.load(open(f"portfolio/projects/{sys.argv[1]}.json"));print("### "+p["title"]+"\n"+p["summary"]+"\n")' "$s"
+                echo "[Watch the tour]($b/assets/videos/projects/$s.mp4) · [Edit the text]($b/portfolio/projects/$s.json)"; echo
+              done
+              echo "Reply **publish** to put this on your site. Close the issue to skip it for now."
+            } > /tmp/body.md
+            gh label create portfolio-review --color 92AC9B 2>/dev/null || true
+            n=$(gh issue list --label portfolio-review --state open --json number -q '.[0].number')
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file /tmp/body.md
+            else gh issue create --title "Ready for your portfolio: $FOUND" --label portfolio-review --assignee "$GITHUB_REPOSITORY_OWNER" --body-file /tmp/body.md; fi
+          fi
+  approve:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner &&
+      github.event.issue.user.login == 'github-actions[bot]' && contains(github.event.issue.labels.*.name, 'portfolio-review')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - env:
+          SAID: ${{ github.event.comment.body }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          word=$(echo "$SAID" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z')
+          [ "$word" = "publish" ] || { echo "Not a publish reply"; exit 0; }
+          git checkout -q origin/portfolio/review -- portfolio/projects assets/videos/projects
+          python3 .github/portfolio/build.py && git add -A
+          python3 .github/scripts/check_site.py && python3 .github/scripts/check_secrets.py
+          git commit -qm "Portfolio: publish approved projects" && git pull -q --rebase && git push -q
+          gh workflow run static.yml
+          gh issue close "$NUM" --comment "Published. It will be on the site in a few minutes."
