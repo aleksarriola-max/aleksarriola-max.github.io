@@ -51,10 +51,10 @@ async function tour(browser,slug){
   const steps=cfg.tour?.steps?.length?cfg.tour.steps:[{say:cfg.title},{wait:2500},{scroll:700},{scroll:700},{scroll:700},{wait:1200}];
   const tmp=mkdtempSync(path.join(os.tmpdir(),'frames-'));const frames=[];
   let posterDone=false,rolling=false,film=0;const FPS=15;
-  const cut=async()=>{await page.clock.fastForward(1000/FPS);const n=`${tmp}/${String(frames.length).padStart(5,'0')}.jpg`;await page.screenshot({path:n,type:'jpeg',quality:88});frames.push([n,film]);film+=1/FPS;};
+  const cut=async()=>{await page.clock.fastForward(1000/FPS);const n=`${tmp}/${String(frames.length).padStart(5,'0')}.jpg`;await page.screenshot({path:n,type:'jpeg',quality:88,timeout:120000});frames.push([n,film]);film+=1/FPS;};
   const pause=async ms=>{if(!smooth||!rolling)return sleep(ms);for(let i=0;i<Math.max(1,Math.round(ms*FPS/1000));i++)await cut();};
   const show=v=>page.evaluate(v=>['__cap','__cur'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.visibility=v;}),v).catch(()=>{});
-  const poster=async()=>{await show('hidden');await page.screenshot({path:`${OUT}/${slug}-poster.jpg`,type:'jpeg',quality:78});posterDone=true;await show('');};
+  const poster=async()=>{await show('hidden');await page.screenshot({path:`${OUT}/${slug}-poster.jpg`,type:'jpeg',quality:78,timeout:120000});posterDone=true;await show('');};
   const run=async s=>{
     if(s.say!==undefined)cap=s.say;
     if(s.goto){await page.goto(new URL(s.goto,page.url()).href,{waitUntil:'load',timeout:60000});await pause(s.settle??2000);}
@@ -76,7 +76,7 @@ async function tour(browser,slug){
   const attempt=async(s,i,tag)=>{try{await run(s);}catch(e){log.push(`${tag} ${i+1}: ${e.message.split('\n')[0]}`);}};
   for(const[i,s]of(cfg.tour?.setup||[]).entries())await attempt(s,i,'setup');   // before the camera starts
   const t0=Date.now(),late=()=>smooth?film>60:Date.now()-t0>75000;let cdp,on=true;
-  if(smooth){rolling=true;await page.clock.pauseAt(await page.evaluate(()=>Date.now())+2000);}
+  if(smooth){rolling=true;await page.clock.pauseAt(await page.evaluate(()=>Date.now())+2000);await page.screenshot({type:'jpeg',timeout:180000});}
   else{cdp=await ctx.newCDPSession(page);
   cdp.on('Page.screencastFrame',f=>{cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});if(!on)return;const n=`${tmp}/${String(frames.length).padStart(5,'0')}.jpg`;writeFileSync(n,Buffer.from(f.data,'base64'));frames.push([n,f.metadata.timestamp]);});
   await cdp.send('Page.startScreencast',{format:'jpeg',quality:88,maxWidth:W,maxHeight:H});}
