@@ -1,0 +1,90 @@
+{
+ "slug": "orcen-tax",
+ "title": "Orcen Tax",
+ "repo": "orcen-tax",
+ "date": "2026-08-11",
+ "live": "https://aleksarriola-max.github.io/orcen-tax/",
+ "kicker": "Tax planning · Guatemala and US",
+ "kicker_es": "Planeación fiscal · Guatemala y EE. UU.",
+ "cats": [
+  "Finance"
+ ],
+ "summary": "Turns one month of business figures into a tax report for Guatemala or the United States. It shows what is due and when, explains each form, exports to Excel and compares ways to lower the bill. It runs in the browser, so nothing you type leaves your computer. In English and Spanish.",
+ "summary_es": "Convierte un mes de cifras de un negocio en un informe fiscal para Guatemala o Estados Unidos. Muestra qué se debe y cuándo, explica cada formulario, exporta a Excel y compara formas de bajar el impuesto. Funciona en el navegador, así que nada de lo que escribes sale de tu computadora. En inglés y español.",
+ "tags": [
+  "JavaScript",
+  "Excel export",
+  "Tax",
+  "Bilingual"
+ ],
+ "how": [
+  "Pick a country and enter the month, or load the sample company.",
+  "Read the report: amounts, forms and due dates.",
+  "Choose strategies and see the new total."
+ ],
+ "note": "Planning estimates with simplified rates. Not a tax return and not tax advice.",
+ "tour": {
+  "settle": 1500,
+  "steps": [
+   {
+    "say": "One month of figures in, a tax report out",
+    "wait": 2500
+   },
+   {
+    "click": "New Client",
+    "after": 1500
+   },
+   {
+    "say": "Pick a country",
+    "click": "css=[onclick*=\"selectCountry('GT'\"]",
+    "after": 1200
+   },
+   {
+    "click": "Continue",
+    "after": 1500
+   },
+   {
+    "say": "Load a made-up café",
+    "click": "Load Demo",
+    "after": 2500
+   },
+   {
+    "say": "Generate the report",
+    "click": "Generate Tax Declarations",
+    "after": 3500,
+    "poster": true
+   },
+   {
+    "say": "What is due, and when",
+    "scroll": 420,
+    "wait": 3000
+   },
+   {
+    "say": "Projected cash needs for 12 months",
+    "click": "css=[onclick=\"switchTab('projection')\"]",
+    "after": 1500
+   },
+   {
+    "scroll": 500,
+    "wait": 3000
+   },
+   {
+    "say": "Then compare ways to lower the bill",
+    "click": "css=[onclick=\"goStep(4)\"]",
+    "after": 1500
+   },
+   {
+    "click": "css=[onclick=\"selectAllStrategies()\"]",
+    "after": 1500
+   },
+   {
+    "click": "css=[onclick=\"applyStrategies()\"]",
+    "after": 1500
+   },
+   {
+    "to": "css=#optimization-results",
+    "wait": 3500
+   }
+  ]
+ }
+}

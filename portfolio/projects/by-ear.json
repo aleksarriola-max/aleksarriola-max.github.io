@@ -1,0 +1,31 @@
+{
+ "slug": "by-ear",
+ "title": "By Ear",
+ "repo": "by-ear",
+ "date": "2026-12-23",
+ "kicker": "Accessibility · Vision AI · Camera glasses",
+ "kicker_es": "Accesibilidad · IA de visión · Lentes con cámara",
+ "cats": [
+  "AI & Agents"
+ ],
+ "summary": "Helps a blind person use flat glass panels, like a microwave with no real buttons. Camera glasses watch their finger, a voice says where to move it, and the display is checked after every press. It never starts anything on its own, and it refuses ovens and stoves.",
+ "summary_es": "Ayuda a una persona ciega a usar paneles de vidrio plano, como un microondas sin botones reales. Unos lentes con cámara miran su dedo, una voz le dice hacia dónde moverlo, y la pantalla se revisa después de cada toque. Nunca enciende nada por su cuenta, y rechaza hornos y estufas.",
+ "tags": [
+  "Computer vision",
+  "Voice",
+  "Blender",
+  "Android",
+  "Accessibility"
+ ],
+ "how": [
+  "Say what you want, like “two minutes thirty”.",
+  "Follow the voice: up, left, press.",
+  "It reads the display after each press and catches a wrong key."
+ ],
+ "note": "Tested on simulated glasses and simulated people. No blind person has used it yet.",
+ "tour": {
+  "film": "docs/by-ear-film.mp4",
+  "max": 75,
+  "posterAt": 6
+ }
+}
