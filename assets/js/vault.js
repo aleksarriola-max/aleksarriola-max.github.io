@@ -98,7 +98,7 @@
   Vault.prototype.run = function () {
     if (this.raf) return; var me = this, last = performance.now();
     var tick = function (t) {
-      var dt = Math.min(50, t - last), busy = false; last = t;
+      var dt = Math.min(300, t - last), busy = false; last = t;
       me.boxes.forEach(function (x) {
         if (!x.ready || x.f === x.want) return;
         x.f = still.matches ? x.want : x.want > x.f ? Math.min(x.want, x.f + dt / 42) : Math.max(x.want, x.f - dt / 26);
