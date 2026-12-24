@@ -3,13 +3,13 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Aleks Arriola — Portfolio</title>
-<meta name="description" content="Aleks Arriola — Finance & Accounting student at Hult building AI agents and automation for real financial workflows. Multi-agent LLM systems, quantitative finance, and financial modeling."/>
+<meta name="description" content="Aleks Arriola — Finance & Marketing student at Hult building AI agents and automation for real financial workflows. Multi-agent LLM systems, quantitative finance, and financial modeling."/>
 <meta name="author" content="Aleks Arriola"/>
 <meta name="keywords" content="Aleks Arriola, finance, investment banking, AI, agentic AI, blockchain, Sui, Python, financial modeling, DCF, LBO, equity research, Hult, portfolio"/>
 <meta name="theme-color" content="#0D1210"/>
 <link rel="canonical" href="https://aleksarriola-max.github.io/"/>
 <meta property="og:title" content="Aleks Arriola — Agentic AI, built for finance"/>
-<meta property="og:description" content="Finance & Accounting student building multi-agent LLM systems and automation for real financial workflows — where agentic AI meets quantitative finance."/>
+<meta property="og:description" content="Finance & Marketing student building multi-agent LLM systems and automation for real financial workflows — where agentic AI meets quantitative finance."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://aleksarriola-max.github.io/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
@@ -168,28 +168,100 @@
  .staging{position:fixed;left:14px;bottom:14px;z-index:30;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.06em;color:var(--gold2);background:rgba(var(--panel-rgb),.9);border:1px solid rgba(var(--acc-rgb),.3);border-radius:8px;padding:6px 10px;}
  .foot{position:relative;z-index:3;text-align:center;padding:8vh 7vw 10vh;border-top:1px solid var(--line);color:var(--muted);font-size:12px;}
 
- /* ---- cohesion pass ---- */
+ /* ---- editorial pass: one gutter, hairlines instead of boxes ---- */
+ :root{--gut:max(5vw,calc((100vw - 1180px)/2));--sec:clamp(56px,9vh,96px);}
+ h1.big,.stat .v,.rrow .no,.row .no,.flag .stats2 .v{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;}
+ nav{padding-left:var(--gut);padding-right:var(--gut);}
+ .hero{padding:110px 0 70px;margin-left:var(--gut);max-width:min(600px,calc(100vw - 2*var(--gut)));}
+ .hero{max-width:min(760px,calc(100vw - 2*var(--gut)));}
+ h1.big{font-size:clamp(3rem,6vw,5.6rem);}
+ .scrollcue{bottom:28px;}
  .homebody{position:relative;z-index:3;background-color:var(--navy);
-   background-image:linear-gradient(rgba(146,172,155,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(146,172,155,.05) 1px,transparent 1px);
-   background-size:46px 46px;box-shadow:0 -1px 0 var(--line);}
- .homebody .hsec{border-top:1px solid var(--line);}
- .homebody .hsec:first-child{border-top:none;}
- /* kill the alternating opaque bands — one unified surface */
- .hsec.band{background:transparent !important;backdrop-filter:none !important;border-bottom:none !important;max-width:1100px !important;margin:0 auto;}
- .hsec.band .wrap{max-width:none;}
- /* FIG + stat cells sit on a faint panel so the grid doesn't fight the content */
- .figwrap,.stat{background:rgba(var(--bg-rgb),.72);}
- .stats{background:var(--line);}
- /* recognition cards: equal height, badge pinned to bottom, number as corner watermark */
- .recog{align-items:stretch;}
- .rcard{display:flex;flex-direction:column;background:rgba(var(--bg-rgb),.55);}
- .rcard .rk{position:relative;z-index:1;}
- .rcard h4,.rcard p{position:relative;z-index:1;}
- .rcard .rn{top:auto;bottom:10px;right:16px;font-size:3rem;opacity:1;color:rgba(146,172,155,.1);}
- .rcard .badge{margin-top:auto;align-self:flex-start;}
- .rcard p{margin-bottom:14px;}
+   background-image:linear-gradient(rgba(146,172,155,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(146,172,155,.045) 1px,transparent 1px);
+   background-size:46px 46px;border-top:1px solid var(--line);}
+ .hsec{max-width:none;margin:0;padding:var(--sec) var(--gut);scroll-margin-top:90px;}
+ .hsec + .hsec{padding-top:0;}
+ .hsec .seclabel{margin-bottom:24px;}
+ .statement{max-width:38ch;text-wrap:pretty;}
+ .inner{max-width:none;margin:0;padding:150px var(--gut) var(--sec);}
+ /* FIG. 0 as line drawing */
+ .fighead{border-top:1px solid rgba(var(--acc-rgb),.45);padding-top:12px;margin-bottom:0;}
+ .fighead .t,.fighead .ct{font-size:12px;}
+ .figscroll{overflow-x:auto;}
+ svg.fig{min-width:860px;}
+ .fig .nbox{fill:var(--navy);stroke:rgba(var(--acc-rgb),.5);stroke-width:1;transition:stroke .25s;}
+ .fig .nbox.gate{stroke:var(--gold);stroke-width:1.5;}
+ .fig .nbox.on{fill:var(--navy);stroke:var(--gold2);stroke-width:2;}
+ .fig .nbox.esc{stroke-dasharray:4 4;}
+ .fig .nlabel{font-size:11px;fill:var(--muted);}
+ .fig .ntitle{font-size:21px;font-weight:600;}
+ .fig .ann{font-size:11px;opacity:1;}
+ .fig .dim{stroke:rgba(var(--acc-rgb),.45);stroke-width:1;fill:none;}
+ .fig .rail{stroke:rgba(var(--acc-rgb),.45);stroke-width:1;fill:none;}
+ .figcap{font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.6;max-width:70ch;border-top:1px solid var(--line);padding-top:14px;margin-top:0;}
+ /* stats: figures on a rule, no cells */
+ .stats{background:none;border:0;border-top:1px solid rgba(var(--acc-rgb),.45);border-radius:0;gap:0;overflow:visible;}
+ .stat{background:none;padding:22px 20px 0 0;}
+ .stat + .stat{border-left:1px solid var(--line);padding-left:20px;}
+ .stat .v{font-size:clamp(2.6rem,4.4vw,3.8rem);}
+ .stat .k{font-size:.92rem;}
+ .stat a{font-size:11px;padding:6px 0;margin-top:4px;}
+ /* recognition: ruled rows */
+ .rrow{display:grid;grid-template-columns:72px minmax(220px,1fr) minmax(0,1.7fr);gap:0 32px;align-items:baseline;border-top:1px solid var(--line);padding:26px 0;}
+ .rrow:first-child{border-top-color:rgba(var(--acc-rgb),.45);}
+ .rrow .no{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);line-height:1;}
+ .rrow h4{font-family:'Cormorant Garamond',serif;font-size:1.9rem;line-height:1.1;}
+ .rrow .rk{font-size:.9rem;line-height:1.5;color:var(--gold);margin-top:6px;}
+ .rrow p{font-size:1rem;line-height:1.7;color:var(--gold2);max-width:64ch;}
+ .tkmarq{border-color:var(--line);}
+ .hsec.tk{padding-left:0;padding-right:0;}
+ .hsec.tk .seclabel{padding:0 var(--gut);}
+ /* work + client: ruled rows */
+ .row{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:0 40px;border-top:1px solid var(--line);padding:32px 0;}
+ .rows .row:first-child{border-top-color:rgba(var(--acc-rgb),.45);}
+ .row .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--panel);align-self:start;outline:1px solid var(--line);}
+ .row .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75) brightness(.88);transition:filter .25s;}
+ .row:hover .shot img{filter:none;}
+ .row h3{font-family:'Cormorant Garamond',serif;font-size:1.9rem;line-height:1.1;}
+ .row .rk{font-size:.9rem;color:var(--gold);margin:6px 0 12px;line-height:1.5;}
+ .row p{font-size:.98rem;line-height:1.7;color:var(--gold2);max-width:68ch;}
+ .row .use{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.6;}
+ .row .lnks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;}
+ .plink{font-size:14px;border-bottom-color:rgba(var(--acc-rgb),.4);padding:3px 0;}
+ .row.text{grid-template-columns:minmax(220px,1fr) minmax(0,1.7fr);}
+ /* remaining inner-page boxes */
+ .card,.card:hover{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0 6px;backdrop-filter:none;transform:none;}
+ .grid{gap:22px 36px;}
+ .flag{background:none;border:0;border-top:1px solid rgba(var(--acc-rgb),.45);border-radius:0;padding:26px 0 34px;margin:0;}
+ .flag p{color:var(--gold2);max-width:75ch;}
+ .flag .stats2{gap:0;}
+ .flag .stats2 div{background:none;border:0;border-radius:0;text-align:left;padding:0 26px 0 0;}
+ .flag .stats2 .v{font-size:2.2rem;padding:0;}.flag .stats2 .k{font-size:.82rem;padding:0;}
+ .case .terms{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0 0;}
+ .case .risk{border-left:0;border-radius:0;background:rgba(var(--acc-rgb),.08);padding:16px 18px;}
+ .case .sgrid p,.exp li,.essay p{color:var(--gold2);}
+ .essay{padding:0;max-width:820px;}
+ .essay summary{cursor:pointer;list-style:none;padding:20px 0;}
+ .essay summary::-webkit-details-marker{display:none;}
+ .essay .meta{margin-bottom:6px;font-size:11px;}
+ .essay h3{margin:0;font-size:1.55rem;}
+ .essay summary:hover h3{color:var(--gold);}
+ .essay p{max-width:68ch;}
+ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;}
+ .logo{color:inherit;text-decoration:none;}
+ .staging{left:auto;right:14px;}
+ @media(max-width:820px){
+   .hero{justify-content:flex-end;}
+   .scrollcue{display:none;}
+   .stats{grid-template-columns:repeat(2,1fr);}
+   .stat,.stat + .stat{border-left:0;border-bottom:1px solid var(--line);padding:18px 0;}
+   .rrow{grid-template-columns:44px minmax(0,1fr);}
+   .rrow p{grid-column:2;margin-top:12px;}
+   .row,.row.text{grid-template-columns:minmax(0,1fr);gap:18px 0;}
+ }
  @media(prefers-reduced-motion: reduce){.ticker .track,.tkmarq .track{animation:none;}.cta,.card,.rcard{transition:none;}}
 </style>
+<script data-goatcounter="https://aleksarriola.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <canvas id="star" class="bg"></canvas>
@@ -200,17 +272,18 @@
 <div class="ticker"><div class="track" id="tickerTrack"></div></div>
 
 <nav>
-  <div class="logo" onclick="go('home')"><div class="pf">Portfolio · 2026</div><div class="nm">Aleks Arriola</div></div>
-  <button class="navtoggle" onclick="document.getElementById('nl').classList.toggle('open')">☰</button>
+  <a class="logo" href="#home"><div class="pf">Portfolio · 2026</div><div class="nm">Aleks Arriola</div></a>
+  <button class="navtoggle" aria-label="Toggle menu" onclick="document.getElementById('nl').classList.toggle('open')">☰</button>
   <div class="navlinks" id="nl">
-    <a onclick="go('home')" data-p="home"><span class="no">00</span>Home</a>
-    <a onclick="go('work')" data-p="work"><span class="no">01</span>Work</a>
-    <a onclick="go('cases')" data-p="cases"><span class="no">02</span>Case Studies</a>
-    <a onclick="go('finance')" data-p="finance"><span class="no">03</span>Finance</a>
-    <a onclick="go('experience')" data-p="experience"><span class="no">04</span>Experience</a>
-    <a onclick="go('writing')" data-p="writing"><span class="no">05</span>Writing</a>
-    <a onclick="go('certs')" data-p="certs"><span class="no">06</span>Certifications</a>
-    <a onclick="go('contact')" data-p="contact"><span class="no">07</span>Contact</a>
+    <a href="#home" data-p="home"><span class="no">00</span>Home</a>
+    <a href="#work" data-p="work"><span class="no">01</span>Work</a>
+    <a href="#cases" data-p="cases"><span class="no">02</span>Case Studies</a>
+    <a href="#client" data-p="client"><span class="no">03</span>Client Work</a>
+    <a href="#finance" data-p="finance"><span class="no">04</span>Finance</a>
+    <a href="#experience" data-p="experience"><span class="no">05</span>Experience</a>
+    <a href="#writing" data-p="writing"><span class="no">06</span>Writing</a>
+    <a href="#certs" data-p="certs"><span class="no">07</span>Certifications</a>
+    <a href="#contact" data-p="contact"><span class="no">08</span>Contact</a>
   </div>
 </nav>
 
@@ -218,9 +291,9 @@
   <div class="hero">
     <div class="eye">PORTFOLIO — ALEKS ARRIOLA</div>
     <h1 class="big">Agentic AI,<br>built for <span class="sh">finance.</span></h1>
-    <div class="sub">Finance &amp; Accounting student at Hult, building AI agents and automation for real financial workflows — where generative AI meets quantitative finance.</div>
+    <div class="sub">Finance &amp; Marketing student at Hult, building AI agents and automation for real financial workflows — where generative AI meets quantitative finance.</div>
     <div class="pills"><span>Agentic AI</span><span>Quantitative Finance</span><span>LLM Agents</span><span>Financial Modeling</span></div>
-    <div class="herobtns"><a class="cta" onclick="go('work')">Enter the work ↗</a><a class="cta ghost" href="#fig">See how it works ↓</a></div>
+    <div class="herobtns"><a class="cta" href="#work">Enter the work ↗</a><a class="cta ghost" href="#fig">See how it works ↓</a></div>
     <div class="scrollcue" id="homeCue">↓ Scroll · or hover the constellation</div>
   </div>
 
@@ -231,49 +304,47 @@
   </div>
 
   <div class="hsec" id="fig">
-    <div class="figwrap">
-      <div class="fighead">
-        <span class="t">FIG. 0 — The model proposes. Code enforces.</span>
-        <span class="ct">PROPOSED <b id="cProposed">0</b> · EXECUTED <b id="cExecuted">0</b> · ESCALATED <b id="cEscalated">0</b></span>
-      </div>
-      <svg class="fig" id="figSvg" viewBox="0 0 760 210" role="img" aria-label="Pipeline: input, LLM agent proposes, policy gate enforces, engine computes, output; escalates to human review.">
-        <path id="fMain" d="M70,78 L700,78" fill="none" stroke="rgba(146,172,155,.3)" stroke-width="1.5" stroke-dasharray="630" stroke-dashoffset="630"/>
-        <path id="fBranch" d="M370,100 L370,150" fill="none" stroke="rgba(146,172,155,.3)" stroke-width="1.3" stroke-dasharray="50" stroke-dashoffset="50"/>
-        <g><rect class="nbox" x="18" y="58" width="104" height="40" rx="5"/><text class="nlabel" x="30" y="74">01 · INPUT</text><text class="ntitle" x="30" y="90">Request</text></g>
-        <g><rect class="nbox" x="150" y="58" width="132" height="40" rx="5"/><text class="nlabel" x="162" y="74">02 · LLM AGENT</text><text class="ntitle" x="162" y="90">Proposes</text></g>
-        <g><rect class="nbox gate" id="gateBox" x="308" y="56" width="126" height="44" rx="5"/><text class="nlabel" x="320" y="73">03 · POLICY GATE</text><text class="ntitle" x="320" y="89">Enforces</text></g>
-        <g><rect class="nbox" x="464" y="58" width="120" height="40" rx="5"/><text class="nlabel" x="476" y="74">04 · ENGINE</text><text class="ntitle" x="476" y="90">Computes</text></g>
-        <g><rect class="nbox" id="outBox" x="612" y="58" width="128" height="40" rx="5"/><text class="nlabel" x="624" y="74">05 · OUTPUT</text><text class="ntitle" x="624" y="90">Model · memo</text></g>
-        <g><rect class="nbox" x="306" y="150" width="130" height="36" rx="5"/><text class="nlabel" x="318" y="165">ESCALATE</text><text class="ntitle" x="318" y="180" style="font-size:12px;">Human review</text></g>
-        <text class="ann" x="162" y="116">LangGraph · Granite</text>
-        <text class="ann" x="476" y="116">NumPy · SciPy · Move</text>
-        <text class="ann" id="blockedTag" x="371" y="46" text-anchor="middle" style="fill:#d4916e;opacity:0;">BLOCKED</text>
-        <circle id="fMarker" r="5" fill="#c9dace" cx="70" cy="78" opacity="0"/>
-      </svg>
-      <div class="figcap">The LLM only proposes — a deterministic policy gate and on-chain contracts enforce every decision, or escalate it to a human.</div>
+    <div class="fighead">
+      <span class="t">FIG. 0 — The model proposes. Code enforces.</span>
+      <span class="ct">Simulated run: proposed <b id="cProposed">0</b> · executed <b id="cExecuted">0</b> · escalated <b id="cEscalated">0</b></span>
     </div>
+    <div class="figscroll">
+    <svg class="fig" id="figSvg" viewBox="0 0 1120 330" role="img" aria-label="Pipeline: a request goes to an LLM agent, which proposes. A policy gate enforces, then an engine computes the output. Blocked actions escalate to human review.">
+      <path class="dim" d="M253,62 v-12 h168 v12 M476,62 v-12 h614 v12"/>
+      <text class="ann" x="337" y="36" text-anchor="middle">MODEL</text><text class="ann" x="783" y="36" text-anchor="middle">DETERMINISTIC CODE</text>
+      <path class="rail" d="M114,120 H1006 M560,152 V226"/>
+      <circle id="fMarker" r="5" fill="#c9dace" cx="114" cy="120" opacity="0"/>
+      <g><rect class="nbox" x="30" y="88" width="168" height="64"/><text class="nlabel" x="44" y="110">01 · INPUT</text><text class="ntitle" x="44" y="137">Request</text></g>
+      <g><rect class="nbox" id="agentBox" x="253" y="88" width="168" height="64"/><text class="nlabel" x="267" y="110">02 · LLM AGENT</text><text class="ntitle" x="267" y="137">Proposes</text></g>
+      <g><rect class="nbox gate" id="gateBox" x="476" y="88" width="168" height="64"/><text class="nlabel" x="490" y="110">03 · POLICY GATE</text><text class="ntitle" x="490" y="137">Enforces</text></g>
+      <g><rect class="nbox" id="engBox" x="699" y="88" width="168" height="64"/><text class="nlabel" x="713" y="110">04 · ENGINE</text><text class="ntitle" x="713" y="137">Computes</text></g>
+      <g><rect class="nbox" id="outBox" x="922" y="88" width="168" height="64"/><text class="nlabel" x="936" y="110">05 · OUTPUT</text><text class="ntitle" x="936" y="137">Model · memo</text></g>
+      <g><rect class="nbox esc" id="escBox" x="476" y="226" width="168" height="64"/><text class="nlabel" x="490" y="248">ESCALATE</text><text class="ntitle" x="490" y="275">Human review</text></g>
+      <text class="ann" x="253" y="176">LangGraph · Granite</text><text class="ann" x="699" y="176">NumPy · SciPy · Move</text>
+      <text class="ann" id="blockedTag" x="576" y="194" style="fill:#e0a184;opacity:0;">BLOCKED</text>
+    </svg>
+    </div>
+    <div class="figcap">The LLM only proposes. A policy gate and on-chain contracts enforce every decision, or escalate it to a human.</div>
   </div>
 
-  <div class="hsec band"><div class="wrap">
+  <div class="hsec">
     <div class="seclabel">By the numbers</div>
     <div class="stats" id="statBand"></div>
-  </div></div>
+  </div>
 
   <div class="hsec">
     <div class="seclabel">Recognition — challenges &amp; achievements</div>
-    <div class="recog" id="recogGrid"></div>
+    <div id="recogGrid"></div>
   </div>
 
-  <div class="hsec band" style="padding:0;">
-    <div class="seclabel" style="max-width:1100px;margin:28px auto 14px;padding:0 7vw;">Toolkit — what I build with</div>
+  <div class="hsec tk"><div class="seclabel">Toolkit — what I build with</div>
     <div class="tkmarq"><div class="track" id="tkTrack"></div></div>
-    <div style="height:28px;"></div>
   </div>
 
   <div class="hsec">
     <div class="seclabel">About — finance, meet agentic AI</div>
     <div class="prose" id="aboutProse"></div>
-    <div class="herobtns" style="margin-top:26px;"><a class="cta" onclick="go('contact')">Get in touch ↗</a><a class="cta ghost" onclick="go('cases')">Read the case studies ↗</a></div>
+    <div class="herobtns" style="margin-top:26px;"><a class="cta" href="#contact">Get in touch ↗</a><a class="cta ghost" href="#cases">Read the case studies ↗</a></div>
   </div>
 
   <div class="foot">© 2026 Aleks Arriola — Agentic AI, built for finance.</div>
@@ -281,12 +352,16 @@
 </div>
 
 <div class="page" id="page-work"><div class="inner"><div class="seclabel">Selected systems</div><h2>Work</h2>
-  <p class="lead">Live systems at the intersection of agentic AI and quantitative finance — each one something you can open and inspect.</p>
-  <div class="grid" id="workGrid"></div></div></div>
+  <p class="lead">Systems at the intersection of agentic AI and quantitative finance. Each has its own page with a video tour.</p>
+  <div class="rows" id="workGrid"></div></div></div>
 
 <div class="page" id="page-cases"><div class="inner"><div class="seclabel">Systems → risk decisions</div><h2>Case Studies</h2>
   <p class="lead">Each system framed by the risk decision it informs, the control I designed to bound it, the trade-offs that introduced, and when I'd distrust it.</p>
   <div id="caseList"></div></div></div>
+
+<div class="page" id="page-client"><div class="inner"><div class="seclabel">Clients &amp; research</div><h2>Client Work</h2>
+  <p class="lead">Strategy, operations and marketing projects, most of them for live clients.</p>
+  <div class="rows" id="clientList"></div></div></div>
 
 <div class="page" id="page-finance"><div class="inner"><div class="seclabel">Financial work</div><h2>Finance</h2>
   <p class="lead">Tools and models built on real SEC and market data — screening, valuation, and the controls around them.</p>
@@ -309,7 +384,7 @@
   <div class="chips" id="toolkitChips"></div></div></div>
 
 <div class="page" id="page-contact"><div class="inner"><div class="seclabel">Contact</div><h2>Let's connect.</h2>
-  <p class="lead">Open to finance + AI opportunities. Interning at The 1525 while studying and building.</p>
+  <p class="lead">Open to finance + AI opportunities. Studying at Hult and building at the intersection of the two.</p>
   <div class="herobtns">
     <a class="cta" href="mailto:aleksarriola@gmail.com">Email</a>
     <a class="cta ghost" href="https://www.linkedin.com/in/aleks-arriola/" target="_blank" rel="noopener">LinkedIn</a>
@@ -318,9 +393,10 @@
   </div></div></div>
 
 <div class="tooltip" id="tooltip"><div class="nm"></div><div class="ds"></div></div>
-<div class="staging">Preview · Forest · craft pass</div>
+<div class="staging">Preview · Forest</div>
 
 <script src="assets/js/portfolio-data.js"></script>
+<script src="assets/js/projects-auto.js"></script>
 <script src="assets/js/essays.js"></script>
-<script src="assets/js/v2.js"></script>
+<script src="assets/js/v2.js?v=6"></script>
 </body></html>
