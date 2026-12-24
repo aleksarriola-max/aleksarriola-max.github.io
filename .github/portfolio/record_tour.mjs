@@ -18,7 +18,7 @@ async function localSite(repo){
   await new Promise(r=>srv.listen(0,r));return {url:`http://localhost:${srv.address().port}/`,close:()=>srv.close()};
 }
 // A project that already has its own film: "tour":{"film":"path/in/repo.mp4","max":75,"posterAt":6}
-function film(slug,cfg){
+function ownFilm(slug,cfg){
   const t=cfg.tour,dir=path.join(mkdtempSync(path.join(os.tmpdir(),'film-')),'r');
   execFileSync('git',['clone','-q','--depth','1',`https://github.com/aleksarriola-max/${cfg.repo}.git`,dir],{env:{...process.env,GIT_TERMINAL_PROMPT:'0'}});
   const src=path.join(dir,path.normalize(t.film)),out=`${OUT}/${slug}.mp4`;if(!src.startsWith(dir)||!existsSync(src))throw new Error('film not found: '+t.film);
@@ -46,7 +46,7 @@ async function find(page,what){
 }
 async function tour(browser,slug){
   const cfg=JSON.parse(readFileSync(`portfolio/projects/${slug}.json`,'utf8'));
-  if(cfg.tour?.film)return film(slug,cfg);
+  if(cfg.tour?.film)return ownFilm(slug,cfg);
   let url=cfg.tour?.url||cfg.live,site;
   if(url?.startsWith('repo:')){site=await localSite(url.slice(5));url=site.url;}
   if(!url)throw new Error('no live link to record');
