@@ -1,0 +1,66 @@
+{
+ "slug": "perfume-passport",
+ "title": "Perfume Passport",
+ "repo": "perfume-passport",
+ "date": "2026-12-16",
+ "live": "https://perfume-passport.pages.dev",
+ "kicker": "Search · Curated data",
+ "kicker_es": "Buscador · Datos curados",
+ "cats": [],
+ "summary": "One passport for every perfume: the notes, who made it, when it fits, and what else smells like it. Every fact carries a source and a date, and opinions are labelled as opinions. Public rules turn notes into accords and find similar perfumes.",
+ "summary_es": "Un pasaporte para cada perfume: las notas, quién lo hizo, cuándo va bien y qué otros se le parecen. Cada dato lleva fuente y fecha, y las opiniones se marcan como opiniones. Reglas públicas convierten notas en acordes y encuentran perfumes parecidos.",
+ "tags": [
+  "TypeScript",
+  "React",
+  "Cloudflare",
+  "Data Quality"
+ ],
+ "how": [
+  "Search a perfume, a house or a note, or filter by season and occasion.",
+  "Open its passport to see notes, accords and sources.",
+  "Follow the similar perfumes, or save it to your collection."
+ ],
+ "note": "The catalogue is still growing. Bottles are drawn illustrations, not photographs.",
+ "tour": {
+  "settle": 11000,
+  "steps": [
+   {
+    "say": "What is this perfume like, and is it for me?",
+    "wait": 3000,
+    "poster": true
+   },
+   {
+    "say": "Filter by season, occasion or accord",
+    "click": "css=button:has-text(\"winter\")",
+    "after": 2500
+   },
+   {
+    "scroll": 650,
+    "wait": 2500
+   },
+   {
+    "say": "Each perfume has its own passport",
+    "click": "css=main li a, main article a",
+    "after": 3500
+   },
+   {
+    "say": "Notes, accords and where each fact comes from",
+    "scroll": 700,
+    "wait": 2500
+   },
+   {
+    "scroll": 700,
+    "wait": 2500
+   },
+   {
+    "say": "The rules are public",
+    "click": "How it works",
+    "after": 3000
+   },
+   {
+    "scroll": 500,
+    "wait": 1500
+   }
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "night-desk",
+ "title": "Night Desk",
+ "repo": "night-desk",
+ "date": "2026-12-13",
+ "live": "https://aleksarriola-max.github.io/night-desk/",
+ "links": [
+  {
+   "label": "Watch the demo ↗",
+   "href": "https://youtu.be/1DMFyiuaKAo"
+  }
+ ],
+ "kicker": "Agentic AI × earnings · Archil Holiday Hackathon",
+ "kicker_es": "IA agéntica × resultados · Archil Holiday Hackathon",
+ "cats": [
+  "AI & Agents",
+  "Finance"
+ ],
+ "summary": "An overnight earnings research desk. While you sleep, workers check SEC filings and earnings estimates and verify every change against archived sources. In the morning you get a sourced brief on the companies you follow and can prepare for their next calls. Its memory lives on an Archil disk that survives when a worker fails.",
+ "summary_es": "Una mesa de análisis de resultados que trabaja de noche. Mientras duermes, revisa documentos de la SEC y estimaciones, y verifica cada cambio contra fuentes archivadas. Por la mañana recibes un informe con fuentes sobre las empresas que sigues y puedes preparar sus próximas llamadas. Su memoria vive en un disco Archil que sobrevive cuando un proceso falla.",
+ "tags": [
+  "Python",
+  "SEC EDGAR",
+  "Archil",
+  "Change Detection"
+ ],
+ "how": [
+  "Choose the companies you want to follow.",
+  "Overnight workers compare new filings and estimates with what the disk remembers.",
+  "Read the morning brief, then compare past earnings or test a scenario."
+ ],
+ "note": "A research tool, not investment advice.",
+ "tour": {
+  "steps": [
+   {
+    "say": "Night Desk works while you sleep",
+    "wait": 4000,
+    "poster": true
+   },
+   {
+    "say": "Follow the companies you care about",
+    "click": "Set up my desk",
+    "after": 3500
+   },
+   {
+    "say": "Read the morning brief",
+    "goto": "/night-desk/review/morning-brief.html",
+    "wait": 2500
+   },
+   {
+    "scroll": 700,
+    "wait": 2000
+   },
+   {
+    "say": "See which companies report next",
+    "goto": "/night-desk/review/earnings-week.html",
+    "wait": 2500
+   },
+   {
+    "scroll": 500,
+    "wait": 1500
+   },
+   {
+    "say": "What happened after past earnings",
+    "goto": "/night-desk/review/compare.html",
+    "wait": 3000
+   },
+   {
+    "scroll": 600,
+    "wait": 1500
+   },
+   {
+    "say": "Proof that the memory survives a failure",
+    "goto": "/night-desk/review/proof.html",
+    "wait": 2500
+   },
+   {
+    "scroll": 500,
+    "wait": 1500
+   }
+  ]
+ }
+}

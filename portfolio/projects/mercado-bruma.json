@@ -1,0 +1,60 @@
+{
+ "slug": "mercado-bruma",
+ "title": "Mercado: La costa de Bruma",
+ "repo": "mercado-bruma",
+ "date": "2026-12-12",
+ "live": "https://aleksarriola-max.github.io/mercado-bruma/",
+ "kicker": "Strategy game · JavaScript · In Spanish",
+ "kicker_es": "Juego de estrategia · JavaScript",
+ "cats": [],
+ "summary": "A turn-based trading game for three or four colonies. Build posts, connect routes and win influence by trading, while every purchase and sale moves the price. Play against bots on your device, and use ports to open shipping contracts. Nothing to install.",
+ "summary_es": "Un juego de comercio por turnos para tres o cuatro colonias. Funda puestos, conecta rutas y gana influencia negociando, mientras cada compra y venta mueve el precio. Juega contra bots en tu dispositivo y usa los puertos para abrir contratos de embarque. Sin instalar nada.",
+ "tags": [
+  "JavaScript",
+  "Game Design",
+  "Live Prices",
+  "PWA"
+ ],
+ "how": [
+  "Place your first posts where the island produces what you need.",
+  "Trade with the market or with other colonies as prices move.",
+  "Reach 10 influence before your rivals."
+ ],
+ "tour": {
+  "locale": "es-ES",
+  "colorScheme": "dark",
+  "steps": [
+   {
+    "say": "A trading game where the market reacts to you",
+    "wait": 3000,
+    "poster": true
+   },
+   {
+    "say": "Play against bots, in the browser",
+    "click": "Jugar en este dispositivo",
+    "after": 4000
+   },
+   {
+    "say": "The island decides what each place produces",
+    "wait": 3000
+   },
+   {
+    "say": "Prices move with every purchase and sale",
+    "scroll": 350,
+    "wait": 3000
+   },
+   {
+    "scroll": 350,
+    "wait": 2000
+   },
+   {
+    "scroll": -700
+   },
+   {
+    "say": "The rules, one tap away",
+    "click": "Cómo jugar",
+    "after": 3500
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "performance-passport",
+ "title": "Performance Passport",
+ "repo": "performance-passport",
+ "date": "2026-12-14",
+ "live": "https://aleksarriola-max.github.io/performance-passport/",
+ "kicker": "Football analytics · Python",
+ "kicker_es": "Analítica de fútbol · Python",
+ "cats": [],
+ "summary": "A passport page for every player in every match: a score, the numbers behind it, a pitch map with replay, and a verdict. Covers World Cup 2018, Euro 2016 and five 2017/18 leagues, 1,941 matches in all, with an expected-goals model trained on 42,499 shots. Players are only compared with others in the same position.",
+ "summary_es": "Una página de pasaporte para cada jugador en cada partido: una nota, los números detrás, un mapa del campo con repetición y un veredicto. Cubre el Mundial 2018, la Euro 2016 y cinco ligas de 2017/18, 1.941 partidos, con un modelo de goles esperados entrenado con 42.499 tiros. Cada jugador se compara solo con otros de su posición.",
+ "tags": [
+  "Python",
+  "React",
+  "Expected Goals",
+  "GitHub Actions"
+ ],
+ "how": [
+  "Raw match events become per-player numbers and an expected-goals value.",
+  "Each number is ranked against players in the same position.",
+  "The passport shows the score, the full arithmetic and a replay on the pitch."
+ ],
+ "tour": {
+  "steps": [
+   {
+    "say": "How did this player actually play?",
+    "wait": 3000,
+    "poster": true
+   },
+   {
+    "say": "The best performances of the tournament",
+    "scroll": 500,
+    "wait": 2000
+   },
+   {
+    "say": "Open one passport",
+    "goto": "#/World_Cup/p/2057992/25707",
+    "wait": 4000
+   },
+   {
+    "say": "The score, and the numbers behind it",
+    "scroll": 600,
+    "wait": 2500
+   },
+   {
+    "say": "Key actions on the pitch",
+    "scroll": 600,
+    "wait": 3000
+   },
+   {
+    "say": "Or a whole match: the 2018 final",
+    "goto": "#/World_Cup/match/2058017",
+    "wait": 3000
+   },
+   {
+    "scroll": 500,
+    "wait": 1500
+   }
+  ]
+ }
+}

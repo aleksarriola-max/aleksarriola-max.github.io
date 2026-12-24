@@ -1,0 +1,49 @@
+{
+ "slug": "bookswap",
+ "title": "BookSwap",
+ "repo": "bookswap",
+ "date": "2026-12-07",
+ "live": "https://bookswap-beige.vercel.app",
+ "kicker": "Book marketplace · React + Supabase",
+ "kicker_es": "Intercambio de libros · React + Supabase",
+ "cats": [],
+ "summary": "A neighborhood book exchange. Swipe through books for sale or swap nearby, list your own with details filled in from public catalogs, then chat, agree on a place to meet and hand it over with a QR code. Includes shelves, wishlists, groups, and reporting and blocking.",
+ "summary_es": "Un intercambio de libros entre vecinos. Desliza entre libros en venta o intercambio cerca de ti, publica los tuyos con datos completados desde catálogos públicos, conversa, acuerda dónde verse y entrégalo con un código QR. Incluye estantes, listas de deseos, grupos, y reportar y bloquear.",
+ "tags": [
+  "React",
+  "Supabase",
+  "Maps",
+  "Open Library"
+ ],
+ "how": [
+  "Search a title and the listing fills itself in.",
+  "Swipe, save or request books near you.",
+  "Chat, pick a café or library to meet at, and scan a QR code to finish."
+ ],
+ "note": "Listings are only visible with a free account, so the tour shows the public pages.",
+ "tour": {
+  "steps": [
+   {
+    "say": "Your next book is on a neighbor’s shelf",
+    "wait": 4500,
+    "poster": true
+   },
+   {
+    "say": "Swipe, list and shelve books near you",
+    "scroll": 400,
+    "wait": 3500
+   },
+   {
+    "scroll": -400
+   },
+   {
+    "say": "A free account opens the listings",
+    "click": "Sign Up",
+    "after": 4000
+   },
+   {
+    "wait": 2000
+   }
+  ]
+ }
+}

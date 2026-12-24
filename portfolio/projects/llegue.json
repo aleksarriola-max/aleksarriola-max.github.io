@@ -1,0 +1,60 @@
+{
+ "slug": "llegue",
+ "title": "LLEGUÉ",
+ "repo": "llegue",
+ "date": "2026-12-18",
+ "live": "https://llegue-ten.vercel.app",
+ "kicker": "Social good · Simulation · Amplify Your Ideas",
+ "kicker_es": "Impacto social · Simulación · Amplify Your Ideas",
+ "cats": [],
+ "summary": "Simulates a newcomer family’s first 90 days in Massachusetts, where one late errand can cost them the rent. Every errand is a door that holds up the next. Delay one and see what falls: the license, the job, the first pay, then the home. In English and Spanish, with an official source behind each fact.",
+ "summary_es": "Simula los primeros 90 días de una familia recién llegada a Massachusetts, donde un trámite tarde puede costar la renta. Cada trámite es una puerta que sostiene a la siguiente. Atrasa uno y mira qué cae: la licencia, el trabajo, la primera paga y luego la casa. En inglés y español, con una fuente oficial detrás de cada dato.",
+ "tags": [
+  "TypeScript",
+  "Three.js",
+  "Simulation",
+  "Bilingual"
+ ],
+ "how": [
+  "Pick one errand and make it late.",
+  "Watch which doors it knocks down, and whether the family still makes April’s rent.",
+  "Live the 90 days yourself, with things going wrong along the way."
+ ],
+ "note": "No newly arrived family has used it yet, and no lawyer has reviewed the rules.",
+ "tour": {
+  "settle": 9000,
+  "steps": [
+   {
+    "say": "A family’s first 90 days in the United States",
+    "wait": 3500,
+    "poster": true
+   },
+   {
+    "say": "What if one errand is late?",
+    "click": "Make one errand late",
+    "after": 6000
+   },
+   {
+    "press": "Escape"
+   },
+   {
+    "say": "What if the license takes 3 more weeks?",
+    "click": "wait 3 weeks for the license?",
+    "after": 3500
+   },
+   {
+    "say": "The whole plan, errand by errand",
+    "scroll": 800,
+    "wait": 2500
+   },
+   {
+    "scroll": 800,
+    "wait": 2500
+   },
+   {
+    "scroll": 800,
+    "wait": 2000
+   }
+  ]
+ }
+}

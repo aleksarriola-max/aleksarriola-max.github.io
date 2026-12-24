@@ -1,0 +1,73 @@
+{
+ "slug": "vuelta",
+ "title": "Vuelta",
+ "repo": "vuelta",
+ "date": "2026-12-22",
+ "live": "https://rare-lion-544.convex.site",
+ "kicker": "Health · Voice AI · Build Break hackathon",
+ "kicker_es": "Salud · IA de voz · Hackathon Build Break",
+ "cats": [
+  "AI & Agents"
+ ],
+ "summary": "Checks that patients understood their discharge instructions before they go home. Alma, a wool nurse, explains the care and asks what you would do. You answer in your own words, in English or Spanish. If something is unclear she explains it another way, and a second miss alerts your real nurse. Plain code judges the answers, not a model.",
+ "summary_es": "Comprueba que el paciente entendió sus instrucciones de alta antes de irse a casa. Alma, una enfermera de lana, explica el cuidado y pregunta qué harías. Respondes con tus palabras, en inglés o español. Si algo no queda claro lo explica de otra forma, y al segundo fallo avisa a tu enfermera real. Las respuestas las juzga código, no un modelo.",
+ "tags": [
+  "TypeScript",
+  "Convex",
+  "AssemblyAI",
+  "Voice",
+  "Guardrails"
+ ],
+ "how": [
+  "Alma explains one part of the care in a short scene.",
+  "You say or type what you would do at home, and code checks the answer.",
+  "If you miss twice, your nurse sees it live on her board and calls."
+ ],
+ "note": "Patients are invented, no clinician has reviewed the wording, and it has not been tested with patients.",
+ "tour": {
+  "url": "https://rare-lion-544.convex.site/#/judge",
+  "setup": [
+   {
+    "click": "css=button:text-is(\"EN\")"
+   }
+  ],
+  "steps": [
+   {
+    "say": "Vuelta checks that you understood your discharge instructions",
+    "wait": 3500,
+    "poster": true
+   },
+   {
+    "say": "Alma explains one part of your care",
+    "wait": 3000
+   },
+   {
+    "say": "Then she asks what you would do",
+    "click": "I'm ready for the question",
+    "after": 3500
+   },
+   {
+    "scroll": 350,
+    "wait": 2500
+   },
+   {
+    "say": "How the answers are tested",
+    "goto": "#/proof",
+    "wait": 2500
+   },
+   {
+    "scroll": 900,
+    "wait": 2000
+   },
+   {
+    "say": "Try to get past its guardrails",
+    "goto": "#/guardrails",
+    "wait": 3000
+   },
+   {
+    "scroll": 500,
+    "wait": 2000
+   }
+  ]
+ }
+}

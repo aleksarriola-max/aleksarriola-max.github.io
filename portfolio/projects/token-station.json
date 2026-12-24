@@ -1,0 +1,72 @@
+{
+ "slug": "token-station",
+ "title": "Token Station",
+ "repo": "token-station",
+ "date": "2026-12-09",
+ "live": "https://token-station.aleksarriola.workers.dev",
+ "kicker": "Tokenized Treasuries · Graph · Relate hackathon",
+ "kicker_es": "Bonos del Tesoro tokenizados · Grafo · Hackathon de Relate",
+ "cats": [
+  "AI & Agents",
+  "Finance",
+  "Blockchain"
+ ],
+ "summary": "Traces who holds and services the assets behind six tokenized Treasury funds, what a provider failing could touch, and where the evidence runs out. Findings, tasks and reviewed proposals live in one Relate graph, and every fact is sourced and dated. A person approves or rejects each change.",
+ "summary_es": "Rastrea quién custodia y opera los activos detrás de seis fondos del Tesoro tokenizados, qué afectaría la caída de un proveedor y dónde se acaba la evidencia. Hallazgos, tareas y propuestas revisadas viven en un grafo de Relate, y cada dato tiene fuente y fecha. Una persona aprueba o rechaza cada cambio.",
+ "tags": [
+  "Relate Graph",
+  "Python",
+  "TypeScript",
+  "Cloudflare"
+ ],
+ "how": [
+  "Follow a dollar from wallet to fund, vault, holdings and exit.",
+  "See which providers several funds share.",
+  "Audit a switch between funds, and approve or reject the evidence."
+ ],
+ "note": "Educational, not investment advice.",
+ "tour": {
+  "steps": [
+   {
+    "say": "Follow one dollar into a tokenized Treasury fund",
+    "wait": 3500,
+    "poster": true
+   },
+   {
+    "scroll": 700,
+    "wait": 2000
+   },
+   {
+    "scroll": 800,
+    "wait": 2000
+   },
+   {
+    "say": "Which providers do the funds share?",
+    "goto": "/#/network",
+    "wait": 4000
+   },
+   {
+    "scroll": 400,
+    "wait": 2000
+   },
+   {
+    "say": "Compare the six funds",
+    "goto": "/#/compare",
+    "wait": 3000
+   },
+   {
+    "scroll": 400,
+    "wait": 1500
+   },
+   {
+    "say": "Audit a switch from one fund to another",
+    "goto": "/#/switch",
+    "wait": 4000
+   },
+   {
+    "scroll": 600,
+    "wait": 2500
+   }
+  ]
+ }
+}

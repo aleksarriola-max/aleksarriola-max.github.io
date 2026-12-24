@@ -1,0 +1,68 @@
+{
+ "slug": "faro",
+ "title": "FARO",
+ "repo": "faro",
+ "date": "2026-12-21",
+ "live": "https://faro-six-drab.vercel.app",
+ "kicker": "Disaster response · AI agent",
+ "kicker_es": "Respuesta a desastres · Agente de IA",
+ "cats": [
+  "AI & Agents"
+ ],
+ "summary": "After a disaster, write one email and FARO looks for your family. It asks the person who was found before it tells anyone, because the people searching are not always safe to be found by. The model reads the emails, tested code decides, and every sentence it sends was written by hand. Works in English, Spanish, Portuguese and French.",
+ "summary_es": "Después de un desastre, escribe un correo y FARO busca a tu familia. Le pregunta a la persona encontrada antes de avisar a nadie, porque quien busca no siempre es alguien seguro. El modelo lee los correos, código probado decide, y cada frase que envía fue escrita a mano. Funciona en inglés, español, portugués y francés.",
+ "tags": [
+  "Python",
+  "AI Agent",
+  "Email",
+  "Privacy",
+  "3D"
+ ],
+ "how": [
+  "You send one email saying you are safe, with no app or account.",
+  "FARO finds who is looking for you and asks if you want them told.",
+  "If you say no, the family is told nothing. Children and other delicate cases go to people."
+ ],
+ "note": "The town and the people in the demo are made up.",
+ "tour": {
+  "settle": 6000,
+  "steps": [
+   {
+    "say": "After a disaster, one email tells FARO you are safe",
+    "wait": 3500,
+    "poster": true
+   },
+   {
+    "say": "The demo sends it to the real agent",
+    "click": "css=button:has-text(\"Send\")",
+    "after": 6000
+   },
+   {
+    "say": "FARO asks you before it tells anyone",
+    "wait": 5000
+   },
+   {
+    "say": "Why asking matters",
+    "to": "css=#why",
+    "wait": 2500
+   },
+   {
+    "scroll": 900,
+    "wait": 1500
+   },
+   {
+    "scroll": 1100,
+    "wait": 1500
+   },
+   {
+    "say": "One town, the whole first night: each light is an email",
+    "scroll": 1300,
+    "wait": 3000
+   },
+   {
+    "scroll": 1200,
+    "wait": 2000
+   }
+  ]
+ }
+}

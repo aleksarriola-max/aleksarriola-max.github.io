@@ -1,0 +1,63 @@
+{
+ "slug": "true-cost-switcher",
+ "title": "True-Cost Switcher",
+ "repo": "true-cost-switcher",
+ "date": "2026-12-08",
+ "live": "https://true-cost-switcher.aleksarriola.workers.dev",
+ "kicker": "Fees & payback · TypeScript",
+ "kicker_es": "Comisiones y recuperación · TypeScript",
+ "cats": [
+  "Finance"
+ ],
+ "summary": "Prices the real cost of moving between two holdings, such as crypto, a tokenized fund, an ETF or a mutual fund, and says whether lower fees ever pay it back. Every line of the receipt shows its formula, source and date. When a source is missing it says so instead of guessing.",
+ "summary_es": "Calcula el costo real de cambiar entre dos inversiones, como cripto, un fondo tokenizado, un ETF o un fondo mutuo, y dice si las comisiones más bajas llegan a compensarlo. Cada línea del recibo muestra su fórmula, fuente y fecha. Si falta una fuente, lo dice en vez de adivinar.",
+ "tags": [
+  "TypeScript",
+  "Cloudflare Workers",
+  "Decimal Math",
+  "Order Books"
+ ],
+ "how": [
+  "Pick what you hold, what you want, the amount and how long you plan to keep it.",
+  "Live order books are walked at your size, inside your browser.",
+  "Read the verdict and the receipt behind it."
+ ],
+ "note": "An educational tool, not investment or tax advice.",
+ "tour": {
+  "steps": [
+   {
+    "say": "What does it really cost to switch?",
+    "wait": 3000,
+    "poster": true
+   },
+   {
+    "say": "Every cost, with its formula and source",
+    "scroll": 450,
+    "wait": 2500
+   },
+   {
+    "scroll": 450,
+    "wait": 2500
+   },
+   {
+    "scroll": -900
+   },
+   {
+    "say": "Change the amount and the receipt follows",
+    "type": "50000",
+    "into": "Amount switched (USD)",
+    "replace": true,
+    "after": 3000
+   },
+   {
+    "say": "Add a tax estimate",
+    "click": "css=input[type=checkbox]",
+    "after": 2500
+   },
+   {
+    "scroll": 500,
+    "wait": 2500
+   }
+  ]
+ }
+}
