@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A passport page for every player in every match: a score, the numbers behind it, a pitch map with replay, and a verdict. Covers World Cup 2018, Euro 2016 and five 2017/18 leagues, 1,941 matches in all, with an expected-goals model trained on 42,499 shots. Players are only compared with others in the same position.">
+  <meta property="og:title" content="Performance Passport | Aleks Arriola">
+  <meta property="og:description" content="A passport page for every player in every match: a score, the numbers behind it, a pitch map with replay, and a verdict. Covers World Cup 2018, Euro 2016 and five 2017/18 leagues, 1,941 matches in all, with an expected-goals model trained on 42,499 shots. Players are only compared with others in the same position.">
+  <meta property="og:image" content="https://aleksarriola-max.github.io/assets/videos/projects/performance-passport-poster.jpg">
+  <title>Performance Passport | Aleks Arriola</title>
+  <link rel="stylesheet" href="/projects/project.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Portfolio"><a href="/#coding">← Coding Projects</a></nav>
+    <header>
+      <p class="kicker">Football analytics · Python</p>
+      <h1>Performance Passport</h1>
+      <p class="intro">A passport page for every player in every match: a score, the numbers behind it, a pitch map with replay, and a verdict. Covers World Cup 2018, Euro 2016 and five 2017/18 leagues, 1,941 matches in all, with an expected-goals model trained on 42,499 shots. Players are only compared with others in the same position.</p>
+      <ul class="tags" aria-label="Technologies and topics"><li>Python</li><li>React</li><li>Expected Goals</li><li>GitHub Actions</li></ul>
+      <div class="actions"><a class="action" href="https://aleksarriola-max.github.io/performance-passport/">Launch live app ↗</a><a class="action" href="https://github.com/aleksarriola-max/performance-passport">Code ↗</a></div>
+    </header>
+    <section id="tour" aria-labelledby="tour-heading">
+      <h2 id="tour-heading">Video tour</h2>
+      <video controls playsinline preload="metadata" poster="/assets/videos/projects/performance-passport-poster.jpg" aria-label="Performance Passport video tour"><source src="/assets/videos/projects/performance-passport.mp4" type="video/mp4"></video>
+      <p><a href="/assets/videos/projects/performance-passport.mp4">Open the MP4 directly</a></p>
+    </section>
+    <section aria-labelledby="walkthrough">
+      <h2 id="walkthrough">How it works</h2>
+      <ol><li>Raw match events become per-player numbers and an expected-goals value.</li><li>Each number is ranked against players in the same position.</li><li>The passport shows the score, the full arithmetic and a replay on the pitch.</li></ol>
+    </section>
+  </main>
+</body>
+</html>
