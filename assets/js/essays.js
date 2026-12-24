@@ -1,6 +1,18 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 143,
+  "tag": "Finance",
+  "date": "December 24, 2026",
+  "title": "Arithmetic You Can Rerun",
+  "body": [
+   "Benjamin Graham’s advice to “buy not on optimism, but on arithmetic” is one of the quotes I see most often on my profile, and it shaped a specific decision in the Orcen Capital valuation kit. The entire 84-sheet model is generated from a single YAML configuration file and versioned in git. Change an input, rerun it, and every sheet recalculates identically. That is my version of making arithmetic, not mood, the thing that decides.",
+   "Optimism hides in spreadsheets in quiet ways. A growth rate gets nudged in one tab and not another. A hardcoded number survives three revisions because nobody remembers why it is there. After a few weeks, the model reflects a series of small hopeful edits rather than a set of stated assumptions. Putting every assumption in one config file forces each one into the open, where it can be read, questioned and changed deliberately.",
+   "Version control adds the other half. If my fair value moves, I can see exactly which assumption moved it and when. That turns an argument about whether a stock is attractive into a narrower argument about a specific input. It also means I cannot quietly rewrite history. The record shows what I believed at each point, which is uncomfortable in the best possible way, and exactly the point.",
+   "I do not think Graham meant that arithmetic removes judgment. Every input in the config is still a judgment call. What reproducibility does is keep those judgments honest by making them visible and repeatable. If two people run the same file and get the same answer, they can argue productively about the inputs. If the answer depends on who touched the spreadsheet last, the arithmetic is decoration on top of optimism."
+  ]
+ },
+ {
   "id": 142,
   "tag": "Finance",
   "date": "December 23, 2026",
