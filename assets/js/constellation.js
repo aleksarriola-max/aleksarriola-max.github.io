@@ -17,7 +17,7 @@
   var ROUTES = {
     home: { acc: '#92AC9B', rgb: '146,172,155', nm: 'Home', ds: 'You are here · Estás aquí — highlights & quick guide' },
     cases: { acc: '#9BB8D3', rgb: '155,184,211', nm: 'Case Studies', ds: 'Systems · risk decisions — sistemas y decisiones de riesgo' },
-    coding: { acc: '#7FB8A6', rgb: '127,184,166', nm: 'Coding', ds: '9 live apps deployed — 9 apps en vivo' },
+    coding: { acc: '#7FB8A6', rgb: '127,184,166', nm: 'Coding', ds: ((window.PORTFOLIO || {}).liveApps || 9) + ' live apps deployed — ' + ((window.PORTFOLIO || {}).liveApps || 9) + ' apps en vivo' },
     client: { acc: '#C9A86A', rgb: '201,168,106', nm: 'Client Work', ds: '8 live engagements — 8 proyectos reales' },
     finance: { acc: '#D9B36A', rgb: '217,179,106', nm: 'Finance', ds: 'Tools & IB simulations — herramientas y simulaciones' },
     experience: { acc: '#A8B8C8', rgb: '168,184,200', nm: 'Experience', ds: 'Internships & roles — prácticas y roles' },

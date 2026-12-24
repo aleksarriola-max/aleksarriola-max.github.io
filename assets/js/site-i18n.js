@@ -743,6 +743,8 @@ window.SITE_I18N = (function () {
       .replace(/[–—]/g, '-').replace(/ /g, ' ').replace(/×/g, 'x');
   }
   var N = {};
+  var PE = window.PROJECTS_ES || {};   // auto-published projects bring their own Spanish
+  for (var pk in PE) DICT[pk] = PE[pk];
   for (var k in DICT) if (Object.prototype.hasOwnProperty.call(DICT, k)) N[norm(k)] = DICT[k];
 
   var SKIP = { SCRIPT: 1, STYLE: 1, SVG: 1, svg: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1 };

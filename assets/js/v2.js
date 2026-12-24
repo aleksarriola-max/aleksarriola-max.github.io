@@ -4,31 +4,26 @@ const esc=s=>String(s==null?'':s);
 const linksHTML=links=>(links||[]).map(l=>`<a class="plink" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
 const tagChips=(tags,cls)=>(tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
 
+const _P=window.PORTFOLIO||{};
+const LIVE=(_P.coding||[]).filter(c=>(c.cats||[]).includes("Live Apps")).length, NCERT=(_P.certs||[]).length;
 const TICKER=[
  ['LIFELINE','▲ 1st / 40 teams'],['PITMIND','▲ Most Innovative'],['SCANNER','▲ 600+ companies'],
- ['ORCEN','▲ 84 sheets · 39K lines'],['OUTSETTE','● Live'],['LIVE APPS','▲ 9'],
- ['THE 1525','▲ 400× throughput'],['CREDENTIALS','▲ 53'],['ESSAYS','▲ 100'],
+ ['ORCEN','▲ 84 sheets · 39K lines'],['OUTSETTE','● Live'],['LIVE APPS','▲ '+LIVE],
+ ['THE 1525','▲ 400× throughput'],['CREDENTIALS','▲ '+NCERT],['ESSAYS','▲ '+(window.ESSAYS||[]).length],
  ['OPSFLOW','● Policy-bound'],['TALLYHOUND','● Open source'],
 ];
 const STATS=[
- {v:'9',k:'Live Apps',link:'work',lbl:'Work →'},
+ {v:LIVE,k:'Live Apps',link:'work',lbl:'Work →'},
  {v:'600+',k:'Companies Screened',link:'finance',lbl:'Scanner →'},
  {v:'11',k:'Risk Models',link:'cases',lbl:'Case study →'},
- {v:'8',k:'Client Projects',link:'work',lbl:'Work →'},
- {v:'53',k:'Certifications',link:'certs',lbl:'Credentials →'},
+ {v:'8',k:'Client Projects',link:'client',lbl:'Client work →'},
+ {v:NCERT,k:'Certifications',link:'certs',lbl:'Credentials →'},
 ];
 const ABOUT=[
- "I'm a Finance & Accounting student at Hult who builds AI agents and automation systems for real financial and operational workflows — working at the intersection of generative AI, quantitative finance, and complex data pipelines.",
+ "I'm a Finance & Marketing student at Hult who builds AI agents and automation systems for real financial and operational workflows — working at the intersection of generative AI, quantitative finance, and complex data pipelines.",
  "I've shipped systems that are more than demos. PitMind is an AI Formula 1 strategy platform on IBM Granite and live telemetry; OpsFlow is a policy-bound AI operations agent on Sui that turns natural language into secure, auditable workflows. Each one taught me how to design multi-step agents, enforce guardrails, and ship reliably.",
  "I'm most interested in roles that combine agentic AI, robust financial modeling, and systems thinking — in AI engineering, fintech, or finance teams that want to use modern AI well.",
 ];
-function badgeFor(a){
- const k=(a.kicker||'').toLowerCase();
- if(k.includes('1st'))return '1st of 40 teams';
- if(k.includes('most innovative'))return 'Most Innovative';
- if(k.includes('bob'))return 'Challenge build';
- return 'Recognition';
-}
 
 function renderAll(){
  const P=window.PORTFOLIO||{};
@@ -37,11 +32,10 @@ function renderAll(){
  document.getElementById('tickerTrack').innerHTML=tHTML+tHTML;
  // stat band
  document.getElementById('statBand').innerHTML=STATS.map(s=>
-  `<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div><a onclick="go('${s.link}')">${s.lbl}</a></div>`).join('');
+  `<div class="stat"><div class="v">${s.v}</div><div class="k">${s.k}</div><a href="#${s.link}">${s.lbl}</a></div>`).join('');
  // recognition
  document.getElementById('recogGrid').innerHTML=(P.achievements||[]).map(a=>
-  `<div class="rcard"><div class="rn">${esc(a.n)}</div><div class="rk">${esc(a.kicker)}</div>
-   <h4>${esc(a.title)}</h4><p>${esc(a.t)}</p><div class="badge">${badgeFor(a)}</div></div>`).join('');
+  `<div class="rrow"><div class="no">${esc(a.n)}</div><div><h4>${esc(a.title)}</h4><div class="rk">${esc(a.kicker)}</div></div><p>${esc(a.t)}</p></div>`).join('');
  // toolkit marquee (duplicate)
  const tk=(P.toolkit||[]).map(t=>`<span>${esc(t)}</span>`).join('');
  document.getElementById('tkTrack').innerHTML=tk+tk;
@@ -49,8 +43,12 @@ function renderAll(){
  document.getElementById('aboutProse').innerHTML=ABOUT.map(p=>`<p>${esc(p)}</p>`).join('');
  // WORK
  document.getElementById('workGrid').innerHTML=(P.coding||[]).map(c=>
-  `<div class="card"><div class="ct">${esc(c.kicker)}</div><h3>${esc(c.title)}</h3><p>${esc(c.t)}</p>
-   <div class="tags">${tagChips(c.tags)}</div><div class="lnks">${linksHTML(c.links)}</div></div>`).join('');
+  `<article class="row"><a class="shot" href="projects/${c.slug}/" tabindex="-1" aria-hidden="true"><img src="${c.poster}" alt="" loading="lazy"></a>
+   <div><h3>${esc(c.title)}</h3><div class="rk">${esc(c.kicker)}</div><p>${esc(c.t)}</p><div class="use">${(c.tags||[]).map(esc).join(' · ')}</div>
+   <div class="lnks"><a class="plink" href="projects/${c.slug}/">Project page and tour →</a>${linksHTML(c.links)}</div></div></article>`).join('');
+ document.getElementById('clientList').innerHTML=[...(P.client||[]),...(P.marketing||[])].map(c=>
+  `<article class="row text"><div><h3>${esc(c.title)}</h3><div class="rk">${esc(c.kicker)} · ${esc(c.team)}</div></div>
+   <div><p>${esc(c.t)}</p><div class="use">${(c.tags||[]).map(esc).join(' · ')}</div></div></article>`).join('');
  // CASES
  document.getElementById('caseList').innerHTML=(P.cases||[]).map(c=>
   `<div class="case"><div class="cn">${esc(c.n)} · ${esc(c.kicker)}</div>
@@ -72,9 +70,9 @@ function renderAll(){
    <div class="tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">${(r.tags||[]).map(t=>`<span style="font-size:10px;color:var(--gold2);background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.25);border-radius:100px;padding:3px 9px;">${esc(t)}</span>`).join('')}</div></div>`).join('');
  // WRITING
  const essays=(window.ESSAYS&&window.ESSAYS.length)?window.ESSAYS:(P.essays||[]);
- document.getElementById('essayList').innerHTML=essays.map(e=>
-  `<div class="essay"><div class="meta">${esc(e.tag)} · ${esc(e.date)}</div><h3>${esc(e.title)}</h3>
-   ${(Array.isArray(e.body)?e.body:[e.body]).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`).join('');
+ document.getElementById('essayList').innerHTML=essays.map((e,i)=>
+  `<details class="essay"${i?'':' open'}><summary><div class="meta">${esc(e.tag)} · ${esc(e.date)}</div><h3>${esc(e.title)}</h3></summary>
+   ${(Array.isArray(e.body)?e.body:[e.body]).map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('');
  // CERTS
  document.getElementById('credList').innerHTML=(P.selectedCreds||[]).map(c=>
   `<div class="credrow"><div class="o">${esc(c.org)}</div><div class="d">${esc(c.t)}</div></div>`).join('');
@@ -95,10 +93,16 @@ function go(id){
  document.getElementById('star').style.display=mode==='home'?'block':'none';
  document.getElementById('depth').style.display=mode==='home'?'none':'block';
  document.getElementById('veilDepth').classList.toggle('on',mode!=='home');
- if(mode!=='home'){tip.style.opacity=0;document.getElementById('veilHome').style.opacity=0;}
+ if(mode!=='home'){tip.style.opacity=0;document.body.style.cursor='';document.getElementById('veilHome').style.opacity=0;}
  window.scrollTo(0,0);
 }
 window.go=go;
+function route(){const id=location.hash.slice(1);
+ if(id&&document.getElementById('page-'+id))return go(id);
+ if(id==='fig'){if(mode!=='home')go('home');document.getElementById('fig').scrollIntoView();return;}
+ if(!id)go('home');}
+addEventListener('hashchange',route);
+document.getElementById('nl').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash)route();});
 // home scroll veil (dim star field as you leave hero)
 addEventListener('scroll',()=>{if(mode!=='home')return;
  const v=Math.min(0.9,Math.max(0,(scrollY/innerHeight-0.3)));
@@ -106,73 +110,32 @@ addEventListener('scroll',()=>{if(mode!=='home')return;
 
 /* ---------- FIG diagram ---------- */
 function initFig(){
- const svg=document.getElementById('figSvg'); if(!svg)return;
- const main=document.getElementById('fMain'),branch=document.getElementById('fBranch'),
-  marker=document.getElementById('fMarker'),gate=document.getElementById('gateBox'),
-  out=document.getElementById('outBox'),blocked=document.getElementById('blockedTag');
- const Lmain=main.getTotalLength();
- // counters count up once
- const targets={cProposed:38,cExecuted:28,cEscalated:6};
- let counted=false;
- function countUp(){counted=true;const dur=2200,t0=performance.now();
-  (function tick(now){const p=Math.min(1,(now-t0)/dur);
-   for(const id in targets){document.getElementById(id).textContent=Math.round(targets[id]*(p<1?1-Math.pow(1-p,3):1));}
-   if(p<1)requestAnimationFrame(tick);})(performance.now());}
- if(reduce){main.style.strokeDashoffset=0;branch.style.strokeDashoffset=0;out.classList.add('on');gate.classList.add('on');
-  document.getElementById('cProposed').textContent=38;document.getElementById('cExecuted').textContent=28;document.getElementById('cEscalated').textContent=6;return;}
- // marker loop
- const GATE=(370-70)/(700-70); let started=false;
- function runLoop(){
-  main.style.strokeDashoffset=0;
-  let loop=0;
-  function cycle(){
-   loop++; const willBlock=(loop%4===0);
-   gate.classList.remove('on');out.classList.remove('on');blocked.style.opacity=0;branch.style.strokeDashoffset=50;
-   marker.setAttribute('opacity',1);
-   const t0=performance.now();
-   // leg 1: input->gate (900ms)
-   function leg1(now){const p=Math.min(1,(now-t0)/900);const pt=main.getPointAtLength(Lmain*GATE*ease(p));
-     marker.setAttribute('cx',pt.x);marker.setAttribute('cy',pt.y);
-     if(p<1)return requestAnimationFrame(leg1);
-     gate.classList.add('on');
-     // pause at gate
-     const g0=performance.now();
-     function pause(n2){const pp=Math.min(1,(n2-g0)/600);
-       if(willBlock){branch.style.strokeDashoffset=50*(1-ease(pp));blocked.style.opacity=pp;}
-       if(pp<1)return requestAnimationFrame(pause);
-       if(willBlock){ // escalate: marker goes down branch then restart
-         const b0=performance.now();
-         function down(n3){const dp=Math.min(1,(n3-b0)/500);const by=100+(150-100)*ease(dp);
-           marker.setAttribute('cx',370);marker.setAttribute('cy',by);
-           if(dp<1)return requestAnimationFrame(down);
-           marker.setAttribute('opacity',0);setTimeout(cycle,500);}
-         requestAnimationFrame(down);
-       } else { // proceed gate->output
-         const o0=performance.now();
-         function leg2(n4){const p2=Math.min(1,(n4-o0)/900);const pt2=main.getPointAtLength(Lmain*(GATE+(1-GATE)*ease(p2)));
-           marker.setAttribute('cx',pt2.x);marker.setAttribute('cy',pt2.y);
-           if(p2<1)return requestAnimationFrame(leg2);
-           out.classList.add('on');marker.setAttribute('opacity',0);setTimeout(cycle,700);}
-         requestAnimationFrame(leg2);
-       }
-     }
-     requestAnimationFrame(pause);
-   }
-   requestAnimationFrame(leg1);
-  }
-  cycle();
- }
- function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
- const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){if(!counted)countUp();if(!started){started=true;runLoop();}io.unobserve(e.target);}});},{threshold:.3});
- io.observe(svg);
+ const $=id=>document.getElementById(id),svg=$('figSvg'),mk=$('fMarker'),tag=$('blockedTag');
+ const n={cProposed:0,cExecuted:0,cEscalated:0},bump=id=>{$(id).textContent=++n[id];};
+ if(reduce)return; // the still drawing already carries the explanation
+ let visible=false,wake=null;
+ new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;if(visible&&wake){wake();wake=null;}},{threshold:.25}).observe(svg);
+ const ready=()=>visible?Promise.resolve():new Promise(r=>wake=r);
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ const move=(x0,y0,x1,y1,ms)=>new Promise(r=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/ms)),e=ease(p);
+  mk.setAttribute('cx',x0+(x1-x0)*e);mk.setAttribute('cy',y0+(y1-y0)*e);p<1?requestAnimationFrame(f):r();})(t0);});
+ const lit=async(id,ms)=>{$(id).classList.add('on');await wait(ms);$(id).classList.remove('on');};
+ (async()=>{for(let i=1;;i++){await ready();
+  mk.setAttribute('opacity',1);await move(114,120,337,120,700);bump('cProposed');await lit('agentBox',250);
+  await move(337,120,560,120,700);
+  if(i%4===0){tag.style.opacity=1;await lit('gateBox',600);await move(560,120,560,258,700);bump('cEscalated');await lit('escBox',900);tag.style.opacity=0;}
+  else{await lit('gateBox',500);await move(560,120,783,120,600);await lit('engBox',200);await move(783,120,1006,120,600);bump('cExecuted');await lit('outBox',700);}
+  mk.setAttribute('opacity',0);await wait(900);
+ }})();
 }
 
 /* ---------- STAR MAP ---------- */
 const NODE_DEFS=[
- {label:'Outsette',match:'Outsette',hx:.58,hy:.30},{label:'StoryForge',match:'StoryForge',hx:.66,hy:.42},
- {label:'MissionMind',match:'MissionMind',hx:.72,hy:.30},{label:'PitMind',match:'PitMind',hx:.79,hy:.44},
- {label:'Tallyhound',match:'Tallyhound',hx:.62,hy:.56},{label:'OpsFlow',match:'OpsFlow',hx:.85,hy:.32},
- {label:'DeepBook OS',match:'DeepBook',hx:.90,hy:.46},{label:'Orcen Kit',match:'Orcen',hx:.80,hy:.58},
+ {label:'Outsette',match:'Outsette',hx:.58,hy:.30},{label:'StoryForge',match:'StoryForge',hx:.65,hy:.43},
+ {label:'MissionMind',match:'MissionMind',hx:.72,hy:.28},{label:'PitMind',match:'PitMind',hx:.78,hy:.42},
+ {label:'OpsFlow',match:'OpsFlow',hx:.86,hy:.31},{label:'DeepBook OS',match:'DeepBook',hx:.90,hy:.48},
+ {label:'Orcen Kit',match:'Orcen',hx:.80,hy:.62},{label:'Tallyhound',match:'Tallyhound',hx:.64,hy:.60},
 ];
 const sc=document.getElementById('star'),sx=sc.getContext('2d');
 let SW,SH,SD,sstars=[],snodes=[],st0=performance.now(),shit=null;
@@ -180,10 +143,10 @@ function ssize(){SD=Math.min(devicePixelRatio||1,2);SW=sc.width=innerWidth*SD;SH
 function sbuild(){sstars=[];const N=Math.floor(innerWidth*innerHeight/11000)+50;
  for(let i=0;i<N;i++)sstars.push({x:Math.random()*SW,y:Math.random()*SH,r:(0.5+Math.random()*1.3)*SD,tw:Math.random()*6.28,a:0.3+Math.random()*0.6});
  posNodes();}
-function posNodes(){snodes.forEach((n,i)=>{n.x=n.hx*SW;n.y=n.hy*SH;n.r=(4+(i%3))*SD;});}
+function posNodes(){snodes.forEach((n,i)=>{const nar=innerWidth<=820;n.x=(nar?.08+(n.hx-.58)/.32*.66:n.hx)*SW;n.y=(nar?.15+(n.hy-.28)/.34*.17:n.hy)*SH;n.r=(4+(i%3))*SD;});}
 function buildStarNodes(P){const coding=P.coding||[];
  snodes=NODE_DEFS.map((d,i)=>{const hit=coding.find(c=>c.title&&c.title.indexOf(d.match)>=0)||{};
-  return {label:d.label,hx:d.hx,hy:d.hy,desc:(hit.kicker?hit.kicker+' — ':'')+(hit.t?hit.t.slice(0,90)+'…':''),delay:600+i*200,x:0,y:0,r:5};});
+  return {slug:hit.slug,label:d.label,hx:d.hx,hy:d.hy,desc:(hit.kicker?hit.kicker+' — ':'')+(hit.t?hit.t.slice(0,90)+'…':''),delay:600+i*200,x:0,y:0,r:5};});
  if(SW)posNodes();}
 function sEase(x){return 1-Math.pow(1-Math.max(0,Math.min(1,x)),3);}
 function sAppear(n,el){return reduce?1:Math.min(1,Math.max(0,(el-n.delay)/700));}
@@ -193,7 +156,7 @@ function renderStar(now){
  const g=sx.createRadialGradient(SW*0.72,SH*0.4,0,SW*0.6,SH*0.5,Math.max(SW,SH)*0.85);
  g.addColorStop(0,PAL.bg2);g.addColorStop(1,PAL.bg);sx.fillStyle=g;sx.fillRect(0,0,SW,SH);
  sstars.forEach(s=>{const tw=0.5+0.5*Math.sin(flo/700+s.tw);sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fillStyle='rgba('+PAL.star+','+(s.a*tw)+')';sx.fill();});
- shit=null;let best=30*SD;snodes.forEach(n=>{const d=Math.hypot(n.x-msx*SD,n.y-msy*SD);if(d<best){best=d;shit=n;}});
+ shit=null;let best=30*SD;if(scrollY<innerHeight*.5)snodes.forEach(n=>{const d=Math.hypot(n.x-msx*SD,n.y-msy*SD);if(d<best){best=d;shit=n;}});
  sx.lineWidth=1.4*SD;sx.strokeStyle='rgba('+PAL.glow+',.5)';sx.shadowColor='rgba('+PAL.glow+',.35)';sx.shadowBlur=6*SD;
  for(let i=1;i<snodes.length;i++){const a=snodes[i-1],b=snodes[i];const va=sAppear(a,el),vb=sAppear(b,el);if(va<=0)continue;const f=sEase(Math.min(1,vb));
   sx.beginPath();sx.moveTo(a.x,a.y);sx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);sx.stroke();}
@@ -203,11 +166,11 @@ function renderStar(now){
   sx.beginPath();sx.arc(n.x,n.y,rr*5,0,7);sx.fillStyle=gr;sx.fill();
   sx.beginPath();sx.arc(n.x,n.y,rr,0,7);sx.fillStyle=hl?PAL.acc2:PAL.acc;sx.fill();
   sx.font='600 '+(11*SD)+'px Inter,sans-serif';sx.textAlign='left';sx.textBaseline='middle';
-  sx.fillStyle='rgba(229,234,228,'+((hl?1:0.55)*ap)+')';sx.fillText(n.label,n.x+rr+9*SD,n.y);});
- if(mode==='home'&&shit){tip.style.opacity=1;tip.querySelector('.nm').textContent=shit.label;tip.querySelector('.ds').textContent=shit.desc;tip.style.left=(mcx+16)+'px';tip.style.top=(mcy+16)+'px';sc.style.cursor='pointer';}
- else if(mode==='home'){tip.style.opacity=0;sc.style.cursor='default';}
+  sx.fillStyle='rgba(229,234,228,'+((hl?1:0.55)*ap)+')';n.label==='Tallyhound'?sx.fillText(n.label,n.x-4*SD,n.y+20*SD):sx.fillText(n.label,n.x+rr+9*SD,n.y);});
+ if(mode==='home'&&shit){tip.style.opacity=1;tip.querySelector('.nm').textContent=shit.label;tip.querySelector('.ds').textContent=shit.desc;tip.style.left=(mcx+16)+'px';tip.style.top=(mcy+16)+'px';document.body.style.cursor='pointer';}
+ else if(mode==='home'){tip.style.opacity=0;document.body.style.cursor='';}
 }
-sc.addEventListener('click',()=>{if(mode==='home'&&shit)go('work');});
+addEventListener('click',e=>{if(mode==='home'&&shit&&shit.slug&&!e.target.closest('a,button,nav'))location.href='projects/'+shit.slug+'/';});
 
 /* ---------- DEPTH FIELD ---------- */
 const dc=document.getElementById('depth'),dx=dc.getContext('2d');
@@ -241,6 +204,6 @@ function sizeAll(){ssize();dsize();}
 addEventListener('resize',sizeAll);
 function boot(){
  if(!window.PORTFOLIO){return setTimeout(boot,60);}
- renderAll();sizeAll();go('home');initFig();requestAnimationFrame(loop);
+ renderAll();sizeAll();go('home');route();initFig();requestAnimationFrame(loop);
 }
 boot();
