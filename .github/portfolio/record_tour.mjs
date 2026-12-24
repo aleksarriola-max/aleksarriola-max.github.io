@@ -17,6 +17,15 @@ async function localSite(repo){
     r.writeHead(200,{'content-type':TYPES[path.extname(p)]||'application/octet-stream'});r.end(readFileSync(p));});
   await new Promise(r=>srv.listen(0,r));return {url:`http://localhost:${srv.address().port}/`,close:()=>srv.close()};
 }
+// A project that already has its own film: "tour":{"film":"path/in/repo.mp4","max":75,"posterAt":6}
+function film(slug,cfg){
+  const t=cfg.tour,dir=path.join(mkdtempSync(path.join(os.tmpdir(),'film-')),'r');
+  execFileSync('git',['clone','-q','--depth','1',`https://github.com/aleksarriola-max/${cfg.repo}.git`,dir],{env:{...process.env,GIT_TERMINAL_PROMPT:'0'}});
+  const src=path.join(dir,path.normalize(t.film)),out=`${OUT}/${slug}.mp4`;if(!src.startsWith(dir)||!existsSync(src))throw new Error('film not found: '+t.film);
+  for(const crf of[24,28,32]){execFileSync('ffmpeg',['-y','-loglevel','error','-t',String(t.max||90),'-i',src,'-vf',`scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,format=yuv420p`,'-c:v','libx264','-preset','medium','-crf',String(crf),'-c:a','aac','-b:a','96k','-movflags','+faststart',out]);if(statSync(out).size<8e6)break;}
+  execFileSync('ffmpeg',['-y','-loglevel','error','-ss',String(t.posterAt??2),'-i',out,'-frames:v','1','-q:v','3',`${OUT}/${slug}-poster.jpg`]);
+  rmSync(dir,{recursive:true,force:true});return{slug,film:t.film,mb:+(statSync(out).size/1e6).toFixed(2),problems:[]};
+}
 async function overlay(page,text,cur){
   await page.evaluate(([text,cur])=>{
     let b=document.getElementById('__cap');
@@ -37,6 +46,7 @@ async function find(page,what){
 }
 async function tour(browser,slug){
   const cfg=JSON.parse(readFileSync(`portfolio/projects/${slug}.json`,'utf8'));
+  if(cfg.tour?.film)return film(slug,cfg);
   let url=cfg.tour?.url||cfg.live,site;
   if(url?.startsWith('repo:')){site=await localSite(url.slice(5));url=site.url;}
   if(!url)throw new Error('no live link to record');
