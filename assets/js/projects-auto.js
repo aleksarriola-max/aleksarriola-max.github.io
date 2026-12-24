@@ -1,5 +1,7 @@
 /* Generated from portfolio/projects/*.json by .github/portfolio/build.py. Edit those files instead. */
 window.PROJECTS_ES = {
+ "Helps a blind person use flat glass panels, like a microwave with no real buttons. Camera glasses watch their finger, a voice says where to move it, and the display is checked after every press. It never starts anything on its own, and it refuses ovens and stoves.": "Ayuda a una persona ciega a usar paneles de vidrio plano, como un microondas sin botones reales. Unos lentes con cámara miran su dedo, una voz le dice hacia dónde moverlo, y la pantalla se revisa después de cada toque. Nunca enciende nada por su cuenta, y rechaza hornos y estufas.",
+ "Accessibility · Vision AI · Camera glasses": "Accesibilidad · IA de visión · Lentes con cámara",
  "Checks that patients understood their discharge instructions before they go home. Alma, a wool nurse, explains the care and asks what you would do. You answer in your own words, in English or Spanish. If something is unclear she explains it another way, and a second miss alerts your real nurse. Plain code judges the answers, not a model.": "Comprueba que el paciente entendió sus instrucciones de alta antes de irse a casa. Alma, una enfermera de lana, explica el cuidado y pregunta qué harías. Respondes con tus palabras, en inglés o español. Si algo no queda claro lo explica de otra forma, y al segundo fallo avisa a tu enfermera real. Las respuestas las juzga código, no un modelo.",
  "Health · Voice AI · Build Break hackathon": "Salud · IA de voz · Hackathon Build Break",
  "A skincare bottle that says “not yet”. After a skin procedure, strong creams have to wait, and how long depends on the person. Tap the bottle with a phone and it answers from that person’s own recovery plan. Rules decide the date, and AI only words the answer. In English, Spanish and French.": "Un frasco de cuidado de la piel que dice “todavía no”. Después de un procedimiento, las cremas fuertes tienen que esperar, y cuánto depende de cada persona. Tocas el frasco con el teléfono y responde según el plan de recuperación de esa persona. Las reglas deciden la fecha y la IA solo redacta la respuesta. En inglés, español y francés.",
@@ -31,6 +33,30 @@ window.PROJECTS_ES = {
   P.coding.unshift.apply(P.coding, list.filter(function (c) { return !have[c.slug]; }));
   P.liveApps = P.coding.filter(function (c) { return (c.cats || []).indexOf("Live Apps") >= 0; }).length;
 })([
+ {
+  "title": "By Ear",
+  "slug": "by-ear",
+  "video": "assets/videos/projects/by-ear.mp4",
+  "poster": "assets/videos/projects/by-ear-poster.jpg",
+  "kicker": "Accessibility · Vision AI · Camera glasses",
+  "cats": [
+   "AI & Agents"
+  ],
+  "t": "Helps a blind person use flat glass panels, like a microwave with no real buttons. Camera glasses watch their finger, a voice says where to move it, and the display is checked after every press. It never starts anything on its own, and it refuses ovens and stoves.",
+  "tags": [
+   "Computer vision",
+   "Voice",
+   "Blender",
+   "Android",
+   "Accessibility"
+  ],
+  "links": [
+   {
+    "label": "Code ↗",
+    "href": "https://github.com/aleksarriola-max/by-ear"
+   }
+  ]
+ },
  {
   "title": "Vuelta",
   "slug": "vuelta",
