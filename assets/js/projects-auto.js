@@ -82,6 +82,10 @@ window.PROJECTS_ES = {
    {
     "label": "Launch live app ↗",
     "href": "https://rebound-8xg.pages.dev"
+   },
+   {
+    "label": "Code ↗",
+    "href": "https://github.com/aleksarriola-max/rebound"
    }
   ]
  },
