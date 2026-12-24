@@ -334,14 +334,65 @@ def orcentax():
         for k, o in enumerate(keys): o.location.z = .034 - .012 * max(0, 1 - abs(((t * 6 - (k * 5 % 6)) + 3) % 6 - 3) * 3)
     go(0); return go
 
-BOXES = [('lifeline', lifeline), ('pitmind', pitmind), ('vuelta', vuelta), ('faro', faro), ('llegue', llegue), ('night-desk', nightdesk), ('performance-passport', performance), ('perfume-passport', perfume), ('token-station', token), ('mercado-bruma', mercado), ('tallyhound', tallyhound), ('opsflow', opsflow), ('true-cost-switcher', truecost), ('bookswap', bookswap), ('orcen-valuation-kit', orcen), ('rebound', rebound), ('by-ear', byear), ('storyforge', storyforge), ('missionmind', missionmind), ('orcen-tax', orcentax)]
+hold = lambda t, a, b, c, d: ease(min(1, max(0, (t - a) / (b - a)))) - ease(min(1, max(0, (t - c) / (d - c))))   # 0, then 1, then 0
+def outsette():   # the student's case opens at four o'clock with today's brief
+    box(0, .02, .1, .5, .34, .18, 'navy', .02); box(0, .02, .192, .46, .3, .008, 'cream', .002); [box(s * .14, -.155, .13, .05, .014, .06, 'brass', .005) for s in (-1, 1)]; [box(s * .23, -.02, .1, .02, .345, .185, 'tan', .006) for s in (-1, 1)]
+    lid = group([box(0, -.17, .035, .5, .34, .07, 'navy', .02), box(0, -.17, -.002, .46, .3, .008, 'teal', .002), box(0, -.345, .03, .16, .016, .02, 'tan', .006)] + [box(s * .23, -.17, .035, .02, .345, .074, 'tan', .006) for s in (-1, 1)], (0, .19, .2))
+    br = group([box(0, 0, .14, .3, .008, .3, 'paper', .002), box(-.04, -.006, .25, .18, .003, .025, 'ink', 0)] + [box(-.01 - .02 * (k % 2), -.006, .2 - k * .04, .22 - .04 * (k % 2), .003, .01, 'ink', 0) for k in range(4)] + [box(.09, -.006, .25, .04, .003, .04, 'red', .002)], (-.07, .06, .0), (R(-8), 0, 0))
+    cyl(.17, .4, .62, .125, .03, 'brass', (R(90), 0, 0), bevel=.006); cyl(.17, .382, .62, .108, .012, 'paper', (R(90), 0, 0)); [box(.17 + math.sin(k * TAU / 12) * .09, .374, .62 + math.cos(k * TAU / 12) * .09, .008, .004, .018, 'ink', 0, (0, k * TAU / 12, 0)) for k in range(12)]
+    hr = group([box(0, 0, .026, .013, .005, .055, 'ink', 0)], (.17, .37, .62)); mn = group([box(0, 0, .037, .008, .005, .08, 'red', 0)], (.17, .366, .62)); ball(.17, .366, .62, .01, 'brass')
+    def go(t):
+        o = hold(t, .16, .36, .82, .98); u = ease(min(1, max(0, (t - .02) / .2))); lid.rotation_euler.x = R(-104) * o; br.location.z = -.13 + .3 * hold(t, .3, .48, .74, .88); br.scale = [max(.001, min(1, o * 4))] * 3
+        mn.rotation_euler.y = TAU * u; hr.rotation_euler.y = R(90) + R(30) * u - R(30) * ease(min(1, max(0, (t - .9) / .1)))
+    go(0); return go
+def matchmind():   # a tactics board: the play is drawn, then checked
+    b = [box(0, 0, .31, .62, .03, .46, 'wood', .01), box(0, -.017, .31, .56, .006, .4, 'pitch', .002), box(0, -.021, .31, .006, .002, .4, 'cream', 0), ring(0, -.021, .31, .06, .003, 'cream', (R(90), 0, 0))] + [box(s * .235, -.021, .31, .09, .002, .005, 'cream', 0) if z == 0 else box(s * .235, -.021, .31 + z * .09, .09, .002, .005, 'cream', 0) for s in (-1, 1) for z in (-1, 1)] + [box(s * .19, -.021, .31, .005, .002, .18, 'cream', 0) for s in (-1, 1)]
+    red = [cyl(x, -.032, z, .024, .02, 'red', (R(90), 0, 0), bevel=.005) for x, z in ((-.2, .4), (-.1, .22), (.05, .43))]; blu = [cyl(x, -.032, z, .024, .02, 'blue', (R(90), 0, 0), bevel=.005) for x, z in ((.16, .4), (.13, .24), (.24, .31))]
+    P = [(-.2, .4), (-.12, .33), (-.02, .27), (.07, .3), (.12, .36), (.2, .33), (.262, .31)]; dots = [ball(x, -.03, z, .0085, 'glow') for x, z in [(P[i][0] + (P[i + 1][0] - P[i][0]) * j / 3, P[i][1] + (P[i + 1][1] - P[i][1]) * j / 3) for i in range(6) for j in range(3)]]
+    bl = ball(-.2, -.05, .4, .02, 'paper'); G = group(b + red + blu + dots + [bl], (0, .1, .0), (R(-9), 0, 0)); [box(s * .2, .2, .16, .025, .025, .34, 'wood', .004, (R(20), 0, 0)) for s in (-1, 1)]
+    tag = group([box(0, 0, 0, .34, .02, .11, 'okay', .02), text('Verified', .035, -.012, 0, .062, 'ink', ext=.001), line([(-.135, -.014, 0), (-.12, -.014, -.018), (-.09, -.014, .024)], .007, 'ink', kind='POLY')], (.02, -.16, .1), (R(-12), 0, R(-5)))
+    def go(t):
+        u = ease(min(1, max(0, (t - .06) / .42))); f = u * 6; i = min(5, int(f)); q = f - i; back = ease(min(1, max(0, (t - .86) / .12))); x, z = P[i][0] + (P[i + 1][0] - P[i][0]) * q, P[i][1] + (P[i + 1][1] - P[i][1]) * q
+        bl.location = (x + (P[0][0] - x) * back, -.05, z + (P[0][1] - z) * back); bl.rotation_euler.y = TAU * 2 * u
+        for k, d in enumerate(dots): d.scale = [max(.001, 1 if u * 18 > k and t < .86 else .001)] * 3
+        k = hold(t, .54, .64, .84, .92); tag.scale = [max(.001, k * (1 + .18 * math.sin(math.pi * min(1, max(0, (t - .6) / .1)))))] * 3
+    go(0); return go
+def funding():   # reach a milestone, and the plant pays you
+    cyl(0, .02, .1, .11, .2, 'terra', r2=.15, bevel=.006); cyl(0, .02, .2, .165, .045, 'terra', bevel=.008); cyl(0, .02, .218, .148, .012, 'soil')
+    J = [(0, .02, .21), (.03, .02, .31), (-.025, .02, .42), (.03, .02, .53), (0, .02, .62)]; stem = line(J, .011, 'leaf'); stem.data.bevel_factor_mapping_end = 'SPLINE'; L = []; C = []
+    for i, (x, z, sd, coin) in enumerate(((.02, .3, 1, 0), (-.01, .37, -1, 0), (-.02, .43, 1, 1), (.02, .5, -1, 1), (.02, .56, 1, 1), (0, .63, 0, 1))):
+        if coin: C.append((group([cyl(0, 0, 0, .062, .018, 'yellow', (R(90), 0, 0), bevel=.005), ring(0, -.01, 0, .047, .004, 'brass', (R(90), 0, 0)), text('$', 0, -.012, 0, .075, 'brass', ext=.002)], (x + sd * .125, .0, z + (.045 if sd else .05))), i)); 
+        if sd: L.append((group([ball(sd * .065, 0, .012, .07, 'leaf', (1, .28, .42), (0, R(-sd * 22), 0))], (x, .02, z)), i))
+    mk = [group([cyl(0, 0, .06, .005, .12, 'steel'), box(.03, 0, .1, .055, .005, .035, c, .002)], (-.28 + k * .075, -.06 - k * .06, .0)) for k, c in enumerate(('teal', 'yellow', 'red'))]
+    can = group([cyl(0, 0, 0, .07, .12, 'teal', r2=.06, bevel=.006), cyl(-.11, 0, .015, .012, .14, 'teal', (0, R(-58), 0), r2=.016), ring(.075, 0, .01, .045, .009, 'teal', (R(90), 0, 0))], (.26, -.05, .6)); dr = [ball(0, 0, 0, .01, 'sea', (.8, .8, 1.4)) for k in range(6)]
+    def go(t):
+        g = hold(t, .16, .62, .88, .99); stem.data.bevel_factor_end = max(.02, .12 + .88 * g)
+        for o, i in L: o.scale = [max(.001, ease(min(1, max(0, (g * 1.25 - .1 - i * .15) / .16))))] * 3
+        for o, i in C: k = ease(min(1, max(0, (g * 1.25 - .16 - i * .16) / .14))); o.scale = [max(.001, k)] * 3; o.rotation_euler.z = TAU * (1 - k) + R(16) * sin(2 * t + i * .2)
+        for k, m in enumerate(mk): m.rotation_euler.y = R(80) * (1 - ease(min(1, max(0, (g - .25 - k * .27) / .12))))
+        w = hold(t, .0, .1, .3, .42); can.rotation_euler.y = R(-34) * w; can.location = (.26 - .02 * w, -.05, .6 + .02 * w); can.scale = [max(.001, 1 - hold(t, .42, .52, .9, .99))] * 3
+        for k, d in enumerate(dr): p = (t * 5 + k / 6) % 1; on = .08 < t < .34; d.location = (.1 - .03 * p, -.04, .6 - .37 * p * p); d.scale = [1 if on else .001] * 3
+    go(0); return go
+def deepbook():   # an order book, literally: bids rise on one page and asks on the other
+    A = group([box(-.155, 0, 0, .31, .42, .03, 'navy', .008), box(-.15, 0, .03, .285, .39, .035, 'paper', .004)], (0, 0, .05), (0, R(7), 0)); B = group([box(.155, 0, 0, .31, .42, .03, 'navy', .008), box(.15, 0, .03, .285, .39, .035, 'paper', .004)], (0, 0, .05), (0, R(-7), 0)); cyl(0, 0, .05, .024, .42, 'brass', (R(90), 0, 0))
+    bars = []
+    for sd, par, m in ((-1, A, 'mint'), (1, B, 'red')):
+        for i in range(5):
+            for j in range(3): b = group([box(0, 0, .5, .042, .075, 1, m, .004)], (sd * (.035 + i * .054), -.115 + j * .115, .046)); b.parent = par; bars.append((b, sd, i, j))
+    coin = group([cyl(0, 0, 0, .06, .02, 'yellow', (R(90), 0, 0), bevel=.005), ring(0, -.011, 0, .045, .004, 'brass', (R(90), 0, 0))], (0, -.05, .5)); rib = line([(.0, -.2, .07), (.01, -.26, .05), (.0, -.29, .012)], .008, 'burgundy')
+    def go(t):
+        for b, sd, i, j in bars: b.scale.z = max(.01, (.05 + .062 * i + .02 * ((i * 3 + j * 5) % 4)) * (1 + .32 * math.sin(TAU * (t + i * .11 + j * .23) + (0 if sd < 0 else 2.4))))
+        coin.location = (.09 * sin(t), -.05, .5 + .045 * cos(2 * t)); coin.rotation_euler.z = TAU * t
+    go(0); return go
+
+BOXES = [('lifeline', lifeline), ('pitmind', pitmind), ('vuelta', vuelta), ('faro', faro), ('llegue', llegue), ('night-desk', nightdesk), ('performance-passport', performance), ('perfume-passport', perfume), ('token-station', token), ('mercado-bruma', mercado), ('tallyhound', tallyhound), ('opsflow', opsflow), ('true-cost-switcher', truecost), ('bookswap', bookswap), ('orcen-valuation-kit', orcen), ('rebound', rebound), ('by-ear', byear), ('storyforge', storyforge), ('missionmind', missionmind), ('orcen-tax', orcentax), ('outsette', outsette), ('matchmind', matchmind), ('adaptive-funding-engine', funding), ('deepbook-market-os', deepbook)]
 
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; M()
 m = bpy.data.materials.new('beam'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); t = nt.nodes.new('ShaderNodeBsdfTransparent'); x = nt.nodes.new('ShaderNodeMixShader')
 e.inputs[0].default_value = hexc('#ffdf9c'); e.inputs[1].default_value = 1.2; x.inputs[0].default_value = .13; nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(e.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0]); MATS['beam'] = m
 for n, c, st, mix in (('mist', '#ffe2b8', .9, .35), ('steam', '#ffffff', .5, .1), ('ghost', '#000000', 0, 0)):
     k = m.copy(); k.name = n; b = k.node_tree; [setattr(q.inputs[0], 'default_value', hexc(c)) or setattr(q.inputs[1], 'default_value', st) for q in b.nodes if q.type == 'EMISSION']; [setattr(q.inputs[0], 'default_value', mix) for q in b.nodes if q.type == 'MIX_SHADER']; MATS[n] = k
-mat('okay', '#9fe0b4', .5); mat('warm', '#f0913a', .6, emit=.35); mat('flame', '#ff9a3c', .5, emit=5)
+mat('okay', '#9fe0b4', .5); mat('pitch', '#1f6236', .85); mat('terra', '#b9603c', .8, bump=.2, scale=60); mat('soil', '#3a2618', 1, bump=.8, scale=90); mat('mint', '#4fc98a', .45); mat('warm', '#f0913a', .6, emit=.35); mat('flame', '#ff9a3c', .5, emit=5)
 ease = lambda t: t * t * (3 - 2 * t)
 FONT = None
 for f in ('C:/Windows/Fonts/georgia.ttf', 'C:/Windows/Fonts/times.ttf'):
