@@ -25,7 +25,11 @@
     ['by-ear', 'By Ear', 'Camera glasses that guide a blind person’s finger to the right button, out loud.', 'Lentes con cámara que guían en voz alta el dedo de una persona ciega hasta el botón correcto.', 'https://aleksarriola-max.github.io/by-ear/'],
     ['storyforge', 'StoryForge', 'Signed proof of what you wrote and what the AI wrote.', 'Una prueba firmada de qué escribiste tú y qué escribió la IA.', 'https://storyforge-client-smoky.vercel.app/'],
     ['missionmind', 'MissionMind', 'Mission control that explains every choice an autonomous spacecraft makes.', 'Un centro de control que explica cada decisión de una nave autónoma.', 'https://aleksarriola-max.github.io/missionmind/'],
-    ['orcen-tax', 'Orcen Tax', 'One month of figures in, a tax report for Guatemala or the US out.', 'Entra un mes de cifras y sale el informe fiscal, para Guatemala o Estados Unidos.', 'https://aleksarriola-max.github.io/orcen-tax/']
+    ['orcen-tax', 'Orcen Tax', 'One month of figures in, a tax report for Guatemala or the US out.', 'Entra un mes de cifras y sale el informe fiscal, para Guatemala o Estados Unidos.', 'https://aleksarriola-max.github.io/orcen-tax/'],
+    ['outsette', 'Outsette', 'Every day at four, a student gets a brief with news, internships and events.', 'Todos los días a las cuatro, el estudiante recibe un resumen con noticias, prácticas y eventos.', 'https://www.outsette.com/'],
+    ['matchmind', 'MatchMind', 'Explains football decisions, then checks its own words and labels them Verified or Unverified.', 'Explica decisiones de fútbol, revisa sus propias palabras y las marca como verificadas o no.', 'https://mainpy-hpdupmoyakddvxo348e4yn.streamlit.app/'],
+    ['adaptive-funding-engine', 'Adaptive Funding', 'A scholarship that pays more as you reach each milestone.', 'Una beca que paga más conforme llegas a cada meta.', 'https://adaptive-funding-deepsurge.vercel.app/'],
+    ['deepbook-market-os', 'DeepBook', 'Spot, margin and prediction markets in one console, straight from the blockchain.', 'Mercados al contado, de margen y de predicción en una sola consola, directo de la blockchain.', 'https://aleksarriola-max.github.io/deepbook-market-os/']
   ];
   var T = {
     en: { h: 'Open a box.', p: 'Every box holds something from a project I built.', all: 'Open every box', shut: 'Close them all', tour: 'Watch the tour', live: 'Try it live', page: 'Read more', more: 'See every project' },
@@ -47,7 +51,7 @@
     '.is-near .vt-card{position:sticky;bottom:0}.vt-card{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:18px 22px;background:#1b2822;border-top:2px solid #d2a24a;min-height:96px}' +
     '.vt-card h3{font:400 28px/1.1 var(--font-heading,Georgia,serif);margin:0;color:#eef4e7}.vt-card p{margin:5px 0 0;font-size:17px;line-height:1.45;max-width:62ch;color:#dbe5dc}' +
     '.vt-go{display:flex;flex-wrap:wrap;gap:10px}.vt-end{margin:18px 0 0}.vt-end a{color:#cfdad0;text-underline-offset:.25em}' +
-    '.vt-rest{display:none}@media(max-width:760px){.vt-rest{display:grid;place-items:center;text-align:center;padding:8px;color:#cbd8ce;font:400 17px/1.15 var(--font-heading,Georgia,serif);text-underline-offset:.2em}.vt-wall{grid-template-columns:repeat(3,1fr)}.vt-box span{font-size:clamp(11px,3.3vw,17px)}.vt-card{padding:14px 16px;gap:12px}.vt-card h3{font-size:24px}.vt-card p{font-size:16px}}';
+    '.vt-rest{display:grid;place-items:center;text-align:center;padding:12px;color:#cbd8ce;font:400 clamp(18px,1.9vw,26px)/1.15 var(--font-heading,Georgia,serif);text-underline-offset:.2em}.vt-rest:hover{color:#f0c566}.vt-end{display:none}@media(max-width:760px){.vt-rest{display:none}.vt-end{display:block}.vt-wall{grid-template-columns:repeat(3,1fr)}.vt-box span{font-size:clamp(11px,3.3vw,17px)}.vt-card{padding:14px 16px;gap:12px}.vt-card h3{font-size:24px}.vt-card p{font-size:16px}}';
   function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
   function Vault() { return Reflect.construct(HTMLElement, [], Vault); }
   Vault.prototype = Object.create(HTMLElement.prototype); Vault.prototype.constructor = Vault; Object.setPrototypeOf(Vault, HTMLElement);

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var slug = location.pathname.split('/').filter(Boolean).pop(), head = document.querySelector('main header');
-  var HAVE = 'lifeline pitmind vuelta faro llegue night-desk performance-passport perfume-passport token-station mercado-bruma tallyhound opsflow true-cost-switcher bookswap orcen-valuation-kit rebound by-ear storyforge missionmind orcen-tax'.split(' ');
+  var HAVE = 'lifeline pitmind vuelta faro llegue night-desk performance-passport perfume-passport token-station mercado-bruma tallyhound opsflow true-cost-switcher bookswap orcen-valuation-kit rebound by-ear storyforge missionmind orcen-tax outsette matchmind adaptive-funding-engine deepbook-market-os'.split(' ');
   if (!head || HAVE.indexOf(slug) < 0) return;
   var D = '/assets/images/vault/' + slug, still = matchMedia('(prefers-reduced-motion: reduce)').matches, el = document.createElement('div');
   el.className = 'box'; el.setAttribute('aria-hidden', 'true'); el.style.backgroundImage = 'url(' + D + '.webp)'; head.prepend(el);
