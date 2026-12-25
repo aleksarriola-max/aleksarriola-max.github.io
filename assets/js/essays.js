@@ -1,6 +1,19 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 171,
+  "tag": "AI Systems",
+  "date": "December 25, 2026",
+  "title": "Twenty People, One Reply Each",
+  "body": [
+   "FARO answers emails from people looking for their family after a disaster. In one test we kill it in the middle of its work, on purpose, twenty times.",
+   "The scary part isn’t that it stops. It’s what happens when it wakes up. Did the last email go out or not? If it guesses yes, somebody waits all night for an answer that was never sent. If it guesses no, somebody gets the same news twice, and in this case the news can be about their mother.",
+   "So every message goes into a queue on disk before anything else, and every reply is tied to the email it answers. When the agent comes back, it reads what it already did instead of trying to remember. In the test, 20 of 20 people got exactly one reply.",
+   "I like this kind of work because nobody will ever compliment it. A demo never crashes at the right moment to show it off. But if I had to choose between a smarter agent and one that can be unplugged without hurting anyone, I’d take the second one to a real shelter."
+  ],
+  "project": "faro"
+ },
+ {
   "id": 143,
   "tag": "Finance",
   "date": "December 24, 2026",

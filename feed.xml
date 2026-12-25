@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 25 Dec 2026 03:43:24 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 16:07:30 +0000</lastBuildDate>
+<item>
+<title>Twenty People, One Reply Each</title>
+<link>https://aleksarriola-max.github.io/#essay-171</link>
+<guid isPermaLink="false">essay-171</guid>
+<category>AI Systems</category>
+<pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+<description>FARO answers emails from people looking for their family after a disaster. In one test we kill it in the middle of its work, on purpose, twenty times. The scary part isn’t that it stops. It’s what happens when it wakes up. Did the last email go out or not? If it guesses yes, somebody waits all night</description>
+</item>
 <item>
 <title>Arithmetic You Can Rerun</title>
 <link>https://aleksarriola-max.github.io/#essay-143</link>
