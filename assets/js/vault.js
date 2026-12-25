@@ -45,13 +45,24 @@
     '.vt-wall{display:grid;grid-template-columns:repeat(5,1fr);background:#141d19;box-shadow:0 0 0 1px #2f4238,0 40px 80px -30px #000}' +
     '.vt-box{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:480/566;cursor:pointer;background-size:cover;-webkit-tap-highlight-color:transparent}' +
     '.vt-box i,.vt-box b{position:absolute;inset:0;background-size:400% 400%;opacity:0}.vt-box b{background-size:600% 400%}.vt-box.is-ready i,.vt-box.is-alive b{opacity:1}' +
+    '.vt-box video{position:absolute;left:25.6%;top:32.2%;width:55.4%;height:26.8%;object-fit:cover;background:#0e1211;opacity:0;pointer-events:none}.vt-box.is-ready video{opacity:1}' +
     '.vt-box span{position:absolute;left:4%;right:4%;bottom:0;height:18.5%;display:grid;place-items:center;text-align:center;font:400 clamp(11px,1.45vw,19px)/1.05 var(--font-heading,Georgia,serif);color:#cbd8ce;text-wrap:balance;transition:color .25s}' +
     '.vt-box:hover span,.vt-box.is-on span{color:#f0c566}' +
     '.vt-box:focus-visible{outline:3px solid #f0c566;outline-offset:-3px;z-index:1}' +
     '.is-near .vt-card{position:sticky;bottom:0}.vt-card{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:18px 22px;background:#1b2822;border-top:2px solid #d2a24a;min-height:96px}' +
     '.vt-card h3{font:400 28px/1.1 var(--font-heading,Georgia,serif);margin:0;color:#eef4e7}.vt-card p{margin:5px 0 0;font-size:17px;line-height:1.45;max-width:62ch;color:#dbe5dc}' +
     '.vt-go{display:flex;flex-wrap:wrap;gap:10px}.vt-end{margin:18px 0 0}.vt-end a{color:#cfdad0;text-underline-offset:.25em}' +
-    '.vt-rest{display:grid;place-items:center;text-align:center;padding:12px;color:#cbd8ce;font:400 clamp(18px,1.9vw,26px)/1.15 var(--font-heading,Georgia,serif);text-underline-offset:.2em}.vt-rest:hover{color:#f0c566}.vt-end{display:none}@media(max-width:760px){.vt-rest{display:none}.vt-end{display:block}.vt-wall{grid-template-columns:repeat(3,1fr)}.vt-box span{font-size:clamp(11px,3.3vw,17px)}.vt-card{padding:14px 16px;gap:12px}.vt-card h3{font-size:24px}.vt-card p{font-size:16px}}';
+    '.vt-rest{grid-column:span var(--w,1);display:grid;place-items:center;text-align:center;padding:12px;color:#cbd8ce;font:400 clamp(18px,1.9vw,26px)/1.15 var(--font-heading,Georgia,serif);text-underline-offset:.2em}.vt-rest:hover{color:#f0c566}.vt-end,.is-full .vt-rest{display:none}.is-full .vt-end{display:block}@media(max-width:760px){.vt-rest,.is-full .vt-rest{grid-column:span var(--p,1);display:grid;font-size:17px}.vt-end,.is-full .vt-end{display:none}.is-full-phone .vt-rest{display:none}.is-full-phone .vt-end{display:block}.vt-wall{grid-template-columns:repeat(3,1fr)}.vt-box span{font-size:clamp(11px,3.3vw,17px)}.vt-card{padding:14px 16px;gap:12px}.vt-card h3{font-size:24px}.vt-card p{font-size:16px}}';
+  // Projects nobody has modelled yet share one box: a small screen that plays the project's own video.
+  var MADE = {}; B.forEach(function (b) { MADE[b[0]] = 1; });
+  function first(t) { return (String(t || '').match(/^.*?[.!?](?=\s|$)/) || [t || ''])[0]; }
+  function fresh() {
+    var P = window.PORTFOLIO, es = window.PROJECTS_ES || {};
+    ((P && P.coding) || []).filter(function (c) { return !MADE[c.slug]; }).reverse().forEach(function (c) {
+      MADE[c.slug] = 1; var live = (c.links || []).filter(function (l) { return /live|deploy/i.test(l.label); })[0], e = es[c.t] || c.t;
+      B.unshift([c.slug, c.title, first(c.t), first(e), live && live.href, c.video, c.poster]);
+    });
+  }
   function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
   function Vault() { return Reflect.construct(HTMLElement, [], Vault); }
   Vault.prototype = Object.create(HTMLElement.prototype); Vault.prototype.constructor = Vault; Object.setPrototypeOf(Vault, HTMLElement);
@@ -61,17 +72,20 @@
     if (!document.getElementById('vault-css')) { var s = document.createElement('style'); s.id = 'vault-css'; s.textContent = css; document.head.appendChild(s); }
     this.innerHTML = '<div class="vt-top"><div><h2></h2><p></p></div><button class="vt-btn vt-all" type="button"></button></div><div class="vt-all-boxes"><div class="vt-wall"></div>' +
       '<div class="vt-card" aria-live="polite"><div><h3></h3><p></p></div><div class="vt-go"><a class="vt-btn is-main"></a><a class="vt-btn vt-live" target="_blank" rel="noopener"></a></div></div></div><p class="vt-end"><a href="#coding"></a></p>';
-    this.on = -1; this.every = false;
+    this.on = -1; this.every = false; fresh();
     this.boxes = B.map(function (b, i) {
-      var el = document.createElement('button'); el.type = 'button'; el.className = 'vt-box'; el.style.backgroundImage = 'url(' + DIR + b[0] + '.webp)';
-      el.innerHTML = '<i></i><b></b><span></span>'; el.lastChild.textContent = b[1]; el.setAttribute('aria-expanded', 'false'); me.querySelector('.vt-wall').appendChild(el);
-      var x = { el: el, art: el.firstChild, toy: el.children[1], c: 0, f: 0, want: 0, src: DIR + b[0] + '-open.webp', loop: DIR + b[0] + '-loop.webp' };
+      var el = document.createElement('button'); el.type = 'button'; el.className = 'vt-box'; var pic = DIR + (b[5] ? 'new-project' : b[0]); el.style.backgroundImage = 'url(' + pic + '.webp)';
+      el.innerHTML = (b[5] ? '<video muted loop playsinline preload="none" tabindex="-1"></video>' : '') + '<i></i><b></b><span></span>'; el.lastChild.textContent = b[1]; el.setAttribute('aria-expanded', 'false'); me.querySelector('.vt-wall').appendChild(el);
+      var x = { el: el, art: el.querySelector('i'), toy: el.querySelector('b'), film: el.querySelector('video'), b: b, c: 0, f: 0, want: 0, src: pic + '-open.webp', loop: pic + '-loop.webp' };
+      if (x.film) x.film.poster = b[6];
       el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { x.hover = true; me.settle(); } });
       el.addEventListener('pointerleave', function () { x.hover = false; me.settle(); });
       el.addEventListener('focus', function () { me.load(x); });
       el.addEventListener('click', function () { me.pick(i); });
       return x;
     });
+    this.style.setProperty('--w', (5 - B.length % 5) % 5); this.style.setProperty('--p', (3 - B.length % 3) % 3);
+    if (B.length % 5 === 0) this.classList.add('is-full'); if (B.length % 3 === 0) this.classList.add('is-full-phone');
     var rest = document.createElement('a'); rest.className = 'vt-rest'; rest.href = '#coding'; this.querySelector('.vt-wall').appendChild(rest);
     [].forEach.call(this.querySelectorAll('.vt-end a,.vt-rest'), function (a) { a.addEventListener('click', function (e) { var n = document.querySelector('aside nav button:nth-of-type(3)'); if (n) { e.preventDefault(); n.click(); } }); });
     this.querySelector('.vt-all').addEventListener('click', function () { me.every = !me.every; me.words(); me.boxes.forEach(function (x, i) { setTimeout(function () { me.settle(); }, i * 70); x.wave = i * 70 + performance.now(); }); me.settle();
@@ -126,6 +140,7 @@
           var k = Math.round(x.f); x.art.style.backgroundPosition = (k % 4) / 3 * 100 + '% ' + Math.floor(k / 4) / 3 * 100 + '%'; if (x.f !== x.want) busy = true;
         }
         // Once the door is fully open, the object comes to life. The loop starts and ends in the pose the door reveals.
+        if (x.film) { var on = x.want && me.vis !== false && !still.matches; if (on && x.film.paused) { if (!x.film.src) x.film.src = x.b[5]; var pl = x.film.play(); if (pl) pl.catch(function () {}); } else if (!on && !x.film.paused && x.f === 0) x.film.pause(); }
         var live = x.alive && x.f === N - 1 && me.vis !== false; x.el.classList.toggle('is-alive', live);
         if (live) { x.c = (x.c + dt / 90) % 24; var c = Math.floor(x.c); x.toy.style.backgroundPosition = (c % 6) / 5 * 100 + '% ' + Math.floor(c / 6) / 3 * 100 + '%'; busy = true; } else x.c = 0;
       });

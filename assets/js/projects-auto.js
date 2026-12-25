@@ -1,4 +1,5 @@
 /* Generated from portfolio/projects/*.json by .github/portfolio/build.py. Edit those files instead. */
+window.PROJECT_TOOLS = {};
 window.PROJECTS_ES = {
  "Helps a blind person use flat glass panels, like a microwave with no real buttons. Camera glasses watch their finger, a voice says where to move it, and the display is checked after every press. It never starts anything on its own, and it refuses ovens and stoves.": "Ayuda a una persona ciega a usar paneles de vidrio plano, como un microondas sin botones reales. Unos lentes con cámara miran su dedo, una voz le dice hacia dónde moverlo, y la pantalla se revisa después de cada toque. Nunca enciende nada por su cuenta, y rechaza hornos y estufas.",
  "Accessibility · Vision AI · Camera glasses": "Accesibilidad · IA de visión · Lentes con cámara",

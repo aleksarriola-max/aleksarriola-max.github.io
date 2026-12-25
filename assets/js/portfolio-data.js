@@ -5,7 +5,7 @@ const achievements = [
   { n: '02', kicker: 'Most Innovative — IBM SkillsBuild AI Builders Challenge', title: 'PitMind', t: 'Won Most Innovative for PitMind, a telemetry-driven race-strategy simulator built on IBM Granite AI. Also engineered MatchMind, an explainable-AI system with a dual-layer hallucination firewall for evidentiary sports analysis, and StoryForge, a cryptographic provenance ledger for AI-assisted creative work, under the same IBM-sponsored cohort.' },
   { n: '03', kicker: 'IBM Bob AI Challenge', title: 'MissionMind', t: "Engineered MissionMind, an explainable-AI mission-control console for space operations — surfacing the evidentiary basis behind autonomous decisions so human operators can audit the system's reasoning, not just observe its output." },
 ];
-const toolkit = ['Python', 'LangGraph / LLM Agents', 'Financial Modeling', 'DCF · LBO · Comps', 'SEC EDGAR / XBRL', 'Equity Research', 'Excel Automation', 'NumPy · SciPy', 'Streamlit', 'Sui · Move', 'Risk & Controls', 'Bloomberg Terminal', 'Bilingual (EN / ES)'];
+const toolkit = ['Python', 'TypeScript · React', 'LLM Agents', 'Testing AI', 'Voice & Vision AI', 'Financial Modeling', 'DCF · LBO · Comps', 'SEC EDGAR / XBRL', 'Equity Research', 'Excel Automation', 'Supabase · Convex', 'Cloudflare · Vercel · Render', 'Streamlit', 'Sui · Move', 'Blender · Three.js', 'Risk & Controls', 'Market Strategy', 'Bloomberg Terminal', 'Bilingual (EN / ES)'];
 const habits = [
   { n: '01', h: 'Deep work is scheduled, not scavenged', t: "I protect a block on my calendar before the week starts, like a meeting I can't move — not whatever's left over after classes and outreach. Deep, absorbed work only shows up on purpose when the slot was already decided in advance." },
   { n: '02', h: 'Rejections are data, not verdicts', t: "I track internship applications like a pipeline — sent, screened, interviewed, offered — and treat every rejection as a prompt to rewrite the weak line, the same night it lands, while the reason it didn't work is still fresh." },
@@ -135,9 +135,9 @@ const featuredEssay = ['The Altman Z-Score is almost fifty years old, and I stil
    This grouping is a PROPOSAL: move any skill between the three lists (names must match `toolkit`).
    Set `notes` to null to go back to the scrolling toolkit strip. */
 const notes = {
-  top: ['Bilingual (EN / ES)', 'Bloomberg Terminal', 'Streamlit'],
-  heart: ['Python', 'LangGraph / LLM Agents', 'Financial Modeling', 'DCF · LBO · Comps', 'SEC EDGAR / XBRL', 'Excel Automation', 'NumPy · SciPy', 'Sui · Move'],
-  base: ['Risk & Controls', 'Equity Research'],
+  top: ['Blender · Three.js', 'Bilingual (EN / ES)', 'Streamlit', 'Bloomberg Terminal'],
+  heart: ['Python', 'TypeScript · React', 'LLM Agents', 'Voice & Vision AI', 'Financial Modeling', 'DCF · LBO · Comps', 'SEC EDGAR / XBRL', 'Excel Automation', 'Supabase · Convex', 'Cloudflare · Vercel · Render', 'Sui · Move'],
+  base: ['Risk & Controls', 'Testing AI', 'Equity Research', 'Market Strategy'],
 };
 /* ── Connected stars ── which skills sit behind which build.
    Every link below is backed by a tag or sentence already on this site (nothing invented).
@@ -146,12 +146,25 @@ const notes = {
 const stars = [
   { id: 'case-orcen', title: 'Orcen Valuation Kit', page: 'cases', anchor: 'case-orcen', skills: ['Python', 'DCF · LBO · Comps', 'SEC EDGAR / XBRL', 'Equity Research', 'Excel Automation', 'Streamlit', 'Risk & Controls'] },
   { id: 'case-scanner', title: 'Red-Flag Scanner', page: 'cases', anchor: 'case-scanner', skills: ['SEC EDGAR / XBRL', 'Risk & Controls'] },
-  { id: 'case-opsflow', title: 'OpsFlow', page: 'cases', anchor: 'case-opsflow', skills: ['LangGraph / LLM Agents', 'Sui · Move', 'Risk & Controls'] },
-  { id: 'case-lifeline', title: 'Lifeline', page: 'cases', anchor: 'case-lifeline', skills: ['LangGraph / LLM Agents', 'Risk & Controls'] },
-  { id: 'tallyhound', title: 'Tallyhound', page: 'coding', skills: ['Python', 'LangGraph / LLM Agents', 'Streamlit', 'Risk & Controls'] },
+  { id: 'case-opsflow', title: 'OpsFlow', page: 'cases', anchor: 'case-opsflow', skills: ['LLM Agents', 'Sui · Move', 'Risk & Controls'] },
+  { id: 'case-lifeline', title: 'Lifeline', page: 'cases', anchor: 'case-lifeline', skills: ['LLM Agents', 'Risk & Controls'] },
+  { id: 'tallyhound', title: 'Tallyhound', page: 'coding', skills: ['Python', 'LLM Agents', 'Streamlit', 'Risk & Controls'] },
   { id: 'pitmind', title: 'PitMind', page: 'coding', skills: ['Python', 'Streamlit'] },
-  { id: 'adaptive-funding', title: 'Adaptive Funding Engine', page: 'coding', skills: ['Sui · Move'] },
-  { id: 'deepbook', title: 'DeepBook Market OS', page: 'coding', skills: ['Sui · Move'] },
+  { id: 'adaptive-funding', title: 'Adaptive Funding Engine', page: 'coding', skills: ['Sui · Move', 'TypeScript · React'] },
+  { id: 'deepbook', title: 'DeepBook Market OS', page: 'coding', skills: ['Sui · Move', 'TypeScript · React', 'Supabase · Convex'] },
+  { id: 'vuelta', title: 'Vuelta', page: 'coding', skills: ['TypeScript · React', 'Supabase · Convex', 'Voice & Vision AI', 'Testing AI', 'Blender · Three.js', 'Bilingual (EN / ES)'] },
+  { id: 'by-ear', title: 'By Ear', page: 'coding', skills: ['Voice & Vision AI', 'Testing AI', 'Blender · Three.js'] },
+  { id: 'faro', title: 'FARO', page: 'coding', skills: ['Python', 'LLM Agents', 'Testing AI', 'Cloudflare · Vercel · Render'] },
+  { id: 'night-desk', title: 'Night Desk', page: 'coding', skills: ['Python', 'SEC EDGAR / XBRL', 'Equity Research'] },
+  { id: 'rebound', title: 'Rebound', page: 'coding', skills: ['TypeScript · React', 'Testing AI', 'Cloudflare · Vercel · Render', 'Blender · Three.js', 'Bilingual (EN / ES)'] },
+  { id: 'llegue', title: 'Llegué', page: 'coding', skills: ['TypeScript · React', 'Cloudflare · Vercel · Render', 'Blender · Three.js', 'Bilingual (EN / ES)'] },
+  { id: 'token-station', title: 'Token Station', page: 'coding', skills: ['Python', 'TypeScript · React', 'Cloudflare · Vercel · Render', 'Risk & Controls'] },
+  { id: 'true-cost-switcher', title: 'True-Cost Switcher', page: 'coding', skills: ['TypeScript · React', 'Cloudflare · Vercel · Render'] },
+  { id: 'bookswap', title: 'BookSwap', page: 'coding', skills: ['TypeScript · React', 'Supabase · Convex', 'Cloudflare · Vercel · Render'] },
+  { id: 'perfume-passport', title: 'Perfume Passport', page: 'coding', skills: ['TypeScript · React', 'Supabase · Convex', 'Cloudflare · Vercel · Render'] },
+  { id: 'performance-passport', title: 'Performance Passport', page: 'coding', skills: ['Python', 'TypeScript · React'] },
+  { id: 'storyforge', title: 'StoryForge', page: 'coding', skills: ['TypeScript · React', 'Cloudflare · Vercel · Render'] },
+  { id: 'client-work', title: 'Client work', page: 'client', skills: ['Market Strategy'] },
 ];
 return { achievements, toolkit, habits, featured, coding, lifelineSpecs, client, marketing, financeFlagships, areas, roles, cases, certs, selectedCreds, essays, featuredEssay, stars, notes };
 })();

@@ -18,7 +18,7 @@
     home: { acc: '#92AC9B', rgb: '146,172,155', nm: 'Home', ds: 'You are here · Estás aquí — highlights & quick guide' },
     cases: { acc: '#9BB8D3', rgb: '155,184,211', nm: 'Case Studies', ds: 'Systems · risk decisions — sistemas y decisiones de riesgo' },
     coding: { acc: '#7FB8A6', rgb: '127,184,166', nm: 'Coding', ds: ((window.PORTFOLIO || {}).liveApps || 9) + ' live apps deployed — ' + ((window.PORTFOLIO || {}).liveApps || 9) + ' apps en vivo' },
-    client: { acc: '#C9A86A', rgb: '201,168,106', nm: 'Client Work', ds: '8 live engagements — 8 proyectos reales' },
+    client: { acc: '#C9A86A', rgb: '201,168,106', nm: 'Client Work', ds: '7 projects — 7 proyectos' },
     finance: { acc: '#D9B36A', rgb: '217,179,106', nm: 'Finance', ds: 'Tools & IB simulations — herramientas y simulaciones' },
     experience: { acc: '#A8B8C8', rgb: '168,184,200', nm: 'Experience', ds: 'Internships & roles — prácticas y roles' },
     writing: { acc: '#D8CDB4', rgb: '216,205,180', nm: 'Writing', ds: '110 essays, one a day — 110 ensayos, uno al día' },
@@ -35,10 +35,10 @@
   var DECOR = [ [3, 12], [14, 8], [26, 4], [38, 10], [52, 6], [66, 12], [78, 4], [90, 10], [96, 20], [8, 30], [20, 48], [34, 26], [48, 48], [60, 30], [70, 48], [84, 32], [93, 45], [5, 55], [16, 72], [30, 88], [44, 70], [58, 90], [72, 72], [86, 88], [95, 68], [12, 92], [26, 64], [40, 80], [56, 60], [68, 84], [82, 62], [94, 84] ];
   var PROJECTS = [
     { nm: 'Lifeline', ds: '1st of 40 teams, Dell and NVIDIA hackathon', url: 'https://github.com/SGGmilagro/lifeline', go: 'goLifelineCase', btn: '[data-case=lifeline]', page: 'cases', x: 95, y: 478 },
-    { nm: 'PitMind', ds: 'Most Innovative, IBM SkillsBuild', url: 'https://pitmind-bvihgej8qmkrzerqphkxb4.streamlit.app/', page: 'coding', x: 210, y: 478 },
+    { nm: 'PitMind', ds: 'Most Innovative, IBM SkillsBuild', url: 'https://pitmind-bvihgej8qmkzrergphk4xb.streamlit.app/', page: 'coding', x: 210, y: 478 },
     { nm: 'Outsette', ds: 'Live product', url: 'https://www.outsette.com/', page: 'coding', x: 325, y: 478 },
     { nm: 'Orcen Kit', ds: 'Apple valuation, 84 sheets', url: 'Apple_Valuation_v45.xlsx', page: 'finance', x: 440, y: 478 },
-    { nm: 'Tallyhound', ds: 'Live demo', url: 'https://tallyhound-kfzktubxmdsrynimpoll.streamlit.app/', page: 'coding', x: 555, y: 478 },
+    { nm: 'Tallyhound', ds: 'Live demo', url: 'https://tallyhound-kfzkutbxmxdsrynlmppoll.streamlit.app/', page: 'coding', x: 555, y: 478 },
     { nm: 'OpsFlow', ds: 'Agent proposes, code executes', url: 'https://opsflow-hso3.onrender.com/', page: 'coding', x: 670, y: 478 },
     { nm: 'StoryForge', ds: 'IBM AI Builders Challenge', url: 'https://storyforge-client-smoky.vercel.app/', page: 'client', x: 785, y: 478 },
     { nm: 'MissionMind', ds: 'IBM Bob AI Challenge', url: 'https://aleksarriola-max.github.io/missionmind/', page: 'cases', x: 895, y: 478 }
@@ -50,6 +50,7 @@
     'body[data-const-route="home"] section[data-screen-label="About"],body[data-const-route="home"] section[data-screen-label="How I work"],body[data-const-route="home"] section[data-screen-label="Recommendation"],body[data-const-route="home"] section[data-screen-label="Lifeline replay"],body[data-const-route="home"] section[data-screen-label="Finance tools"],body[data-const-route="home"] section[data-screen-label="Client work"]{display:none!important}',
     'body.constellation-on section[data-screen-label="Hero C"] h1{font-size:clamp(76px,9.5vw,148px)!important;line-height:.92!important;letter-spacing:-.03em!important}',
     'body.constellation-on section[data-screen-label="Hero C"] figure{margin-top:44px!important;border-top:1px solid rgba(var(--const-accent-rgb),.4)!important;padding-top:28px!important}',
+    'body[data-const-route]:not([data-const-route="home"]) .i5-build{display:none!important}',
     'body[data-const-route="home"] section[data-screen-label="Achievements"],body[data-const-route="home"] section[data-screen-label="Keep exploring"]{border-top:1px solid rgba(var(--const-accent-rgb),.35)!important}',
     '.constellation-map{position:relative;z-index:1;padding:88px 0 76px;border-top:1px solid rgba(var(--const-accent-rgb),.45);border-bottom:1px solid rgba(var(--const-accent-rgb),.18);background:radial-gradient(640px 320px at 18% 0%,rgba(var(--const-accent-rgb),.09),transparent 70%),radial-gradient(520px 300px at 88% 100%,rgba(var(--const-accent-rgb),.07),transparent 70%),transparent}',
     '.cm-inner{max-width:1180px;margin:0 auto;padding:0 24px}',
@@ -110,7 +111,11 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function mulberry(seed) { var a = seed >>> 0; return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function isTerminal() { var v = ''; try { v = window.getComputedStyle(document.body).getPropertyValue('--ink'); } catch (e) { v = ''; } return v.indexOf(TERMINAL_INK) !== -1; }
+  // Which page is really on screen. Links like #case-orcen or #essay-42 are not page names, so the address alone is not enough:
+  // it used to answer "home" there, and the home demo ended up above the title of other pages.
+  var PAGE_OF = { 'Hero A': 'home', 'Hero B': 'home', 'Hero C': 'home', 'Case studies': 'cases', Coding: 'coding', 'Client work page': 'client', 'Finance page': 'finance', Experience: 'experience', Writing: 'writing', Certifications: 'certs', Recommendations: 'recs' };
   function currentRoute() {
+    for (var l in PAGE_OF) if (document.querySelector('section[data-screen-label="' + l + '"]')) return PAGE_OF[l];
     var h = location.hash || '';
     if (h.charAt(0) === '#') h = h.slice(1);
     if (h.charAt(0) === '/') h = h.slice(1);
@@ -1034,7 +1039,7 @@
       '<div class="i5-inner">',
       '<p class="i5-kicker"><span class="i5-fig">FIG. 2</span>LIVE BUILD \u2014 CONSTRUCCI\u00D3N EN VIVO</p>',
       '<h2 class="i5-title">Watch the agent build it. <em>Mira c\u00F3mo el agente lo construye.</em></h2>',
-      '<p class="i5-sub">OPSFLOW \u2014 the agent behind FIG.0 \u2014 builds a valuation memo here, layer by layer, while you watch. Demo data \u00B7 datos de demostraci\u00F3n.</p>',
+      '<p class="i5-sub">OPSFLOW builds a valuation memo here, layer by layer, while you watch. Demo data \u00B7 datos de demostraci\u00F3n.</p>',
       '<div class="i5-status"><span class="i5-live">\u25CF 1 AGENT</span><span class="i5-count">0 / 147 LAYERS</span><span class="i5-pct">0%</span></div>',
       '<div class="i5-bar"><i></i></div>',
       '<p class="i5-log">Standing by \u00B7 en espera\u2026</p>',
@@ -1060,7 +1065,7 @@
       '</div>',
       '<p class="i5-layer i5-verdict" data-i5="verdict">UNDERVALUED \u2014 margin of safety 24% \u00B7 Altman Z 3.1 \u2014 safe zone.</p>',
       '<div class="i5-layer i5-foot" data-i5="foot"><p>Demo data \u00B7 datos de demostraci\u00F3n \u2014 built from the public 10-K.</p></div>',
-      '<div class="i5-layer i5-foot" data-i5="cta"><p>Built live by OPSFLOW \u00B7 el mismo agente de FIG.0</p><a class="i5-cta" href="#finance">Open the live model \u2192</a></div>',
+      '<div class="i5-layer i5-foot" data-i5="cta"><p>Built live by OPSFLOW</p><a class="i5-cta" href="#finance">Open the live model \u2192</a></div>',
       '</div>',
       '<button type="button" class="i5-run">\u25B6 Watch the agent work</button>',
       '</div>'
@@ -1076,9 +1081,10 @@
     return found;
   }
   function install5() {
-    if (document.querySelector('.i5-build')) return;
-    var route = document.body.getAttribute('data-const-route');
-    if (route && route !== 'home') return;
+    var route = document.body.getAttribute('data-const-route'), here = document.querySelector('.i5-build');
+    // This demo belongs to the home page only. Leaving home takes it away.
+    if (route && route !== 'home') { if (here) here.remove(); return; }
+    if (here) return;
     var map = document.querySelector('.constellation-map');
     var anchor = map ? (map.closest('section') || map) : sectionByLabel5('Stats');
     if (!anchor) return;
@@ -1489,11 +1495,9 @@
 (function () {
   if (window.__i6b) return; window.__i6b = true;
   var REDUCED6 = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function PIN_OK() { /* Iteración 5-C: pin desactivado — en el despliegue fijaba FIG.2 sobre la barra lateral y el memo dejaba de verse; queda el reveal con scrub, el fallback seguro */
-    return !REDUCED6 && window.gsap && window.ScrollTrigger &&
-      window.matchMedia('(min-width: 1024px)').matches &&
-      window.matchMedia('(pointer: fine)').matches;
-  }
+  // Pinning froze the height of the memo and of the Lifeline card: the order ticket spilled over the stats and the
+  // card sat on half an empty screen. The gentle reveal on scroll does the job without freezing anything.
+  function PIN_OK() { return false; }
   var CSS6B = [
     'body[data-const-route="coding"] .i6-app{border:1px solid rgba(127,184,166,.45)!important;border-left:4px solid #7FB8A6!important;background:#0D1412!important;}',
     'body[data-const-route="coding"] .i6-app>:first-child{font-family:ui-monospace,Menlo,Consolas,monospace!important;}',
@@ -1818,7 +1822,7 @@
     'svg.i7-gate-m line{display:none!important;}',
     'svg.i7-gate-m circle[data-pk]{display:none!important;}',
     '}',
-    '.i7-ticket{margin:18px 0 0;border:1px solid #c9a86a;background:#101b14;color:#e8efe9;padding:14px 16px 12px;box-shadow:6px 6px 0 rgba(0,0,0,.35);}',
+    '.i7-ticket{margin:18px 0 0;max-width:600px;border:1px solid #c9a86a;background:#101b14;color:#e8efe9;padding:14px 16px 12px;box-shadow:6px 6px 0 rgba(0,0,0,.35);}',
     '.i7-ticket h4{margin:0 0 2px;font-family:Georgia,serif;font-size:17px;letter-spacing:.02em;color:#e8efe9;}',
     '.i7-ticket .i7-tk-sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9db8a4;margin:0 0 10px;}',
     '.i7-trow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed rgba(232,239,233,.25);font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease;}',
