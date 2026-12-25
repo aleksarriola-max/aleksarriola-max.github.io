@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One day late | Aleks Arriola</title>
+<meta name="description" content="A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.">
+<meta property="og:title" content="One day late"><meta property="og:description" content="A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.">
+<meta property="og:type" content="article"><meta property="og:image" content="https://aleksarriola-max.github.io/essays/one-day-late/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/essays/essay.css">
+<style>
+.stage{position:relative;aspect-ratio:800/368;background:#000 0 0/100% auto no-repeat;overflow:hidden}
+.stage i{position:absolute;inset:0;background-repeat:no-repeat}
+@media(max-width:640px){.fig>.stage{margin-inline:-16px!important;aspect-ratio:1.55}.stage i{inset:0 auto 0 -30%;width:143%}}
+.lots{display:grid;grid-template-columns:repeat(25,1fr);gap:clamp(3px,.6vw,8px);margin-top:26px}
+.lots i{aspect-ratio:.8;background:#1b2420;clip-path:polygon(50% 0,100% 28%,100% 100%,0 100%,0 28%);transition:background .3s;transition-delay:calc(var(--n)*2ms)}
+.lots i.on{background:var(--warm)}
+@media(max-width:640px){.lots{grid-template-columns:repeat(20,1fr)}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="/#writing">← Aleks Arriola, Writing</a></nav>
+<main>
+<header class="hero" style="--at:72% 50%"><img src="cover.webp" alt="Four fallen doors in a row, marked permit, license, job and pay. The last one stops just short of a red front door with a lit window." width="2000" height="920"><div><h1>One day late</h1><p>A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.</p><small id="when">6 minutes, with two things to move</small></div></header>
+
+<div class="text">
+<p>In a simulator I built, a family of four lands in Massachusetts on January 4 with $8,800. One of them can already work. The job needs a car, the car needs a license, and the license starts with a learner’s permit.</p>
+<p>They plan well and nothing goes wrong. The first paycheck arrives on March 27. The April rent is due five days later. They make it.</p>
+<p>Now make the permit late.</p>
+</div>
+
+<figure class="fig" id="doors">
+<div class="stage" role="img" aria-label="Five doors in a row: permit, license, job, pay and home."><i></i></div>
+<p class="say" aria-live="polite"></p>
+<div class="ctl"><label>The permit is <output>0 days</output> late<input type="range" min="0" max="7" value="0" step="1"></label><button class="go" type="button">Push the first door</button></div>
+<figcaption>Every day of delay moves the four doors one mark closer to the home. The dates come from the simulator, not from the picture.</figcaption>
+</figure>
+
+<div class="text">
+<p>Five days late, four doors fall and the family never knows how close it was. Six days late, they are $785 short on April 1.</p>
+<p>Nothing about day six is special. The permit office doesn’t know about the rent, and the landlord doesn’t know about the permit. The only place where the two facts meet is inside the family, usually after it’s too late to move either one.</p>
+<h2>The number the list leaves out</h2>
+<p>People who arrive in a new country get lists. Get the permit. Find a job. Pay the rent. Every line on the list is true, and none of them says how many days it can slip before it takes the next one down.</p>
+<p>In finance we have a name for that room. We call it margin of safety, and we put it in percent: how wrong can I be about this company and still not lose money? This family has one too. It’s five days. Nobody ever told them the number, because no single office has it.</p>
+<p>I think that is where most plans fail, in companies as well as in families. Each person watches their own door. The space between the doors belongs to nobody.</p>
+<h2>Hurrying doesn’t fix it</h2>
+<p>The obvious advice is to go faster. So the simulator runs the same spring 200 times, and lets every errand take anything from a bit less time than planned to twice as long. Each little house below is one of those springs. A lit one paid every rent.</p>
+</div>
+
+<figure class="fig" id="lots">
+<p class="say" aria-live="polite" style="margin-top:0"></p>
+<div class="lots" aria-hidden="true"></div>
+<div class="ctl"><button type="button" aria-pressed="true">A job that needs a car</button><button type="button" aria-pressed="false">A job without driving, same pay</button></div>
+<figcaption>200 runs of the example family. Errands take between 0.7 and 2 times my guess of how long they last.</figcaption>
+</figure>
+
+<div class="text">
+<p>The app offers three plans: the fastest one, a safer one, and one that puts the children first. All three made it in 15 of 200. Changing the plan changed nothing.</p>
+<p>What changed everything was a job they could reach without driving, at the same pay. That family isn’t quicker or more careful. It just doesn’t need the permit or the license to get paid.</p>
+<p class="big">When a chain is this tight, the way out is to need fewer links.</p>
+<p>It left me with a different first question for any plan. Not how sure I am about each step, but what is standing right behind it, and how far away.</p>
+<h2>What this doesn’t prove</h2>
+<p>The family is invented. The deadlines come from official pages, but how long an errand takes is my guess, and the app lets you change it. No newly arrived family has used it yet, and no lawyer has read the rules. If one of them tells me a door is in the wrong place, I’ll move it.</p>
+</div>
+</main>
+<footer class="end">
+<div><h2>Try it yourself</h2><p><a href="https://llegue-ten.vercel.app">Open the whole street</a>, answer six questions and see your own 90 days. In Spanish and English.</p></div>
+<div><h2>Check it</h2><ul><li><a href="https://github.com/aleksarriola-max/llegue">The code and the rules, with their sources</a></li><li><a href="https://github.com/aleksarriola-max/llegue/blob/main/eval/REPORT.md">What we measured</a></li><li><a href="/blender/essay_doors.py">How the doors were made in Blender</a></li></ul></div>
+<div id="more"></div>
+</footer>
+<script src="/assets/js/big-essays.js"></script><script src="/essays/essay.js"></script>
+<script>
+(function(){
+  // exactly what the simulator answers for its example family: chain() and futures() in llegue/src/engine
+  var OK='11111111111111111111111111111110111111111111111111111111111110111111111111111111101111111111111110111011001101111110110101111111100111111111111101111111111111111111111111111111110111111111111111111111';
+  var f=document.getElementById('doors'),im=f.querySelector('.stage i'),r=f.querySelector('input'),o=f.querySelector('output'),say=f.querySelector('.say'),go=f.querySelector('button'),still=matchMedia('(prefers-reduced-motion: reduce)');
+  var C=4,R=7,N=C*R,down=false,run=0,sheets={};
+  function sheet(d){return sheets[d]||(sheets[d]=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i.src)};i.src='fall-'+d+'.webp'}))}
+  function frame(src,cols,rows,k){im.style.backgroundImage='url('+src+')';im.style.backgroundSize=cols*100+'% '+rows*100+'%';im.style.backgroundPosition=(cols>1?k%cols*100/(cols-1):0)+'% '+(rows>1?Math.floor(k/cols)*100/(rows-1):0)+'%'}
+  function date(n){var d=new Date(Date.UTC(2027,2,27+n));return d.toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'})}
+  function days(n){return n+(n===1?' day':' days')}
+  function stand(){run++;down=false;var d=+r.value;frame('stand.webp',2,4,d);o.textContent=days(d);go.textContent='Push the first door';
+    say.innerHTML=d===0?'Nothing is late. The first pay comes on March 27, five days before the rent.':'First pay on '+date(d)+'. '+(d<5?days(5-d)+' to spare.':d===5?'The same day as the rent.':'The rent was due on April 1.')}
+  function push(){if(down)return stand();down=true;var d=+r.value,me=++run;go.textContent='Stand them up again';
+    var end=function(){say.innerHTML=d<6?(d?'Four doors down, and the home still stands. ':'Push all you want: on time, the row stops short of the home. ')+(d===5?'<b>One more day and it wouldn’t.</b>':''):'<b>$785 short on April 1.</b> The home goes down too.'};
+    sheet(d).then(function(src){if(me!==run)return;if(still.matches){frame(src,C,R,N-1);return end()}var t0=performance.now();(function step(t){if(me!==run)return;var k=Math.min(N-1,Math.max(0,Math.floor((t-t0)/82)));frame(src,C,R,k);k<N-1?requestAnimationFrame(step):end()})(t0)})}
+  r.addEventListener('input',stand);go.addEventListener('click',push);
+  new IntersectionObserver(function(e,io){if(e[0].isIntersecting){io.disconnect();r.addEventListener('change',function(){sheet(+r.value)});sheet(0)}},{rootMargin:'300px'}).observe(f);stand();
+  var g=document.getElementById('lots'),box=g.querySelector('.lots'),b=g.querySelectorAll('button'),s2=g.querySelector('.say');
+  box.innerHTML=OK.split('').map(function(c,i){return '<i style="--n:'+i+'"></i>'}).join('');
+  function lots(bus){[].forEach.call(box.children,function(x,i){x.className=bus||OK[i]==='0'?'on':''});b[0].setAttribute('aria-pressed',!bus);b[1].setAttribute('aria-pressed',bus);s2.innerHTML=bus?'<b>200 of 200</b> springs keep the home.':'<b>15 of 200</b> springs keep the home.'}
+  b[0].onclick=function(){lots(false)};b[1].onclick=function(){lots(true)};lots(false);
+})();
+</script>
+</body>
+</html>
