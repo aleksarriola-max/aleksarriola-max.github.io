@@ -15,15 +15,15 @@
      en las demás páginas, Home corto, firma, ticker, Propose, vídeos, EN/ES. */
   var TERMINAL_INK = '0.177 0.008 171';
   var ROUTES = {
-    home: { acc: '#92AC9B', rgb: '146,172,155', nm: 'Home', ds: 'You are here · Estás aquí — highlights & quick guide' },
-    cases: { acc: '#9BB8D3', rgb: '155,184,211', nm: 'Case Studies', ds: 'Systems · risk decisions — sistemas y decisiones de riesgo' },
-    coding: { acc: '#7FB8A6', rgb: '127,184,166', nm: 'Coding', ds: ((window.PORTFOLIO || {}).liveApps || 9) + ' live apps deployed — ' + ((window.PORTFOLIO || {}).liveApps || 9) + ' apps en vivo' },
-    client: { acc: '#C9A86A', rgb: '201,168,106', nm: 'Client Work', ds: '7 projects — 7 proyectos' },
-    finance: { acc: '#D9B36A', rgb: '217,179,106', nm: 'Finance', ds: 'Tools & IB simulations — herramientas y simulaciones' },
-    experience: { acc: '#A8B8C8', rgb: '168,184,200', nm: 'Experience', ds: 'Internships & roles — prácticas y roles' },
-    writing: { acc: '#D8CDB4', rgb: '216,205,180', nm: 'Writing', ds: '110 essays, one a day — 110 ensayos, uno al día' },
-    certs: { acc: '#B5C08A', rgb: '181,192,138', nm: 'Certifications', ds: '53 credentials — 53 credenciales' },
-    recs: { acc: '#C08A7E', rgb: '192,138,126', nm: 'Recommendations', ds: 'Letter from The 1525 — carta de The 1525' }
+    home: { acc: '#92AC9B', rgb: '146,172,155', nm: 'Home', ds: 'You are here. Highlights and quick guide' },
+    cases: { acc: '#9BB8D3', rgb: '155,184,211', nm: 'Case Studies', ds: 'Systems and risk decisions' },
+    coding: { acc: '#7FB8A6', rgb: '127,184,166', nm: 'Coding', ds: ((window.PORTFOLIO || {}).liveApps || 9) + ' live apps' },
+    client: { acc: '#C9A86A', rgb: '201,168,106', nm: 'Client Work', ds: '7 projects' },
+    finance: { acc: '#D9B36A', rgb: '217,179,106', nm: 'Finance', ds: 'Tools and IB simulations' },
+    experience: { acc: '#A8B8C8', rgb: '168,184,200', nm: 'Experience', ds: 'Internships, skills and tools' },
+    writing: { acc: '#D8CDB4', rgb: '216,205,180', nm: 'Writing', ds: 'Short essays, and a big one on Sundays' },
+    certs: { acc: '#B5C08A', rgb: '181,192,138', nm: 'Certifications', ds: '53 credentials' },
+    recs: { acc: '#C08A7E', rgb: '192,138,126', nm: 'Recommendations', ds: 'Letter from The 1525' }
   };
   var ORDER = ['home', 'cases', 'coding', 'client', 'finance', 'experience', 'writing', 'certs', 'recs'];
   var ALIASES = { 'case-studies': 'cases', 'casestudies': 'cases', 'client-work': 'client', 'marketing': 'experience', 'certifications': 'certs', 'recommendations': 'recs', 'cases': 'cases', 'coding': 'coding', 'client': 'client', 'finance': 'finance', 'experience': 'experience', 'writing': 'writing', 'certs': 'certs', 'recs': 'recs', 'home': 'home' };
@@ -237,7 +237,7 @@
     var sec = document.createElement('section');
     sec.id = 'constellation-map';
     sec.className = 'constellation-map';
-    sec.setAttribute('aria-label', 'Constellation navigation — Navegación por constelación');
+    sec.setAttribute('aria-label', 'Constellation navigation');
     var linesD = segLines(function (r) { return PAGE_POS[r]; }, 'cm-link');
     var linesM = segLines(function (r) { return M_POS[r]; }, 'cm-link');
     PROJECTS.forEach(function (p, idx) {
@@ -250,7 +250,7 @@
     var nodes = '';
     ORDER.forEach(function (r) { nodes += nodeHtml('page', r, ROUTES[r].nm, ROUTES[r].ds, r === 'home' ? '#home' : '#' + r, '', PAGE_POS[r], M_POS[r], PAGE_TOP[r] ? 't' : 'b', PAGE_SIZE[r], (r === 'experience' || r === 'certs') ? 1 : 0); });
     PROJECTS.forEach(function (p, idx) { nodes += nodeHtml('proj', 'p' + idx, p.nm, p.ds, p.url, (p.go ? ' data-go="' + p.go + '" data-btn="' + p.btn + '"' : '') + ' target="_blank" rel="noopener"', [p.x, p.y], M_PROJ[p.nm], 'b', p.nm === 'Lifeline' ? 9 : 8, (p.nm === 'PitMind' || p.nm === 'OpsFlow') ? 1 : 0); });
-    sec.innerHTML = '<div class="cm-inner"><p class="cm-kicker">Explore by constellation — Explora por constelación</p><h2 class="cm-title">Follow the stars · Sigue las estrellas.</h2><p class="cm-sub">Every star is a real page or project. Hover to see what it is, click to travel there — this is the map, not decoration. / Cada estrella es una página o un proyecto real. Pasa el cursor para ver qué es y haz clic para viajar: es el mapa, no decoración.</p><div class="cm-chart"><svg class="cm-svg-d" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">' + linesD + '</svg><svg class="cm-svg-m" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">' + linesM + '</svg><div class="cm-nodes">' + starsHtml + nodes + '</div></div><p class="cm-hint">Hover or tap a star to travel · Toca una estrella para viajar</p></div>';
+    sec.innerHTML = '<div class="cm-inner"><p class="cm-kicker">Explore by constellation</p><h2 class="cm-title">Follow the stars.</h2><p class="cm-sub">Every star is a real page or project. Hover to see what it is, click to travel there — this is the map, not decoration. / Cada estrella es una página o un proyecto real. Pasa el cursor para ver qué es y haz clic para viajar: es el mapa, no decoración.</p><div class="cm-chart"><svg class="cm-svg-d" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">' + linesD + '</svg><svg class="cm-svg-m" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">' + linesM + '</svg><div class="cm-nodes">' + starsHtml + nodes + '</div></div><p class="cm-hint">Hover or tap a star to travel · Toca una estrella para viajar</p></div>';
     var chart = sec.querySelector('.cm-chart');
     var mapLines = sec.querySelectorAll('.cm-link, .cm-link-proj');
     function setHot(key) {
@@ -296,7 +296,7 @@
   function buildTrail() {
     var nav = document.createElement('nav');
     nav.className = 'constellation-trail';
-    nav.setAttribute('aria-label', 'Constellation navigation — Navegación por constelación');
+    nav.setAttribute('aria-label', 'Constellation navigation');
     var html = '';
     ORDER.forEach(function (r) { html += '<a class="ct-node' + (r === route ? ' is-current' : '') + '" href="#' + r + '"' + (r === route ? ' aria-current="page"' : '') + '><span class="ct-dot"></span>' + ROUTES[r].nm + '</a>'; });
     nav.innerHTML = html;
@@ -348,9 +348,9 @@
     sctx = starC.getContext('2d'); dctx = depthC.getContext('2d');
     if (!document.getElementById('constellation-cue')) {
       cue = document.createElement('div'); cue.id = 'constellation-cue';
-      cue.textContent = 'SCROLL ↓ · THE STARS ARE THE MAP — LAS ESTRELLAS SON EL MAPA';
+      cue.textContent = (document.documentElement.lang === 'es' ? 'BAJA ↓ · LAS ESTRELLAS SON EL MAPA' : 'SCROLL ↓ · THE STARS ARE THE MAP');
       document.body.appendChild(cue);
-    } else { cue = document.getElementById('constellation-cue'); cue.textContent = 'SCROLL ↓ · THE STARS ARE THE MAP — LAS ESTRELLAS SON EL MAPA'; }
+    } else { cue = document.getElementById('constellation-cue'); cue.textContent = (document.documentElement.lang === 'es' ? 'BAJA ↓ · LAS ESTRELLAS SON EL MAPA' : 'SCROLL ↓ · THE STARS ARE THE MAP'); }
     sizeCanvases();
     applyRoute();
     ensureAll();
@@ -701,7 +701,7 @@
       }
       if (scen.risk !== 'high') {
         bumpCounter('EXECUTED');
-        log.innerHTML = 'RUN #' + String(n).padStart(4, '0') + ' \u00B7 \u201C' + scen.t + '\u201D \u2192 <span class="i4-ok">APPROVED</span> \u2014 executed / ejecutado.';
+        log.innerHTML = 'RUN #' + String(n).padStart(4, '0') + ' \u00B7 \u201C' + scen.t + '\u201D \u2192 <span class="i4-ok">APPROVED</span> \u2014 executed.';
         await wait(300);
       }
     } finally {
@@ -931,7 +931,7 @@
       }
       if (scen.risk !== 'high') {
         bump2('EXECUTED');
-        logLine(fmt(n) + ' \u00B7 ' + quote(scen.t) + ' \u2192 <span class=\"i4-ok\">APPROVED</span> \u2014 executed / ejecutado.');
+        logLine(fmt(n) + ' \u00B7 ' + quote(scen.t) + ' \u2192 <span class=\"i4-ok\">APPROVED</span> \u2014 executed.');
         await wait2(300);
       }
     } finally {
@@ -1030,16 +1030,16 @@
     {sel: '[data-i5="sens-h"]', log: 'Building sensitivity table \u00B7 WACC \u00D7 growth\u2026'},
     {sel: '[data-i5="sens"]', log: 'Sensitivity ready \u2014 9 cells'},
     {sel: '[data-i5="bars"]', log: 'Painting scenario bars\u2026'},
-    {sel: '[data-i5="verdict"]', log: 'Verdict: UNDERVALUED \u00B7 infravalorado'},
+    {sel: '[data-i5="verdict"]', log: 'Verdict: UNDERVALUED'},
     {sel: '[data-i5="foot"]', log: 'Altman Z 3.1 \u2014 safe zone \u00B7 zona segura'},
     {sel: '[data-i5="cta"]', log: 'Signing the memo \u2014 OPSFLOW \u00B7 entregando\u2026'}
   ];
   function html5() {
     return [
       '<div class="i5-inner">',
-      '<p class="i5-kicker"><span class="i5-fig">FIG. 2</span>LIVE BUILD \u2014 CONSTRUCCI\u00D3N EN VIVO</p>',
-      '<h2 class="i5-title">Watch the agent build it. <em>Mira c\u00F3mo el agente lo construye.</em></h2>',
-      '<p class="i5-sub">OPSFLOW builds a valuation memo here, layer by layer, while you watch. Demo data \u00B7 datos de demostraci\u00F3n.</p>',
+      '<p class="i5-kicker"><span class="i5-fig">FIG. 2</span>LIVE BUILD</p>',
+      '<h2 class="i5-title">Watch the agent build it.</h2>',
+      '<p class="i5-sub">OPSFLOW builds a valuation memo here, layer by layer, while you watch. Demo data.</p>',
       '<div class="i5-status"><span class="i5-live">\u25CF 1 AGENT</span><span class="i5-count">0 / 147 LAYERS</span><span class="i5-pct">0%</span></div>',
       '<div class="i5-bar"><i></i></div>',
       '<p class="i5-log">Standing by \u00B7 en espera\u2026</p>',
@@ -1064,7 +1064,7 @@
       '<div class="i5-barrow"><b>BULL</b><span class="tr"><i style="width:100%"></i></span><span>$298</span></div>',
       '</div>',
       '<p class="i5-layer i5-verdict" data-i5="verdict">UNDERVALUED \u2014 margin of safety 24% \u00B7 Altman Z 3.1 \u2014 safe zone.</p>',
-      '<div class="i5-layer i5-foot" data-i5="foot"><p>Demo data \u00B7 datos de demostraci\u00F3n \u2014 built from the public 10-K.</p></div>',
+      '<div class="i5-layer i5-foot" data-i5="foot"><p>Demo data, built from the public 10-K.</p></div>',
       '<div class="i5-layer i5-foot" data-i5="cta"><p>Built live by OPSFLOW</p><a class="i5-cta" href="#finance">Open the live model \u2192</a></div>',
       '</div>',
       '<button type="button" class="i5-run">\u25B6 Watch the agent work</button>',
@@ -1176,9 +1176,9 @@
     { k: 'sens-h', log: 'Building sensitivity table · WACC × growth…' },
     { k: 'sens', log: 'Sensitivity ready — 9 cells' },
     { k: 'bars', log: 'Painting scenario bars…' },
-    { k: 'verdict', log: 'Verdict: UNDERVALUED · infravalorado' },
+    { k: 'verdict', log: 'Verdict: UNDERVALUED' },
     { k: 'foot', log: 'Altman Z 3.1 — safe zone · zona segura' },
-    { k: 'cta', log: 'Signing the memo — OPSFLOW · entregando…' }
+    { k: 'cta', log: 'Signing the memo — OPSFLOW…' }
   ];
   var REDUCED5 = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var busy5 = false, started5 = false, observedSec5 = null;
@@ -1218,7 +1218,7 @@
     var el = live5();
     if (!el) { busy5 = false; return; }
     el.layers.forEach(function (l) { l.classList.remove('i5-on'); });
-    status5(el, 0, 'Starting · empezando…');
+    status5(el, 0, 'Starting…');
     if (el.btn) { el.btn.disabled = true; el.btn.textContent = '● BUILDING…'; }
     if (REDUCED5) {
       var a = live5();
@@ -1927,15 +1927,15 @@
     t.className = 'i7-ticket';
     t.setAttribute('data-i7-ticket', '1');
     t.innerHTML =
-      '<h4>ORDER TICKET · ORDEN — AAPL</h4>' +
-      '<p class="i7-tk-sub">Built by OPSFLOW after the memo · capas 148–154</p>' +
-      '<div class="i7-trow"><span>Side · lado</span><b data-i7-side class="i7-buy">BUY · COMPRA</b></div>' +
-      '<div class="i7-trow"><span>Qty · cantidad</span><b data-i7-qty>100 shares · acciones</b></div>' +
-      '<div class="i7-trow"><span>Entry · entrada (limit)</span><b data-i7-entry>$186</b></div>' +
-      '<div class="i7-trow"><span>Target · objetivo</span><b data-i7-target>$245</b></div>' +
-      '<div class="i7-trow"><span>Stop · salida</span><b data-i7-stop>$167</b></div>' +
-      '<div class="i7-trow"><span>Risk · riesgo</span><b data-i7-risk>$1,900</b></div>' +
-      '<div class="i7-trow"><span>Upside · alza</span><b data-i7-up>$5,900 · 31.7%</b></div>' +
+      '<h4>Order ticket, AAPL</h4>' +
+      '<p class="i7-tk-sub">Built by OPSFLOW after the memo</p>' +
+      '<div class="i7-trow"><span>Side</span><b data-i7-side class="i7-buy">BUY</b></div>' +
+      '<div class="i7-trow"><span>Qty</span><b data-i7-qty>100 shares</b></div>' +
+      '<div class="i7-trow"><span>Entry (limit)</span><b data-i7-entry>$186</b></div>' +
+      '<div class="i7-trow"><span>Target</span><b data-i7-target>$245</b></div>' +
+      '<div class="i7-trow"><span>Stop</span><b data-i7-stop>$167</b></div>' +
+      '<div class="i7-trow"><span>Risk</span><b data-i7-risk>$1,900</b></div>' +
+      '<div class="i7-trow"><span>Upside</span><b data-i7-up>$5,900 · 31.7%</b></div>' +
       '<p class="i7-tk-note" data-i7-note>Risk $1,900 for $5,900 of upside · ratio 1 : 3.1 — sized off the live memo.</p>';
     return t;
   }
@@ -1950,7 +1950,7 @@
     var upPct = Math.abs(target - entry) / entry * 100;
     var ratio = risk > 0 ? up / risk : 0;
     var side = tk.querySelector('[data-i7-side]');
-    if (side) { side.textContent = buy ? 'BUY · COMPRA' : 'SELL · VENTA'; side.className = buy ? 'i7-buy' : 'i7-sell'; }
+    if (side) { side.textContent = buy ? 'BUY' : 'SELL'; side.className = buy ? 'i7-buy' : 'i7-sell'; }
     var set = function (sel, val) { var el = tk.querySelector(sel); if (el) el.textContent = val; };
     set('[data-i7-entry]', money7(entry));
     set('[data-i7-target]', money7(target));
@@ -1958,7 +1958,7 @@
     set('[data-i7-risk]', money7(risk));
     set('[data-i7-up]', money7(up) + ' · ' + upPct.toFixed(1) + '%');
     var note = tk.querySelector('[data-i7-note]');
-    if (note) note.textContent = 'Risk ' + money7(risk) + ' for ' + money7(up) + ' of upside · ratio 1 : ' + ratio.toFixed(1) + ' — sized off the live memo.';
+    if (note) note.textContent = document.documentElement.lang === 'es' ? 'Arriesgas ' + money7(risk) + ' para ganar ' + money7(up) + ', 1 a ' + ratio.toFixed(1) + '. Sale del memo en vivo.' : 'Risk ' + money7(risk) + ' for ' + money7(up) + ' of upside · ratio 1 : ' + ratio.toFixed(1) + ' — sized off the live memo.';
   }
   function ticketState7(sec) {
     if (!sec) return 'idle';
@@ -1967,7 +1967,7 @@
     if (/DELIVERED|REBUILT|ENTREGADO|RECONSTRUIDO/i.test(txt)) return 'delivered';
     if (/BUILDING|REBUILDING|Starting|RECONSTRUYENDO/i.test(txt)) return 'building';
     var b = sec.querySelector('.i5-run');
-    if (b && /REPLAY/i.test(b.textContent || '')) return 'delivered';
+    if (b && /REPLAY|OTRA VEZ/i.test(b.textContent || '')) return 'delivered';
     return 'idle';
   }
   function ticket7() {
@@ -2415,11 +2415,11 @@
   var LAB_M_INNER = { home: 'up', cases: 'right', coding: 'right', client: 'right', finance: 'right', experience: 'left', writing: 'left', certs: 'down', recs: 'up' };
   var LAB_M_OUTER = { 'Lifeline': 'up', 'PitMind': 'down', 'Outsette': 'down', 'Orcen Kit': 'down', 'Tallyhound': 'down', 'OpsFlow': 'down', 'StoryForge': 'down', 'MissionMind': 'up' };
   /* Textos de la sección, bilingües en una sola línea como la pista. */
-  var HINT9 = 'TRAVEL THE WEB · RECORRE LA TELARAÑA'; var CUE9 = 'SCROLL ↓ · THE WEB IS THE MAP — LA TELARAÑA ES EL MAPA';
-  var KICK9 = 'Explore the web — Explora la telaraña';
-  var TITLE9 = 'Follow the web · Sigue la telaraña.';
-  var SUB9 = 'Every thread is a real page or project. Hover to see what it is, click to travel — this is the web, not decoration. / Cada hilo es una página o un proyecto real. Pasa el cursor para ver qué es y haz clic para viajar: es la telaraña, no decoración.';
-  var HUB_DS = 'The origin of everything — el origen de todo';
+  var HINT9 = 'TRAVEL THE WEB'; var CUE9 = 'SCROLL ↓ · THE WEB IS THE MAP'; function cueNow9() { return document.documentElement.lang === 'es' ? 'BAJA ↓ · LA TELARAÑA ES EL MAPA' : CUE9; }
+  var KICK9 = 'Explore the web';
+  var TITLE9 = 'Follow the web.';
+  var SUB9 = 'Every thread is a real page or project. Hover to see what it is, click to travel.';
+  var HUB_DS = 'Where it all starts';
   var CSS9 = [
     '.constellation-map .cm-node.i9-hub .cm-dot{width:18px;height:18px;background:#C9A86A;box-shadow:0 0 0 3px rgba(201,168,106,.30),0 0 22px rgba(201,168,106,.55);}',
     '.constellation-map .cm-node.i9-hub .cm-label{font-size:12px;font-weight:700;letter-spacing:.24em;color:#F2EFE6;}',
@@ -2518,7 +2518,9 @@
     if (svg.getAttribute('data-i9-drawn') !== '1') drawWeb9(svg, tag);
   }  function dressText9(root) {
     if (!root || !root.querySelector) return;
-    var el;
+    var el, es9 = document.documentElement.lang === 'es';
+    HINT9 = es9 ? 'RECORRE LA TELARAÑA' : 'TRAVEL THE WEB'; KICK9 = es9 ? 'Explora la telaraña' : 'Explore the web'; TITLE9 = es9 ? 'Sigue la telaraña.' : 'Follow the web.';
+    SUB9 = es9 ? 'Cada hilo es una página o un proyecto real. Pasa el cursor para ver qué es y haz clic para viajar.' : 'Every thread is a real page or project. Hover to see what it is, click to travel.';
     el = root.querySelector('.cm-hint'); if (el && el.textContent !== HINT9) el.textContent = HINT9;
     el = root.querySelector('.cm-kicker'); if (el) { var sp9 = el.querySelector('.i4-fig1'), tx9 = '', n9; for (n9 = 0; n9 < el.childNodes.length; n9++) { if (el.childNodes[n9].nodeType === 3) tx9 += el.childNodes[n9].nodeValue; } if (tx9.trim() !== KICK9) { if (sp9) { el.textContent = ''; el.appendChild(sp9); el.appendChild(document.createTextNode(KICK9)); } else el.textContent = KICK9; } }
     el = root.querySelector('.cm-title'); if (el && el.textContent !== TITLE9) el.textContent = TITLE9;
@@ -2545,7 +2547,7 @@
     var svgD = chart.querySelector('.cm-svg-d'), svgM = chart.querySelector('.cm-svg-m');
     if (svgD) webLines9(svgD, buildLines9(false), 'd');
     if (svgM) webLines9(svgM, buildLines9(true), 'm');
-    dressText9(map); var cue9 = document.getElementById('constellation-cue'); if (cue9 && cue9.textContent !== CUE9) cue9.textContent = CUE9;
+    dressText9(map); var cue9 = document.getElementById('constellation-cue'); if (cue9 && cue9.textContent !== cueNow9()) cue9.textContent = cueNow9();
     if (sec && sec !== map) dressText9(sec);
   }
   function injectCSS9() {
@@ -2931,7 +2933,7 @@
     var ven = 'UNDERVALUED', ves = 'infravalorado';
     if (/^OVERVALUED/.test(vm)) { ven = 'OVERVALUED'; ves = 'sobrevalorado'; }
     else if (/^FAIR VALUE/.test(vm)) { ven = 'FAIR VALUE'; ves = 'valor razonable'; }
-    corr = corr.replace(/^Verdict:\s*[A-Z ]+·\s*[A-Za-záéíóú ]+$/, 'Verdict: ' + ven + ' · ' + ves);
+    corr = corr.replace(/^Verdict:\s*[A-Z ]+$/, 'Verdict: ' + ven);
     if (corr !== txt) { try { log.textContent = corr; } catch (e) {} }
   }
   setInterval(syncLog11, 250);

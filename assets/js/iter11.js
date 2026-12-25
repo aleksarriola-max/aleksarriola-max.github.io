@@ -122,14 +122,14 @@
     var verd = 'UNDERVALUED', verdEs = 'infravalorado';
     if (/^OVERVALUED/.test(t)) { verd = 'OVERVALUED'; verdEs = 'sobrevalorado'; }
     else if (/^FAIR/.test(t)) { verd = 'FAIR VALUE'; verdEs = 'valor razonable'; }
-    if (vEl && mos !== BASE_MOS12 && t.indexOf('corregido') === -1) {
-      vEl.textContent = t.replace(/\s+$/, '') + ' · margen corregido: ' + mos + '% (base ' + BASE_MOS12 + '%)';
+    if (vEl && mos !== BASE_MOS12 && t.indexOf('margin now') === -1) {
+      vEl.textContent = t.replace(/\s+$/, '') + ' · margin now: ' + mos + '% (base ' + BASE_MOS12 + '%)';
     }
     if (logEl) {
       var lt = logEl.textContent || '';
       var nt = null;
       if (/^Verdict:/.test(lt) && lt.indexOf('margin of safety') === -1) {
-        nt = 'Verdict: ' + verd + ' · ' + verdEs + ' — margin of safety ' + mos + '% · ' + (mos >= 15 ? '≥15% · margen sólido' : mos >= 0 ? '<15% · margen estrecho' : 'sin margen');
+        nt = 'Verdict: ' + verd + ' — margin of safety ' + mos + '% · ' + (mos >= 15 ? 'solid margin' : mos >= 0 ? 'thin margin' : 'no margin');
       } else if (/^Margin of safety:/.test(lt)) {
         nt = lt.replace(/^(Margin of safety:\s*)-?\d+%/, '$1' + mos + '%');
       }
@@ -169,7 +169,7 @@
     var box = document.querySelector('.i12-hist');
     if (box) return box;
     box = document.createElement('div'); box.className = 'i12-hist';
-    box.innerHTML = '<div class="i12-hist-t">Historial de escenarios · Scenario history — toca un escenario para volver a él</div><div class="i12-chips"></div>';
+    box.innerHTML = '<div class="i12-hist-t">Your scenarios. Tap one to go back to it</div><div class="i12-chips"></div>';
     g.insertAdjacentElement('afterend', box);
     box.querySelector('.i12-chips').addEventListener('click', function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('button') : null;
