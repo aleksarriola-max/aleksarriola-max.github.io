@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aleks Arriola in one minute</title>
+<meta name="description" content="Five things in 60 seconds: who I am, one internship, three projects, and my resume at the end.">
+<meta property="og:title" content="Aleks Arriola in one minute"><meta property="og:description" content="Five things in 60 seconds: who I am, one internship, three projects, and my resume at the end.">
+<meta property="og:image" content="https://aleksarriola-max.github.io/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-400-latin.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-display:swap;src:url(/assets/fonts/instrument-serif-400-latin.woff2) format("woff2")}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#0d1210;color:#eef4e7;font:400 19px/1.5 Barlow,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid #e9b45c;outline-offset:4px}
+main{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,2.4vw,32px) clamp(20px,4vw,56px) max(20px,env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;margin:0;padding:0;list-style:none}.bar li{flex:1}.bar button{all:unset;display:block;width:100%;height:32px;cursor:pointer;background:linear-gradient(#33423a,#33423a) 0 50%/100% 4px no-repeat;position:relative}.bar button:focus-visible{outline:3px solid #e9b45c}.bar button::after{content:"";position:absolute;left:0;top:14px;height:4px;width:calc(var(--w,0)*1%);background:#a9c6b5}
+#steps{display:grid}.step{display:none;align-self:center;align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(18px,3vw,40px) 0}.step.on{display:grid;grid-template-columns:1fr 1.15fr;animation:in .5s cubic-bezier(.16,1,.3,1)}.step.solo.on{grid-template-columns:1fr}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1,h2{font:400 clamp(46px,6.6vw,104px)/.96 "Instrument Serif",Georgia,serif;margin:0;text-wrap:balance}.solo h1,.solo h2{font-size:clamp(54px,9vw,148px);max-width:9em}
+.step p{font-size:clamp(19px,1.7vw,24px);line-height:1.42;max-width:31em;margin:20px 0 0;text-wrap:pretty}.step p a{display:inline-block;padding:6px 0}
+.pic{margin:0;background:#070a09;aspect-ratio:16/10;overflow:hidden}.pic video,.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.foot div{display:flex;gap:10px}
+.b{font:500 17px/1.2 Barlow,sans-serif;min-height:48px;padding:13px 22px;border:1px solid #a9c6b5;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-block}.b:hover{background:#eef4e7;color:#17221c}.b.go{background:#e9b45c;border-color:#e9b45c;color:#1c1505}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media(max-width:800px){.step.on{grid-template-columns:1fr;align-content:center}.pic{order:-1;aspect-ratio:16/9}.foot a{order:2}}
+@media(prefers-reduced-motion:reduce){.step.on{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<ol class="bar"></ol>
+<div id="steps">
+<section class="step solo"><div><h1 data-es="Hola, soy Aleks.">Hi, I’m Aleks.</h1><p data-es="Estudio finanzas y marketing en Hult, en Boston, y me gradúo en mayo de 2027. Construyo IA para trabajos donde un error cuesta dinero: ella propone, código probado revisa, y una persona decide.">I study finance and marketing at Hult in Boston, and I graduate in May 2027. I build AI for work where a mistake costs money: it proposes, tested code checks, and a person decides.</p></div></section>
+<section class="step"><div><h2 data-es="Primer lugar entre 40 equipos">First of 40 teams</h2><p data-es="Lifeline, en el hackathon de IA local de Dell y NVIDIA. Después de un terremoto, ayuda a decidir qué edificio revisar primero. Lo construimos en un día y corre sin internet.">Lifeline, at the Dell and NVIDIA local AI hackathon. After an earthquake, it helps decide which building to check first. We built it in one day, and it runs without the internet.</p></div><figure class="pic"><img src="/images/lifeline-1st-place.jpg" alt="The team in front of a screen that says 1st place"></figure></section>
+<section class="step solo"><div><h2 data-es="De 2 horas por empresa a 2,000 en 10 horas">From 2 hours a company to 2,000 in 10 hours</h2><p data-es="Mis prácticas de finanzas en The 1525, en 2026. Hice en Python el filtro que decide qué empresas vale la pena mirar, y enseñé a los demás practicantes a usarlo.">My finance internship at The 1525, in 2026. I built the Python screen that picks which companies are worth a closer look, and taught the other interns to run it.</p></div></section>
+<section class="step"><div><h2 data-es="Una valuación completa con un comando">A full valuation from one command</h2><p data-es="Orcen Valuation Kit. Entra un archivo de supuestos y salen un Excel de 84 hojas, un reporte y una presentación. Lo probé de principio a fin con Apple.">Orcen Valuation Kit. One file of assumptions goes in. An 84-sheet Excel model, a report and a deck come out. I tested it end to end on Apple.</p></div><figure class="pic"><video muted loop playsinline preload="none" poster="/assets/videos/projects/orcen-valuation-kit-poster.jpg" src="/assets/videos/projects/orcen-valuation-kit.mp4"></video></figure></section>
+<section class="step"><div><h2 data-es="Dilo de vuelta antes de irte">Say it back before you go</h2><p data-es="Vuelta comprueba que un paciente entendió sus cuidados antes de irse a casa, en inglés o español. Le cortamos la conexión a 1,075 teléfonos a media pregunta y no se perdió ninguna.">Vuelta checks that a patient understood their care before going home, in English or Spanish. We cut off 1,075 phones mid-question, and not one question was lost.</p></div><figure class="pic"><video muted loop playsinline preload="none" poster="/assets/videos/projects/vuelta-poster.jpg" src="/assets/videos/projects/vuelta.mp4"></video></figure></section>
+<section class="step solo"><div><h2 data-es="Eso fue un minuto.">That was one minute.</h2><p data-es="Busco prácticas y puestos en finanzas e IA. Aquí está mi CV, y el resto cuando quieras.">I’m looking for internships and roles in finance and AI. Here is my resume, and the rest whenever you like.</p><div class="acts"><a class="b go" href="/Aleks_Arriola_Resume.pdf" data-es="Ver mi CV">Open my resume</a><a class="b" href="/#contact" data-es="Escríbeme">Write to me</a><a class="b" href="/#coding" data-es="Todos los proyectos">All the projects</a></div></div></section>
+</div>
+<div class="foot"><a href="/" data-es="Ir al portafolio completo">Go to the full portfolio</a><div><button class="b" id="pp" type="button"></button><button class="b" id="nx" type="button" data-es="Siguiente">Next</button></div></div>
+</main>
+<script>
+(function(){
+  var es=false;try{es=localStorage.getItem('site-lang')==='es'}catch(e){}
+  if(es){document.documentElement.lang='es';document.title='Aleks Arriola en un minuto';[].forEach.call(document.querySelectorAll('[data-es]'),function(x){x.textContent=x.dataset.es})}
+  var S=[].slice.call(document.querySelectorAll('.step')),N=S.length-1,LEN=12000,bar=document.querySelector('.bar'),pp=document.getElementById('pp'),nx=document.getElementById('nx'),k=0,t=0,last=0,on=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bar.innerHTML=S.slice(0,N).map(function(s,i){return '<li><button type="button" aria-label="'+s.querySelector('h1,h2').textContent+'"></button></li>'}).join('');
+  var B=[].slice.call(bar.querySelectorAll('button'));
+  function label(){pp.textContent=k===N?(es?'Verlo otra vez':'Watch again'):on?(es?'Pausa':'Pause'):(es?'Seguir':'Play');nx.style.visibility=k===N?'hidden':''}
+  function media(){S.forEach(function(s,i){var v=s.querySelector('video');if(!v)return;if(i===k&&on)v.play().catch(function(){});else v.pause()})}
+  function show(i){k=i;t=0;S.forEach(function(s,j){s.classList.toggle('on',j===k)});B.forEach(function(b,j){b.style.setProperty('--w',j<k?100:0);b.setAttribute('aria-current',j===k?'step':'false')});var n=S[k+1]&&S[k+1].querySelector('video');if(n)n.preload='auto';label();media()}
+  B.forEach(function(b,i){b.onclick=function(){show(i)}});nx.onclick=function(){if(k<N)show(k+1)};pp.onclick=function(){if(k===N){on=true;return show(0)}on=!on;label();media()};
+  addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&k<N)show(k+1);if(e.key==='ArrowLeft'&&k)show(k-1)});
+  (function f(now){var d=Math.min(100,now-last);last=now;if(on&&k<N&&!document.hidden){t+=d;B[k].style.setProperty('--w',Math.min(100,t/LEN*100));if(t>=LEN)show(k+1)}requestAnimationFrame(f)})(0);
+  show(0);
+  if(/github\.io$/.test(location.hostname)){var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://aleksarriola.goatcounter.com/count';document.head.appendChild(s)}
+})();
+</script>
+</body>
+</html>
