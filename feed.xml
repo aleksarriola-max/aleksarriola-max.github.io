@@ -6,7 +6,7 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 24 Dec 2026 16:00:04 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 03:26:59 +0000</lastBuildDate>
 <item>
 <title>Arithmetic You Can Rerun</title>
 <link>https://aleksarriola-max.github.io/#essay-143</link>
@@ -14,6 +14,14 @@
 <category>Finance</category>
 <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
 <description>Benjamin Graham’s advice to “buy not on optimism, but on arithmetic” is one of the quotes I see most often on my profile, and it shaped a specific decision in the Orcen Capital valuation kit. The entire 84-sheet model is generated from a single YAML configuration file and versioned in git. Change an</description>
+</item>
+<item>
+<title>One day late</title>
+<link>https://aleksarriola-max.github.io/essays/one-day-late/</link>
+<guid isPermaLink="false">essay-one-day-late</guid>
+<category>Sunday essay</category>
+<pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+<description>A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.</description>
 </item>
 <item>
 <title>The Price of Waiting for Confirmation</title>

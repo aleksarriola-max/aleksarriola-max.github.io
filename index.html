@@ -663,6 +663,8 @@ textarea.input { min-height: 90px; resize: vertical; }
 <script src="assets/js/page-toys.js" defer></script>
 <script src="assets/js/skills.js" defer></script>
 <script src="assets/js/essays.js"></script>
+<script src="assets/js/big-essays.js"></script>
+<script src="assets/js/sunday.js" defer></script>
 <script src="assets/js/site-i18n.js"></script>
 <script src="assets/js/constellation.js" defer></script>
 <script src="assets/js/web-sparks.js" defer></script>
@@ -814,6 +816,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
         <div>
           <p style="font-size:clamp(17px,1.5vw,19px);line-height:1.5;max-width:560px;margin:0 0 22px;text-wrap:pretty">Finance &amp; Marketing student at Hult, building AI agents and automation for real financial workflows — where generative AI meets quantitative finance and complex data pipelines.</p>
           <button class="btn btn-secondary" sc-camel-on-click="{{ goContact }}" style="padding:10px 18px;font-size:15px;color:var(--color-bg);border-color:var(--color-accent-400)">Get in touch ↓</button>
+          <a class="btn" href="minute/" style="padding:10px 18px;font-size:15px;margin-left:8px;background:var(--coral);color:var(--ink);border-color:var(--coral)">See me in one minute</a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">Agentic AI</span><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">Quantitative Finance</span><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">LLM Agents</span><span class="tag" style="border:1px solid var(--color-accent-400);color:var(--color-accent-200)">Financial Modeling</span><p style="flex-basis:100%;margin:6px 0 0;font-size:14px;color:var(--color-accent-200)">Studying &amp; building at the intersection of finance and agentic AI — open to finance &amp; AI opportunities.</p></div>
       </div>
@@ -1280,7 +1283,8 @@ input[type=range]{accent-color:var(--coral);width:100%}
 <sc-if value="{{ isWriting }}" hint-placeholder-val="{{ false }}">
   <section data-screen-label="Writing" style="padding:clamp(48px,6vw,80px) clamp(20px,4vw,56px)">
     <div style="max-width:1160px;margin:0 auto">
-      <div data-reveal="1" style="margin-bottom:36px"><div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Essays</div><h1 data-letters="1" style="font-size:clamp(48px,6vw,88px);margin:0 0 16px;text-transform:uppercase;line-height:0.9">Writing</h1><p style="margin:0;max-width:640px">Ideas from building — AI systems, financial analysis, and what happens when you combine the two.</p><page-toy name="writing"></page-toy></div>
+      <div data-reveal="1" style="margin-bottom:36px"><div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Essays</div><h1 data-letters="1" style="font-size:clamp(48px,6vw,88px);margin:0 0 16px;text-transform:uppercase;line-height:0.9">Writing</h1><p style="margin:0;max-width:640px">Six short essays a week, and a big one on Sundays that you can move with your hands. All of them come from things I’m building.</p><page-toy name="writing"></page-toy></div>
+      <sunday-essay></sunday-essay>
       <div data-reveal="1" data-chart="1" style="cursor:crosshair;background:var(--ink);color:var(--paper);padding:20px 22px 16px;margin-bottom:40px">
         <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px">
           <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--coral)">Essay tape · cumulative · {{ tapeRange }}</span>
@@ -1295,7 +1299,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
       </div>
       <article data-reveal="1" class="blueprint" style="background:var(--lilac);border-color:var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(24px,3.4vw,44px);margin-bottom:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-        <div id="{{ latest.anchor }}"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Latest · {{ latest.tag }} · {{ latest.date }}</div><h2 style="margin:0;font-size:clamp(32px,3.6vw,48px);line-height:0.98">{{ latest.title }}</h2></div>
+        <div id="{{ latest.anchor }}"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Latest short one · {{ latest.tag }} · {{ latest.date }}</div><h2 style="margin:0;font-size:clamp(32px,3.6vw,48px);line-height:0.98">{{ latest.title }}</h2></div>
         <div style="grid-column:{{ latestSpan }};min-width:0"><sc-for list="{{ latest.body }}" as="para" hint-placeholder-count="3"><p style="font-size:16px;line-height:1.65;text-wrap:pretty">{{ para }}</p></sc-for></div>
       </article>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px"><sc-for list="{{ essayChips }}" as="c" hint-placeholder-count="4"><button class="btn" sc-camel-on-click="{{ c.go }}" style="background:{{ c.bg }};color:{{ c.fg }};border-color:{{ c.bd }}">{{ c.label }}</button></sc-for></div>

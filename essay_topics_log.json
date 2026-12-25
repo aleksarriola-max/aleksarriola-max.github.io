@@ -1,1255 +1,1377 @@
 {
-  "_comment": "Ledger of essay topics already written for the portfolio daily-essay pipeline. The refill task reads this to avoid repeating topics, and appends each new essay's title+category+theme after writing. Do not delete entries.",
-  "used_topics": [
-    {
-      "title": "Why Management Guidance Is Priced Wrong",
-      "category": "Finance",
-      "source": "queue",
-      "id": 11
-    },
-    {
-      "title": "State Is the Hard Part of Agentic AI",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 12
-    },
-    {
-      "title": "The Recruiter Test No One Tells You About",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 13
-    },
-    {
-      "title": "LBO Models Are a Stress Test, Not a Price Target",
-      "category": "Finance",
-      "source": "queue",
-      "id": 14
-    },
-    {
-      "title": "When the Agent Should Stop and Ask",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 15
-    },
-    {
-      "title": "The Information Edge Is Narrowing. The Interpretation Edge Is Not.",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 16
-    },
-    {
-      "title": "What Quality of Earnings Analysis Actually Catches",
-      "category": "Finance",
-      "source": "queue",
-      "id": 17
-    },
-    {
-      "title": "Why I Build Things I Can&#8217;t Fully Use",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 18
-    },
-    {
-      "title": "The Case for Boring AI Architecture",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 19
-    },
-    {
-      "title": "Comparable Companies Analysis Is Storytelling With Numbers",
-      "category": "Finance",
-      "source": "queue",
-      "id": 20
-    },
-    {
-      "title": "Working Capital Is Where Value Quietly Leaks",
-      "category": "Finance",
-      "source": "queue",
-      "id": 21
-    },
-    {
-      "title": "The Cost of Capital Is a Judgment Call Dressed as Math",
-      "category": "Finance",
-      "source": "queue",
-      "id": 22
-    },
-    {
-      "title": "Why Free Cash Flow Beats Earnings, Until It Doesn&#8217;t",
-      "category": "Finance",
-      "source": "queue",
-      "id": 23
-    },
-    {
-      "title": "Precedent Transactions Lie About Control Premiums",
-      "category": "Finance",
-      "source": "queue",
-      "id": 24
-    },
-    {
-      "title": "What a Debt Schedule Reveals That an Income Statement Hides",
-      "category": "Finance",
-      "source": "queue",
-      "id": 25
-    },
-    {
-      "title": "Sensitivity Tables Are the Most Honest Part of a Model",
-      "category": "Finance",
-      "source": "queue",
-      "id": 26
-    },
-    {
-      "title": "Goodwill Is a Bet You Can Read on the Balance Sheet",
-      "category": "Finance",
-      "source": "queue",
-      "id": 27
-    },
-    {
-      "title": "Segment Reporting Is Where the Real Business Lives",
-      "category": "Finance",
-      "source": "queue",
-      "id": 28
-    },
-    {
-      "title": "The Quiet Power of the Cash Conversion Cycle",
-      "category": "Finance",
-      "source": "queue",
-      "id": 29
-    },
-    {
-      "title": "Why Margin of Safety Survives Every Market Regime",
-      "category": "Finance",
-      "source": "queue",
-      "id": 30
-    },
-    {
-      "title": "Retrieval Is Not Memory",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 31
-    },
-    {
-      "title": "Why Tool Design Matters More Than Model Choice",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 32
-    },
-    {
-      "title": "The Hidden Cost of Every Extra Agent Step",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 33
-    },
-    {
-      "title": "Evaluation Is the Product, Not the Afterthought",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 34
-    },
-    {
-      "title": "Determinism Is a Feature You Have to Engineer",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 35
-    },
-    {
-      "title": "Why Guardrails Belong in the Environment, Not the Prompt",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 36
-    },
-    {
-      "title": "The Context Window Is a Budget, Spend It Deliberately",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 37
-    },
-    {
-      "title": "Human-in-the-Loop Is a Design Decision, Not a Fallback",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 38
-    },
-    {
-      "title": "Why Most Agent Failures Are Data Problems in Disguise",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 39
-    },
-    {
-      "title": "Latency Is a Correctness Problem for Agents",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 40
-    },
-    {
-      "title": "Depth Compounds Faster Than Breadth",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 41
-    },
-    {
-      "title": "The Portfolio Is the Resume Now",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 42
-    },
-    {
-      "title": "Why I Write These Essays",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 43
-    },
-    {
-      "title": "Learning in Public Is a Forcing Function",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 44
-    },
-    {
-      "title": "The Skill That Doesn&#8217;t Show Up on a Transcript",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 45
-    },
-    {
-      "title": "Being International Made Me a Better Builder",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 46
-    },
-    {
-      "title": "Why I Study the Boundary Between Two Fields",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 47
-    },
-    {
-      "title": "The Underrated Value of Finishing Small Things",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 48
-    },
-    {
-      "title": "What Cold Emails Taught Me About Signal",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 49
-    },
-    {
-      "title": "Optionality Is a Career Strategy, Not Just a Greek",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 50
-    },
-    {
-      "title": "Why Prompt Engineering Is the Wrong Mental Model",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "What Finance Taught Me About Debugging Code",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "How the Options Market Prices What Equity Analysts Miss",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "Building Alone Is a Feature, Not a Bug",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "What DCF Models Get Wrong About Terminal Value",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "The Difference Between an AI Tool and an AI System",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "The Accruals Anomaly: The Signal Quants Have Known About for 30 Years",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "Why Finance Students Build Better AI",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "What 600 Company Balance Sheets Look Like Before They Break",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "The Only Architecture That Makes Agentic AI Safe",
-      "category": "",
-      "source": "published"
-    },
-    {
-      "title": "What the Red-Flag Scanner Actually Looks For",
-      "category": "Finance",
-      "source": "queue",
-      "id": 51,
-      "theme": "Company Health Red-Flag Scanner"
-    },
-    {
-      "title": "The Valuation Kit Taught Me Valuation Is a Pipeline Problem",
-      "category": "Finance",
-      "source": "queue",
-      "id": 52,
-      "theme": "Orcen Capital valuation kit"
-    },
-    {
-      "title": "What the Bloomberg Terminal Certification Doesn&#8217;t Teach You",
-      "category": "Finance",
-      "source": "queue",
-      "id": 53,
-      "theme": "Bloomberg Terminal certification"
-    },
-    {
-      "title": "Tax Structure Is Where Deal Value Actually Moves",
-      "category": "Finance",
-      "source": "queue",
-      "id": 54,
-      "theme": "Tax & Transaction Advisory certification"
-    },
-    {
-      "title": "What Sales and Trading Teaches About Spreads as Information",
-      "category": "Finance",
-      "source": "queue",
-      "id": 55,
-      "theme": "Sales & Trading certification"
-    },
-    {
-      "title": "What Risk and Audit Work Reveals About Control Failures",
-      "category": "Finance",
-      "source": "queue",
-      "id": 56,
-      "theme": "Risk & Audit certification"
-    },
-    {
-      "title": "What a Repricing Narrative Does to a Sector",
-      "category": "Finance",
-      "source": "queue",
-      "id": 57,
-      "theme": "GLP-1 Revolution market analysis"
-    },
-    {
-      "title": "Attention Is a Leading Indicator, Not a Proxy for Revenue",
-      "category": "Finance",
-      "source": "queue",
-      "id": 58,
-      "theme": "Coachella TikTok attention analysis"
-    },
-    {
-      "title": "Why I Rebuild Every Model From the Filing, Not the Summary",
-      "category": "Finance",
-      "source": "queue",
-      "id": 59,
-      "theme": "Apple valuation report"
-    },
-    {
-      "title": "The Auto Valuation Kit&#8217;s Real Job Is Catching My Own Mistakes",
-      "category": "Finance",
-      "source": "queue",
-      "id": 60,
-      "theme": "Orcen Capital auto valuation kit"
-    },
-    {
-      "title": "What a Multi-Agent Deal Swarm Taught Me About Coordination Cost",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 61,
-      "theme": "LangGraph M&A Deal Swarm"
-    },
-    {
-      "title": "OpsFlow and the Case for Narrow Agents",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 62,
-      "theme": "OpsFlow policy-bound agent"
-    },
-    {
-      "title": "Why PitMind Extracts Instead of Generates",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 63,
-      "theme": "PitMind pitch deck analyzer"
-    },
-    {
-      "title": "MatchMind and the Limits of Letting a Model Search",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 64,
-      "theme": "MatchMind matching engine"
-    },
-    {
-      "title": "The Adaptive Funding Engine&#8217;s Feedback Loop Is the Whole Point",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 65,
-      "theme": "Adaptive Funding Engine"
-    },
-    {
-      "title": "DeepBook Market OS: The Boring Ninety Percent",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 66,
-      "theme": "DeepBook Market OS"
-    },
-    {
-      "title": "What I Stopped Letting Agents Write Directly",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 67,
-      "theme": "OpsFlow write safety"
-    },
-    {
-      "title": "Planning and Execution Need Different Agents",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 68,
-      "theme": "LangGraph Deal Swarm architecture"
-    },
-    {
-      "title": "Schema Validation Fixed More Bugs Than Any Model Upgrade",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 69,
-      "theme": "PitMind/MatchMind/Deal Swarm reliability"
-    },
-    {
-      "title": "Why I Measure Latency Before I Measure Accuracy",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 70,
-      "theme": "multi-agent workflow latency"
-    },
-    {
-      "title": "What Three Years of Client Work Taught Me About Scope",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 71,
-      "theme": "Western Union/SeOnline/Jet Rose client work"
-    },
-    {
-      "title": "Why I Took the Cashier Job Before I Touched a Model",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 72,
-      "theme": "Western Union sub-agency cashier role"
-    },
-    {
-      "title": "What Switching Between Finance and Marketing Case Studies Taught Me About Audience",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 73,
-      "theme": "Kaktus Somabay/Explurger client work"
-    },
-    {
-      "title": "The Unglamorous Work Behind Every Portfolio Project",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 74,
-      "theme": "AeroShield KPI dashboard"
-    },
-    {
-      "title": "Why I Chase Certifications That Don&#8217;t Show Up in Interviews",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 75,
-      "theme": "Bloomberg/Risk & Audit/Tax certifications"
-    },
-    {
-      "title": "What a KPI Dashboard Taught Me About What Executives Actually Want",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 76,
-      "theme": "AeroShield KPI dashboard design"
-    },
-    {
-      "title": "Why I Stopped Using Templates for Market Expansion Work",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 77,
-      "theme": "Jet Rose US market expansion"
-    },
-    {
-      "title": "The Best Career Advice I Got Wasn&#8217;t About Skills",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 78,
-      "theme": "building in public career lesson"
-    },
-    {
-      "title": "Why the Finance Page and the Coding Page Live on the Same Site",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 79,
-      "theme": "site structure / dual-discipline identity"
-    },
-    {
-      "title": "What Doing Predictive Attention Analysis Taught Me About Hype Cycles",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 80,
-      "theme": "Coachella TikTok hype cycle analysis"
-    },
-    {
-      "title": "Altman Z-Score Works Until Management Knows It Exists",
-      "category": "Finance",
-      "source": "queue",
-      "id": 81,
-      "theme": "Scanner Altman Z-Score gaming"
-    },
-    {
-      "title": "A Composite Health Score Needs a Veto",
-      "category": "Finance",
-      "source": "queue",
-      "id": 82,
-      "theme": "Scanner composite score gating"
-    },
-    {
-      "title": "Piotroski F-Score Rewards Boring Improvement",
-      "category": "Finance",
-      "source": "queue",
-      "id": 83,
-      "theme": "Scanner Piotroski F-Score direction"
-    },
-    {
-      "title": "Credit Underwriting Starts With the Downside Case",
-      "category": "Finance",
-      "source": "queue",
-      "id": 84,
-      "theme": "Credit Analyst and Wells Fargo commercial simulations"
-    },
-    {
-      "title": "Treasury and Trade Solutions Is a Working Capital Story",
-      "category": "Finance",
-      "source": "queue",
-      "id": 85,
-      "theme": "Citi Treasury & Trade Solutions simulation"
-    },
-    {
-      "title": "Reading XBRL Taught Me That Tags Are Judgments",
-      "category": "Finance",
-      "source": "queue",
-      "id": 86,
-      "theme": "SEC EDGAR XBRL pipeline definitions"
-    },
-    {
-      "title": "Value at Risk Is a Statement About the Quiet Days",
-      "category": "Finance",
-      "source": "queue",
-      "id": 87,
-      "theme": "Goldman Sachs Risk simulation VaR"
-    },
-    {
-      "title": "Quant Research Starts With the Data Cleaning Log",
-      "category": "Finance",
-      "source": "queue",
-      "id": 88,
-      "theme": "J.P. Morgan Quantitative Research simulation"
-    },
-    {
-      "title": "Insurance Reserves Are Estimates You Can Audit",
-      "category": "Finance",
-      "source": "queue",
-      "id": 89,
-      "theme": "AIG Actuarial Analyst simulation reserves"
-    },
-    {
-      "title": "Intro Financial Accounting Still Explains Most Red Flags",
-      "category": "Finance",
-      "source": "queue",
-      "id": 90,
-      "theme": "Penn Financial Accounting course and Koch Accounting"
-    },
-    {
-      "title": "Explainability Is an Interface, Not a Model Property",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 91,
-      "theme": "MissionMind explainable AI"
-    },
-    {
-      "title": "Autonomy Needs a Plan-Versus-Actual Ledger",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 92,
-      "theme": "MissionMind plan vs actual tracking"
-    },
-    {
-      "title": "Shipping Outsette Taught Me the Pipeline Is the Product",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 93,
-      "theme": "Outsette daily briefings pipeline"
-    },
-    {
-      "title": "An AI Career Advisor Is Only as Good as Its Constraints",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 94,
-      "theme": "Outsette AI career advisor"
-    },
-    {
-      "title": "Two-Layer Hallucination Firewalls and What They Miss",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 95,
-      "theme": "MatchMind hallucination firewall"
-    },
-    {
-      "title": "Persona-Based Explanations Are a Prompt Contract",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 96,
-      "theme": "MatchMind five personas"
-    },
-    {
-      "title": "Free-Tier Cold Starts Taught Me to Design for Waking Up",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 97,
-      "theme": "Streamlit free-tier demos cold start"
-    },
-    {
-      "title": "Revocable Authority Is the Right Primitive for Agents",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 98,
-      "theme": "OpsFlow revocable authority on Sui"
-    },
-    {
-      "title": "Vendor Trust Scoring Is a Prior, Not a Verdict",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 99,
-      "theme": "OpsFlow vendor trust scoring and fraud detection"
-    },
-    {
-      "title": "Why Race Telemetry Made Me Distrust Smooth Forecasts",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 100,
-      "theme": "PitMind Race Forecast and live telemetry"
-    },
-    {
-      "title": "What My Internship at The 1525 Taught Me About Working Without Supervision",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 101,
-      "theme": "The 1525 internship and recommendation"
-    },
-    {
-      "title": "Redesigning Onboarding Beat Writing Another Sales Script",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 102,
-      "theme": "SeOnline onboarding redesign 35 percent"
-    },
-    {
-      "title": "What Studying at Hult Taught Me About Learning Across Disciplines",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 103,
-      "theme": "Hult Finance and Accounting student identity"
-    },
-    {
-      "title": "Forty-Two Simulations Taught Me How to Learn Fast, Not Deeply",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 104,
-      "theme": "Forage virtual job simulations"
-    },
-    {
-      "title": "Why I Take Courses Outside Finance",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 105,
-      "theme": "MoMA, Creative Thinking and Emotional Intelligence courses"
-    },
-    {
-      "title": "Thinking in Two Languages Changed How I Write Specs",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 106,
-      "theme": "Bilingual EN/ES builder"
-    },
-    {
-      "title": "What a Recommendation Can and Cannot Prove",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 107,
-      "theme": "Recommendation from The 1525 on portfolio"
-    },
-    {
-      "title": "Being Open to Opportunities Without Sounding Desperate",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 108,
-      "theme": "Open to finance and AI opportunities job search"
-    },
-    {
-      "title": "The Hidden Cost of Maintaining Eight Live Apps",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 109,
-      "theme": "Maintaining eight live apps portfolio"
-    },
-    {
-      "title": "What the Bloomberg Client Engagement Course Taught Me About Service",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 110,
-      "theme": "Bloomberg Client Engagement and Client Service simulations"
-    },
-    {
-      "title": "Revenue Quality Is the First Thing to Rot",
-      "category": "Finance",
-      "source": "queue",
-      "id": 111,
-      "theme": "Scanner revenue quality index signals",
-      "added": "2026-11-14",
-      "words": 305
-    },
-    {
-      "title": "When Bankruptcy Models Disagree, Read the Disagreement",
-      "category": "Finance",
-      "source": "queue",
-      "id": 112,
-      "theme": "Scanner Springate vs Zmijewski divergence",
-      "added": "2026-11-14",
-      "words": 301
-    },
-    {
-      "title": "Write the Bear Case Before You Fall for the Bull Case",
-      "category": "Finance",
-      "source": "queue",
-      "id": 113,
-      "theme": "Orcen Anti-Thesis Simulator bias module",
-      "added": "2026-11-14",
-      "words": 311
-    },
-    {
-      "title": "A Track Record You Cannot Quietly Edit",
-      "category": "Finance",
-      "source": "queue",
-      "id": 114,
-      "theme": "Orcen Analyst Calibration Ledger forecasting accuracy",
-      "added": "2026-11-14",
-      "words": 290
-    },
-    {
-      "title": "Every Valuation Needs a Narrative Bridge",
-      "category": "Finance",
-      "source": "queue",
-      "id": 115,
-      "theme": "Orcen Narrative Bridge story-to-numbers module",
-      "added": "2026-11-14",
-      "words": 294
-    },
-    {
-      "title": "Duplicate Payments Are a Controls Failure Before They Are Fraud",
-      "category": "Finance",
-      "source": "queue",
-      "id": 116,
-      "theme": "Tallyhound accounts payable payment controls",
-      "added": "2026-11-14",
-      "words": 291
-    },
-    {
-      "title": "A Membership Price Is a Bet on Utilization",
-      "category": "Finance",
-      "source": "queue",
-      "id": 117,
-      "theme": "Jet Rose membership pricing unit economics",
-      "added": "2026-11-14",
-      "words": 294
-    },
-    {
-      "title": "Payback Period Is the Number Operators Actually Believe",
-      "category": "Finance",
-      "source": "queue",
-      "id": 118,
-      "theme": "AeroShield payback period capital decisions",
-      "added": "2026-11-14",
-      "words": 296
-    },
-    {
-      "title": "Software Buyouts Live or Die on Retention",
-      "category": "Finance",
-      "source": "queue",
-      "id": 119,
-      "theme": "Vista Equity software private equity simulation",
-      "added": "2026-11-14",
-      "words": 293
-    },
-    {
-      "title": "Payment Networks Are Priced Like Toll Roads for a Reason",
-      "category": "Finance",
-      "source": "queue",
-      "id": 120,
-      "theme": "Mastercard payment network economics",
-      "added": "2026-11-14",
-      "words": 294
-    },
-    {
-      "title": "No Signal Never Means Nobody",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 121,
-      "theme": "Lifeline missing data handling in triage",
-      "added": "2026-11-14",
-      "words": 300
-    },
-    {
-      "title": "Let the Solver Solve and the Model Explain",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 122,
-      "theme": "Lifeline OR-Tools routing vs LLM reasoning",
-      "added": "2026-11-14",
-      "words": 290
-    },
-    {
-      "title": "A Skeptic Agent Is Worth Its Extra Cost",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 123,
-      "theme": "Tallyhound Skeptic adversarial verification agent",
-      "added": "2026-11-14",
-      "words": 287
-    },
-    {
-      "title": "Messy Exports Are the Real Input Format",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 124,
-      "theme": "Tallyhound accounting export ingestion",
-      "added": "2026-11-14",
-      "words": 285
-    },
-    {
-      "title": "Idempotency Is the Agent Property Nobody Demos",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 125,
-      "theme": "agent retries and duplicate side effects",
-      "added": "2026-11-14",
-      "words": 294
-    },
-    {
-      "title": "Prompts Deserve Diffs Like Any Other Code",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 126,
-      "theme": "prompt version control and regression",
-      "added": "2026-11-14",
-      "words": 284
-    },
-    {
-      "title": "Building a Market Console With No Backend",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 127,
-      "theme": "DeepBook Market OS client-side on-chain architecture",
-      "added": "2026-11-14",
-      "words": 282
-    },
-    {
-      "title": "Smart Contracts Make You Write Down the Rules You Were Hiding",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 128,
-      "theme": "Adaptive Funding milestone rules made explicit in Move",
-      "added": "2026-11-14",
-      "words": 282
-    },
-    {
-      "title": "Small Models for Narrow Jobs",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 129,
-      "theme": "IBM Granite model selection for focused tasks",
-      "added": "2026-11-14",
-      "words": 287
-    },
-    {
-      "title": "Fallbacks Should Fail Loudly",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 130,
-      "theme": "graceful degradation visibility in AI apps",
-      "added": "2026-11-14",
-      "words": 301
-    },
-    {
-      "title": "Winning in One Day Was Mostly About What We Left Out",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 131,
-      "theme": "Lifeline single-day hackathon scoping",
-      "added": "2026-11-14",
-      "words": 289
-    },
-    {
-      "title": "Selling Ice Cream in Winter Taught Me to Question the Premise",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 132,
-      "theme": "Far Out Ice Cream seasonal strategy",
-      "added": "2026-11-14",
-      "words": 282
-    },
-    {
-      "title": "A Loyalty Program Is Only as Good as Its Neighbors",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 133,
-      "theme": "Kaktus Somabay local partnership ecosystem",
-      "added": "2026-11-14",
-      "words": 283
-    },
-    {
-      "title": "Personas Are Hypotheses, Not Characters",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 134,
-      "theme": "Explurger persona mapping as testable assumptions",
-      "added": "2026-11-14",
-      "words": 291
-    },
-    {
-      "title": "The Mid-Sized Voice Usually Moves More People",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 135,
-      "theme": "GLP-1 mid-sized creators influence finding",
-      "added": "2026-11-14",
-      "words": 287
-    },
-    {
-      "title": "A Headline Metric Hides the Work That Earned It",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 136,
-      "theme": "The 1525 throughput metric and process",
-      "added": "2026-11-14",
-      "words": 293
-    },
-    {
-      "title": "What I Noticed Across Fifteen Different Firms",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 137,
-      "theme": "cross-firm patterns from Forage simulations",
-      "added": "2026-11-14",
-      "words": 289
-    },
-    {
-      "title": "What I Want to Have Shipped Before I Graduate",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 138,
-      "theme": "graduation timeline and shipping goals",
-      "added": "2026-11-14",
-      "words": 289
-    },
-    {
-      "title": "My Marketing Classes Made My Finance Tools Usable",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 139,
-      "theme": "marketing skills applied to explaining technical tools",
-      "added": "2026-11-14",
-      "words": 284
-    },
-    {
-      "title": "Awards Are Lagging Indicators",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 140,
-      "theme": "PitMind award as lagging indicator of habits",
-      "added": "2026-11-14",
-      "words": 290
-    },
-    {
-      "title": "The Bug Was in the Data, Not the Formula",
-      "category": "Finance",
-      "source": "queue",
-      "id": 141,
-      "theme": "Scanner XBRL tagging defect reconciliation",
-      "added": "2026-11-22",
-      "words": 297
-    },
-    {
-      "title": "The Price of Waiting for Confirmation",
-      "category": "Finance",
-      "source": "queue",
-      "id": 142,
-      "theme": "Scanner convergence rule adds detection lag",
-      "added": "2026-11-22",
-      "words": 294
-    },
-    {
-      "title": "Arithmetic You Can Rerun",
-      "category": "Finance",
-      "source": "queue",
-      "id": 143,
-      "theme": "Orcen YAML config reproducible valuation",
-      "added": "2026-11-22",
-      "words": 286
-    },
-    {
-      "title": "My Old Price Target Is Not Evidence",
-      "category": "Finance",
-      "source": "queue",
-      "id": 144,
-      "theme": "Orcen anchoring on prior targets",
-      "added": "2026-11-22",
-      "words": 289
-    },
-    {
-      "title": "A Screen Decides Where the Two Hours Go",
-      "category": "Finance",
-      "source": "queue",
-      "id": 145,
-      "theme": "The 1525 screening pipeline analyst time allocation",
-      "added": "2026-11-22",
-      "words": 283
-    },
-    {
-      "title": "Reconciliation Is the Oldest Control",
-      "category": "Finance",
-      "source": "queue",
-      "id": 146,
-      "theme": "Western Union cash reconciliation integrity",
-      "added": "2026-11-22",
-      "words": 292
-    },
-    {
-      "title": "Watching a DCF Move Showed Me Where Value Is Fragile",
-      "category": "Finance",
-      "source": "queue",
-      "id": 147,
-      "theme": "Manim DCF sensitivity animation and price risk",
-      "added": "2026-11-22",
-      "words": 283
-    },
-    {
-      "title": "If I Can&#8217;t State the Thesis in a Sentence, I Don&#8217;t Own It",
-      "category": "Finance",
-      "source": "queue",
-      "id": 148,
-      "theme": "Lynch know-why-you-own equity research clarity",
-      "added": "2026-11-22",
-      "words": 287
-    },
-    {
-      "title": "Margin Turns Being Right Into Being Early",
-      "category": "Finance",
-      "source": "queue",
-      "id": 149,
-      "theme": "DeepBook margin leverage and solvency",
-      "added": "2026-11-22",
-      "words": 289
-    },
-    {
-      "title": "Personal Finance Is Where Patience Gets Priced",
-      "category": "Finance",
-      "source": "queue",
-      "id": 150,
-      "theme": "Personal Finance course compounding patience",
-      "added": "2026-11-22",
-      "words": 285
-    },
-    {
-      "title": "Test the Approval Chain That Breaks Halfway",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 151,
-      "theme": "OpsFlow partial approval failure testing",
-      "added": "2026-11-22",
-      "words": 284
-    },
-    {
-      "title": "A Ranked List Reads as Authority",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 152,
-      "theme": "Lifeline ranking stating its own uncertainty",
-      "added": "2026-11-22",
-      "words": 289
-    },
-    {
-      "title": "Provenance Is a Receipt for Creative Work",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 153,
-      "theme": "StoryForge cryptographic provenance ledger",
-      "added": "2026-11-22",
-      "words": 286
-    },
-    {
-      "title": "Thirty-Nine Thousand Lines Started as One DCF",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 154,
-      "theme": "Orcen incremental growth Gall's law",
-      "added": "2026-11-22",
-      "words": 284
-    },
-    {
-      "title": "Make It Work Before You Make It Smart",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 155,
-      "theme": "Tallyhound rules-first before AI layer",
-      "added": "2026-11-22",
-      "words": 291
-    },
-    {
-      "title": "Resourcefulness on a Single Workstation",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 156,
-      "theme": "Lifeline on-device local inference",
-      "added": "2026-11-22",
-      "words": 289
-    },
-    {
-      "title": "Agent Graphs Should Fit in One Head",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 157,
-      "theme": "LangGraph explicit flows and bounded cognition",
-      "added": "2026-11-22",
-      "words": 286
-    },
-    {
-      "title": "Stop Asking Whether the Agent Understands",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 158,
-      "theme": "functional evaluation over anthropomorphizing agents",
-      "added": "2026-11-22",
-      "words": 288
-    },
-    {
-      "title": "Fan Mode Was Built by Taking Things Away",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 159,
-      "theme": "PitMind Fan mode design by subtraction",
-      "added": "2026-11-22",
-      "words": 291
-    },
-    {
-      "title": "Agent Plans Should Expire",
-      "category": "AI Systems",
-      "source": "queue",
-      "id": 160,
-      "theme": "replanning as new evidence arrives",
-      "added": "2026-11-22",
-      "words": 291
-    },
-    {
-      "title": "Why My GitHub Profile Rotates a Quote Every Day",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 161,
-      "theme": "curated daily quote rotation habit",
-      "added": "2026-11-22",
-      "words": 295
-    },
-    {
-      "title": "Deep Work Is Scheduled, Not Scavenged",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 162,
-      "theme": "scheduled deep work calendar habit",
-      "added": "2026-11-22",
-      "words": 290
-    },
-    {
-      "title": "One Kick Ten Thousand Times",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 163,
-      "theme": "drill repetition rebuilding DCF from memory",
-      "added": "2026-11-22",
-      "words": 288
-    },
-    {
-      "title": "Rejections Are Data, Not Verdicts",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 164,
-      "theme": "internship application pipeline rewrite habit",
-      "added": "2026-11-22",
-      "words": 289
-    },
-    {
-      "title": "Making My Impact Last After I Left",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 165,
-      "theme": "The 1525 handing off pipeline to interns",
-      "added": "2026-11-22",
-      "words": 284
-    },
-    {
-      "title": "Strong Without Being Pushy",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 166,
-      "theme": "SeOnline remote negotiation tone",
-      "added": "2026-11-22",
-      "words": 285
-    },
-    {
-      "title": "Every Campaign Is Carried One Small Stone at a Time",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 167,
-      "theme": "Western Union Father's Day event internship",
-      "added": "2026-11-22",
-      "words": 288
-    },
-    {
-      "title": "Changing Direction Before Changing Destination",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 168,
-      "theme": "career direction toward agentic AI finance roles",
-      "added": "2026-11-22",
-      "words": 282
-    },
-    {
-      "title": "Patience With Myself While Learning Two Fields",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 169,
-      "theme": "self-patience learning finance and AI together",
-      "added": "2026-11-22",
-      "words": 293
-    },
-    {
-      "title": "Building the Platform I Wanted to Use",
-      "category": "Perspective",
-      "source": "queue",
-      "id": 170,
-      "theme": "Outsette inventing the student tool",
-      "added": "2026-11-22",
-      "words": 286
-    }
-  ]
+ "_comment": "Ledger of essay topics already written. BEFORE writing anything read ESSAY_RULES.md in this repository: it replaces any older instructions about how many essays to write, their length and their tone. Do not delete entries.",
+ "used_topics": [
+  {
+   "title": "Why Management Guidance Is Priced Wrong",
+   "category": "Finance",
+   "source": "queue",
+   "id": 11
+  },
+  {
+   "title": "State Is the Hard Part of Agentic AI",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 12
+  },
+  {
+   "title": "The Recruiter Test No One Tells You About",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 13
+  },
+  {
+   "title": "LBO Models Are a Stress Test, Not a Price Target",
+   "category": "Finance",
+   "source": "queue",
+   "id": 14
+  },
+  {
+   "title": "When the Agent Should Stop and Ask",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 15
+  },
+  {
+   "title": "The Information Edge Is Narrowing. The Interpretation Edge Is Not.",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 16
+  },
+  {
+   "title": "What Quality of Earnings Analysis Actually Catches",
+   "category": "Finance",
+   "source": "queue",
+   "id": 17
+  },
+  {
+   "title": "Why I Build Things I Can&#8217;t Fully Use",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 18
+  },
+  {
+   "title": "The Case for Boring AI Architecture",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 19
+  },
+  {
+   "title": "Comparable Companies Analysis Is Storytelling With Numbers",
+   "category": "Finance",
+   "source": "queue",
+   "id": 20
+  },
+  {
+   "title": "Working Capital Is Where Value Quietly Leaks",
+   "category": "Finance",
+   "source": "queue",
+   "id": 21
+  },
+  {
+   "title": "The Cost of Capital Is a Judgment Call Dressed as Math",
+   "category": "Finance",
+   "source": "queue",
+   "id": 22
+  },
+  {
+   "title": "Why Free Cash Flow Beats Earnings, Until It Doesn&#8217;t",
+   "category": "Finance",
+   "source": "queue",
+   "id": 23
+  },
+  {
+   "title": "Precedent Transactions Lie About Control Premiums",
+   "category": "Finance",
+   "source": "queue",
+   "id": 24
+  },
+  {
+   "title": "What a Debt Schedule Reveals That an Income Statement Hides",
+   "category": "Finance",
+   "source": "queue",
+   "id": 25
+  },
+  {
+   "title": "Sensitivity Tables Are the Most Honest Part of a Model",
+   "category": "Finance",
+   "source": "queue",
+   "id": 26
+  },
+  {
+   "title": "Goodwill Is a Bet You Can Read on the Balance Sheet",
+   "category": "Finance",
+   "source": "queue",
+   "id": 27
+  },
+  {
+   "title": "Segment Reporting Is Where the Real Business Lives",
+   "category": "Finance",
+   "source": "queue",
+   "id": 28
+  },
+  {
+   "title": "The Quiet Power of the Cash Conversion Cycle",
+   "category": "Finance",
+   "source": "queue",
+   "id": 29
+  },
+  {
+   "title": "Why Margin of Safety Survives Every Market Regime",
+   "category": "Finance",
+   "source": "queue",
+   "id": 30
+  },
+  {
+   "title": "Retrieval Is Not Memory",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 31
+  },
+  {
+   "title": "Why Tool Design Matters More Than Model Choice",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 32
+  },
+  {
+   "title": "The Hidden Cost of Every Extra Agent Step",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 33
+  },
+  {
+   "title": "Evaluation Is the Product, Not the Afterthought",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 34
+  },
+  {
+   "title": "Determinism Is a Feature You Have to Engineer",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 35
+  },
+  {
+   "title": "Why Guardrails Belong in the Environment, Not the Prompt",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 36
+  },
+  {
+   "title": "The Context Window Is a Budget, Spend It Deliberately",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 37
+  },
+  {
+   "title": "Human-in-the-Loop Is a Design Decision, Not a Fallback",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 38
+  },
+  {
+   "title": "Why Most Agent Failures Are Data Problems in Disguise",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 39
+  },
+  {
+   "title": "Latency Is a Correctness Problem for Agents",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 40
+  },
+  {
+   "title": "Depth Compounds Faster Than Breadth",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 41
+  },
+  {
+   "title": "The Portfolio Is the Resume Now",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 42
+  },
+  {
+   "title": "Why I Write These Essays",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 43
+  },
+  {
+   "title": "Learning in Public Is a Forcing Function",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 44
+  },
+  {
+   "title": "The Skill That Doesn&#8217;t Show Up on a Transcript",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 45
+  },
+  {
+   "title": "Being International Made Me a Better Builder",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 46
+  },
+  {
+   "title": "Why I Study the Boundary Between Two Fields",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 47
+  },
+  {
+   "title": "The Underrated Value of Finishing Small Things",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 48
+  },
+  {
+   "title": "What Cold Emails Taught Me About Signal",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 49
+  },
+  {
+   "title": "Optionality Is a Career Strategy, Not Just a Greek",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 50
+  },
+  {
+   "title": "Why Prompt Engineering Is the Wrong Mental Model",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "What Finance Taught Me About Debugging Code",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "How the Options Market Prices What Equity Analysts Miss",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "Building Alone Is a Feature, Not a Bug",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "What DCF Models Get Wrong About Terminal Value",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "The Difference Between an AI Tool and an AI System",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "The Accruals Anomaly: The Signal Quants Have Known About for 30 Years",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "Why Finance Students Build Better AI",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "What 600 Company Balance Sheets Look Like Before They Break",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "The Only Architecture That Makes Agentic AI Safe",
+   "category": "",
+   "source": "published"
+  },
+  {
+   "title": "What the Red-Flag Scanner Actually Looks For",
+   "category": "Finance",
+   "source": "queue",
+   "id": 51,
+   "theme": "Company Health Red-Flag Scanner"
+  },
+  {
+   "title": "The Valuation Kit Taught Me Valuation Is a Pipeline Problem",
+   "category": "Finance",
+   "source": "queue",
+   "id": 52,
+   "theme": "Orcen Capital valuation kit"
+  },
+  {
+   "title": "What the Bloomberg Terminal Certification Doesn&#8217;t Teach You",
+   "category": "Finance",
+   "source": "queue",
+   "id": 53,
+   "theme": "Bloomberg Terminal certification"
+  },
+  {
+   "title": "Tax Structure Is Where Deal Value Actually Moves",
+   "category": "Finance",
+   "source": "queue",
+   "id": 54,
+   "theme": "Tax & Transaction Advisory certification"
+  },
+  {
+   "title": "What Sales and Trading Teaches About Spreads as Information",
+   "category": "Finance",
+   "source": "queue",
+   "id": 55,
+   "theme": "Sales & Trading certification"
+  },
+  {
+   "title": "What Risk and Audit Work Reveals About Control Failures",
+   "category": "Finance",
+   "source": "queue",
+   "id": 56,
+   "theme": "Risk & Audit certification"
+  },
+  {
+   "title": "What a Repricing Narrative Does to a Sector",
+   "category": "Finance",
+   "source": "queue",
+   "id": 57,
+   "theme": "GLP-1 Revolution market analysis"
+  },
+  {
+   "title": "Attention Is a Leading Indicator, Not a Proxy for Revenue",
+   "category": "Finance",
+   "source": "queue",
+   "id": 58,
+   "theme": "Coachella TikTok attention analysis"
+  },
+  {
+   "title": "Why I Rebuild Every Model From the Filing, Not the Summary",
+   "category": "Finance",
+   "source": "queue",
+   "id": 59,
+   "theme": "Apple valuation report"
+  },
+  {
+   "title": "The Auto Valuation Kit&#8217;s Real Job Is Catching My Own Mistakes",
+   "category": "Finance",
+   "source": "queue",
+   "id": 60,
+   "theme": "Orcen Capital auto valuation kit"
+  },
+  {
+   "title": "What a Multi-Agent Deal Swarm Taught Me About Coordination Cost",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 61,
+   "theme": "LangGraph M&A Deal Swarm"
+  },
+  {
+   "title": "OpsFlow and the Case for Narrow Agents",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 62,
+   "theme": "OpsFlow policy-bound agent"
+  },
+  {
+   "title": "Why PitMind Extracts Instead of Generates",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 63,
+   "theme": "PitMind pitch deck analyzer"
+  },
+  {
+   "title": "MatchMind and the Limits of Letting a Model Search",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 64,
+   "theme": "MatchMind matching engine"
+  },
+  {
+   "title": "The Adaptive Funding Engine&#8217;s Feedback Loop Is the Whole Point",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 65,
+   "theme": "Adaptive Funding Engine"
+  },
+  {
+   "title": "DeepBook Market OS: The Boring Ninety Percent",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 66,
+   "theme": "DeepBook Market OS"
+  },
+  {
+   "title": "What I Stopped Letting Agents Write Directly",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 67,
+   "theme": "OpsFlow write safety"
+  },
+  {
+   "title": "Planning and Execution Need Different Agents",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 68,
+   "theme": "LangGraph Deal Swarm architecture"
+  },
+  {
+   "title": "Schema Validation Fixed More Bugs Than Any Model Upgrade",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 69,
+   "theme": "PitMind/MatchMind/Deal Swarm reliability"
+  },
+  {
+   "title": "Why I Measure Latency Before I Measure Accuracy",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 70,
+   "theme": "multi-agent workflow latency"
+  },
+  {
+   "title": "What Three Years of Client Work Taught Me About Scope",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 71,
+   "theme": "Western Union/SeOnline/Jet Rose client work"
+  },
+  {
+   "title": "Why I Took the Cashier Job Before I Touched a Model",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 72,
+   "theme": "Western Union sub-agency cashier role"
+  },
+  {
+   "title": "What Switching Between Finance and Marketing Case Studies Taught Me About Audience",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 73,
+   "theme": "Kaktus Somabay/Explurger client work"
+  },
+  {
+   "title": "The Unglamorous Work Behind Every Portfolio Project",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 74,
+   "theme": "AeroShield KPI dashboard"
+  },
+  {
+   "title": "Why I Chase Certifications That Don&#8217;t Show Up in Interviews",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 75,
+   "theme": "Bloomberg/Risk & Audit/Tax certifications"
+  },
+  {
+   "title": "What a KPI Dashboard Taught Me About What Executives Actually Want",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 76,
+   "theme": "AeroShield KPI dashboard design"
+  },
+  {
+   "title": "Why I Stopped Using Templates for Market Expansion Work",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 77,
+   "theme": "Jet Rose US market expansion"
+  },
+  {
+   "title": "The Best Career Advice I Got Wasn&#8217;t About Skills",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 78,
+   "theme": "building in public career lesson"
+  },
+  {
+   "title": "Why the Finance Page and the Coding Page Live on the Same Site",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 79,
+   "theme": "site structure / dual-discipline identity"
+  },
+  {
+   "title": "What Doing Predictive Attention Analysis Taught Me About Hype Cycles",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 80,
+   "theme": "Coachella TikTok hype cycle analysis"
+  },
+  {
+   "title": "Altman Z-Score Works Until Management Knows It Exists",
+   "category": "Finance",
+   "source": "queue",
+   "id": 81,
+   "theme": "Scanner Altman Z-Score gaming"
+  },
+  {
+   "title": "A Composite Health Score Needs a Veto",
+   "category": "Finance",
+   "source": "queue",
+   "id": 82,
+   "theme": "Scanner composite score gating"
+  },
+  {
+   "title": "Piotroski F-Score Rewards Boring Improvement",
+   "category": "Finance",
+   "source": "queue",
+   "id": 83,
+   "theme": "Scanner Piotroski F-Score direction"
+  },
+  {
+   "title": "Credit Underwriting Starts With the Downside Case",
+   "category": "Finance",
+   "source": "queue",
+   "id": 84,
+   "theme": "Credit Analyst and Wells Fargo commercial simulations"
+  },
+  {
+   "title": "Treasury and Trade Solutions Is a Working Capital Story",
+   "category": "Finance",
+   "source": "queue",
+   "id": 85,
+   "theme": "Citi Treasury & Trade Solutions simulation"
+  },
+  {
+   "title": "Reading XBRL Taught Me That Tags Are Judgments",
+   "category": "Finance",
+   "source": "queue",
+   "id": 86,
+   "theme": "SEC EDGAR XBRL pipeline definitions"
+  },
+  {
+   "title": "Value at Risk Is a Statement About the Quiet Days",
+   "category": "Finance",
+   "source": "queue",
+   "id": 87,
+   "theme": "Goldman Sachs Risk simulation VaR"
+  },
+  {
+   "title": "Quant Research Starts With the Data Cleaning Log",
+   "category": "Finance",
+   "source": "queue",
+   "id": 88,
+   "theme": "J.P. Morgan Quantitative Research simulation"
+  },
+  {
+   "title": "Insurance Reserves Are Estimates You Can Audit",
+   "category": "Finance",
+   "source": "queue",
+   "id": 89,
+   "theme": "AIG Actuarial Analyst simulation reserves"
+  },
+  {
+   "title": "Intro Financial Accounting Still Explains Most Red Flags",
+   "category": "Finance",
+   "source": "queue",
+   "id": 90,
+   "theme": "Penn Financial Accounting course and Koch Accounting"
+  },
+  {
+   "title": "Explainability Is an Interface, Not a Model Property",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 91,
+   "theme": "MissionMind explainable AI"
+  },
+  {
+   "title": "Autonomy Needs a Plan-Versus-Actual Ledger",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 92,
+   "theme": "MissionMind plan vs actual tracking"
+  },
+  {
+   "title": "Shipping Outsette Taught Me the Pipeline Is the Product",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 93,
+   "theme": "Outsette daily briefings pipeline"
+  },
+  {
+   "title": "An AI Career Advisor Is Only as Good as Its Constraints",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 94,
+   "theme": "Outsette AI career advisor"
+  },
+  {
+   "title": "Two-Layer Hallucination Firewalls and What They Miss",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 95,
+   "theme": "MatchMind hallucination firewall"
+  },
+  {
+   "title": "Persona-Based Explanations Are a Prompt Contract",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 96,
+   "theme": "MatchMind five personas"
+  },
+  {
+   "title": "Free-Tier Cold Starts Taught Me to Design for Waking Up",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 97,
+   "theme": "Streamlit free-tier demos cold start"
+  },
+  {
+   "title": "Revocable Authority Is the Right Primitive for Agents",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 98,
+   "theme": "OpsFlow revocable authority on Sui"
+  },
+  {
+   "title": "Vendor Trust Scoring Is a Prior, Not a Verdict",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 99,
+   "theme": "OpsFlow vendor trust scoring and fraud detection"
+  },
+  {
+   "title": "Why Race Telemetry Made Me Distrust Smooth Forecasts",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 100,
+   "theme": "PitMind Race Forecast and live telemetry"
+  },
+  {
+   "title": "What My Internship at The 1525 Taught Me About Working Without Supervision",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 101,
+   "theme": "The 1525 internship and recommendation"
+  },
+  {
+   "title": "Redesigning Onboarding Beat Writing Another Sales Script",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 102,
+   "theme": "SeOnline onboarding redesign 35 percent"
+  },
+  {
+   "title": "What Studying at Hult Taught Me About Learning Across Disciplines",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 103,
+   "theme": "Hult Finance and Accounting student identity"
+  },
+  {
+   "title": "Forty-Two Simulations Taught Me How to Learn Fast, Not Deeply",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 104,
+   "theme": "Forage virtual job simulations"
+  },
+  {
+   "title": "Why I Take Courses Outside Finance",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 105,
+   "theme": "MoMA, Creative Thinking and Emotional Intelligence courses"
+  },
+  {
+   "title": "Thinking in Two Languages Changed How I Write Specs",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 106,
+   "theme": "Bilingual EN/ES builder"
+  },
+  {
+   "title": "What a Recommendation Can and Cannot Prove",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 107,
+   "theme": "Recommendation from The 1525 on portfolio"
+  },
+  {
+   "title": "Being Open to Opportunities Without Sounding Desperate",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 108,
+   "theme": "Open to finance and AI opportunities job search"
+  },
+  {
+   "title": "The Hidden Cost of Maintaining Eight Live Apps",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 109,
+   "theme": "Maintaining eight live apps portfolio"
+  },
+  {
+   "title": "What the Bloomberg Client Engagement Course Taught Me About Service",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 110,
+   "theme": "Bloomberg Client Engagement and Client Service simulations"
+  },
+  {
+   "title": "Revenue Quality Is the First Thing to Rot",
+   "category": "Finance",
+   "source": "queue",
+   "id": 111,
+   "theme": "Scanner revenue quality index signals",
+   "added": "2026-11-14",
+   "words": 305
+  },
+  {
+   "title": "When Bankruptcy Models Disagree, Read the Disagreement",
+   "category": "Finance",
+   "source": "queue",
+   "id": 112,
+   "theme": "Scanner Springate vs Zmijewski divergence",
+   "added": "2026-11-14",
+   "words": 301
+  },
+  {
+   "title": "Write the Bear Case Before You Fall for the Bull Case",
+   "category": "Finance",
+   "source": "queue",
+   "id": 113,
+   "theme": "Orcen Anti-Thesis Simulator bias module",
+   "added": "2026-11-14",
+   "words": 311
+  },
+  {
+   "title": "A Track Record You Cannot Quietly Edit",
+   "category": "Finance",
+   "source": "queue",
+   "id": 114,
+   "theme": "Orcen Analyst Calibration Ledger forecasting accuracy",
+   "added": "2026-11-14",
+   "words": 290
+  },
+  {
+   "title": "Every Valuation Needs a Narrative Bridge",
+   "category": "Finance",
+   "source": "queue",
+   "id": 115,
+   "theme": "Orcen Narrative Bridge story-to-numbers module",
+   "added": "2026-11-14",
+   "words": 294
+  },
+  {
+   "title": "Duplicate Payments Are a Controls Failure Before They Are Fraud",
+   "category": "Finance",
+   "source": "queue",
+   "id": 116,
+   "theme": "Tallyhound accounts payable payment controls",
+   "added": "2026-11-14",
+   "words": 291
+  },
+  {
+   "title": "A Membership Price Is a Bet on Utilization",
+   "category": "Finance",
+   "source": "queue",
+   "id": 117,
+   "theme": "Jet Rose membership pricing unit economics",
+   "added": "2026-11-14",
+   "words": 294
+  },
+  {
+   "title": "Payback Period Is the Number Operators Actually Believe",
+   "category": "Finance",
+   "source": "queue",
+   "id": 118,
+   "theme": "AeroShield payback period capital decisions",
+   "added": "2026-11-14",
+   "words": 296
+  },
+  {
+   "title": "Software Buyouts Live or Die on Retention",
+   "category": "Finance",
+   "source": "queue",
+   "id": 119,
+   "theme": "Vista Equity software private equity simulation",
+   "added": "2026-11-14",
+   "words": 293
+  },
+  {
+   "title": "Payment Networks Are Priced Like Toll Roads for a Reason",
+   "category": "Finance",
+   "source": "queue",
+   "id": 120,
+   "theme": "Mastercard payment network economics",
+   "added": "2026-11-14",
+   "words": 294
+  },
+  {
+   "title": "No Signal Never Means Nobody",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 121,
+   "theme": "Lifeline missing data handling in triage",
+   "added": "2026-11-14",
+   "words": 300
+  },
+  {
+   "title": "Let the Solver Solve and the Model Explain",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 122,
+   "theme": "Lifeline OR-Tools routing vs LLM reasoning",
+   "added": "2026-11-14",
+   "words": 290
+  },
+  {
+   "title": "A Skeptic Agent Is Worth Its Extra Cost",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 123,
+   "theme": "Tallyhound Skeptic adversarial verification agent",
+   "added": "2026-11-14",
+   "words": 287
+  },
+  {
+   "title": "Messy Exports Are the Real Input Format",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 124,
+   "theme": "Tallyhound accounting export ingestion",
+   "added": "2026-11-14",
+   "words": 285
+  },
+  {
+   "title": "Idempotency Is the Agent Property Nobody Demos",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 125,
+   "theme": "agent retries and duplicate side effects",
+   "added": "2026-11-14",
+   "words": 294
+  },
+  {
+   "title": "Prompts Deserve Diffs Like Any Other Code",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 126,
+   "theme": "prompt version control and regression",
+   "added": "2026-11-14",
+   "words": 284
+  },
+  {
+   "title": "Building a Market Console With No Backend",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 127,
+   "theme": "DeepBook Market OS client-side on-chain architecture",
+   "added": "2026-11-14",
+   "words": 282
+  },
+  {
+   "title": "Smart Contracts Make You Write Down the Rules You Were Hiding",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 128,
+   "theme": "Adaptive Funding milestone rules made explicit in Move",
+   "added": "2026-11-14",
+   "words": 282
+  },
+  {
+   "title": "Small Models for Narrow Jobs",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 129,
+   "theme": "IBM Granite model selection for focused tasks",
+   "added": "2026-11-14",
+   "words": 287
+  },
+  {
+   "title": "Fallbacks Should Fail Loudly",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 130,
+   "theme": "graceful degradation visibility in AI apps",
+   "added": "2026-11-14",
+   "words": 301
+  },
+  {
+   "title": "Winning in One Day Was Mostly About What We Left Out",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 131,
+   "theme": "Lifeline single-day hackathon scoping",
+   "added": "2026-11-14",
+   "words": 289
+  },
+  {
+   "title": "Selling Ice Cream in Winter Taught Me to Question the Premise",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 132,
+   "theme": "Far Out Ice Cream seasonal strategy",
+   "added": "2026-11-14",
+   "words": 282
+  },
+  {
+   "title": "A Loyalty Program Is Only as Good as Its Neighbors",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 133,
+   "theme": "Kaktus Somabay local partnership ecosystem",
+   "added": "2026-11-14",
+   "words": 283
+  },
+  {
+   "title": "Personas Are Hypotheses, Not Characters",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 134,
+   "theme": "Explurger persona mapping as testable assumptions",
+   "added": "2026-11-14",
+   "words": 291
+  },
+  {
+   "title": "The Mid-Sized Voice Usually Moves More People",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 135,
+   "theme": "GLP-1 mid-sized creators influence finding",
+   "added": "2026-11-14",
+   "words": 287
+  },
+  {
+   "title": "A Headline Metric Hides the Work That Earned It",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 136,
+   "theme": "The 1525 throughput metric and process",
+   "added": "2026-11-14",
+   "words": 293
+  },
+  {
+   "title": "What I Noticed Across Fifteen Different Firms",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 137,
+   "theme": "cross-firm patterns from Forage simulations",
+   "added": "2026-11-14",
+   "words": 289
+  },
+  {
+   "title": "What I Want to Have Shipped Before I Graduate",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 138,
+   "theme": "graduation timeline and shipping goals",
+   "added": "2026-11-14",
+   "words": 289
+  },
+  {
+   "title": "My Marketing Classes Made My Finance Tools Usable",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 139,
+   "theme": "marketing skills applied to explaining technical tools",
+   "added": "2026-11-14",
+   "words": 284
+  },
+  {
+   "title": "Awards Are Lagging Indicators",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 140,
+   "theme": "PitMind award as lagging indicator of habits",
+   "added": "2026-11-14",
+   "words": 290
+  },
+  {
+   "title": "The Bug Was in the Data, Not the Formula",
+   "category": "Finance",
+   "source": "queue",
+   "id": 141,
+   "theme": "Scanner XBRL tagging defect reconciliation",
+   "added": "2026-11-22",
+   "words": 297
+  },
+  {
+   "title": "The Price of Waiting for Confirmation",
+   "category": "Finance",
+   "source": "queue",
+   "id": 142,
+   "theme": "Scanner convergence rule adds detection lag",
+   "added": "2026-11-22",
+   "words": 294
+  },
+  {
+   "title": "Arithmetic You Can Rerun",
+   "category": "Finance",
+   "source": "queue",
+   "id": 143,
+   "theme": "Orcen YAML config reproducible valuation",
+   "added": "2026-11-22",
+   "words": 286
+  },
+  {
+   "title": "My Old Price Target Is Not Evidence",
+   "category": "Finance",
+   "source": "queue",
+   "id": 144,
+   "theme": "Orcen anchoring on prior targets",
+   "added": "2026-11-22",
+   "words": 289
+  },
+  {
+   "title": "A Screen Decides Where the Two Hours Go",
+   "category": "Finance",
+   "source": "queue",
+   "id": 145,
+   "theme": "The 1525 screening pipeline analyst time allocation",
+   "added": "2026-11-22",
+   "words": 283
+  },
+  {
+   "title": "Reconciliation Is the Oldest Control",
+   "category": "Finance",
+   "source": "queue",
+   "id": 146,
+   "theme": "Western Union cash reconciliation integrity",
+   "added": "2026-11-22",
+   "words": 292
+  },
+  {
+   "title": "Watching a DCF Move Showed Me Where Value Is Fragile",
+   "category": "Finance",
+   "source": "queue",
+   "id": 147,
+   "theme": "Manim DCF sensitivity animation and price risk",
+   "added": "2026-11-22",
+   "words": 283
+  },
+  {
+   "title": "If I Can&#8217;t State the Thesis in a Sentence, I Don&#8217;t Own It",
+   "category": "Finance",
+   "source": "queue",
+   "id": 148,
+   "theme": "Lynch know-why-you-own equity research clarity",
+   "added": "2026-11-22",
+   "words": 287
+  },
+  {
+   "title": "Margin Turns Being Right Into Being Early",
+   "category": "Finance",
+   "source": "queue",
+   "id": 149,
+   "theme": "DeepBook margin leverage and solvency",
+   "added": "2026-11-22",
+   "words": 289
+  },
+  {
+   "title": "Personal Finance Is Where Patience Gets Priced",
+   "category": "Finance",
+   "source": "queue",
+   "id": 150,
+   "theme": "Personal Finance course compounding patience",
+   "added": "2026-11-22",
+   "words": 285
+  },
+  {
+   "title": "Test the Approval Chain That Breaks Halfway",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 151,
+   "theme": "OpsFlow partial approval failure testing",
+   "added": "2026-11-22",
+   "words": 284
+  },
+  {
+   "title": "A Ranked List Reads as Authority",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 152,
+   "theme": "Lifeline ranking stating its own uncertainty",
+   "added": "2026-11-22",
+   "words": 289
+  },
+  {
+   "title": "Provenance Is a Receipt for Creative Work",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 153,
+   "theme": "StoryForge cryptographic provenance ledger",
+   "added": "2026-11-22",
+   "words": 286
+  },
+  {
+   "title": "Thirty-Nine Thousand Lines Started as One DCF",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 154,
+   "theme": "Orcen incremental growth Gall's law",
+   "added": "2026-11-22",
+   "words": 284
+  },
+  {
+   "title": "Make It Work Before You Make It Smart",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 155,
+   "theme": "Tallyhound rules-first before AI layer",
+   "added": "2026-11-22",
+   "words": 291
+  },
+  {
+   "title": "Resourcefulness on a Single Workstation",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 156,
+   "theme": "Lifeline on-device local inference",
+   "added": "2026-11-22",
+   "words": 289
+  },
+  {
+   "title": "Agent Graphs Should Fit in One Head",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 157,
+   "theme": "LangGraph explicit flows and bounded cognition",
+   "added": "2026-11-22",
+   "words": 286
+  },
+  {
+   "title": "Stop Asking Whether the Agent Understands",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 158,
+   "theme": "functional evaluation over anthropomorphizing agents",
+   "added": "2026-11-22",
+   "words": 288
+  },
+  {
+   "title": "Fan Mode Was Built by Taking Things Away",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 159,
+   "theme": "PitMind Fan mode design by subtraction",
+   "added": "2026-11-22",
+   "words": 291
+  },
+  {
+   "title": "Agent Plans Should Expire",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 160,
+   "theme": "replanning as new evidence arrives",
+   "added": "2026-11-22",
+   "words": 291
+  },
+  {
+   "title": "Why My GitHub Profile Rotates a Quote Every Day",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 161,
+   "theme": "curated daily quote rotation habit",
+   "added": "2026-11-22",
+   "words": 295
+  },
+  {
+   "title": "Deep Work Is Scheduled, Not Scavenged",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 162,
+   "theme": "scheduled deep work calendar habit",
+   "added": "2026-11-22",
+   "words": 290
+  },
+  {
+   "title": "One Kick Ten Thousand Times",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 163,
+   "theme": "drill repetition rebuilding DCF from memory",
+   "added": "2026-11-22",
+   "words": 288
+  },
+  {
+   "title": "Rejections Are Data, Not Verdicts",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 164,
+   "theme": "internship application pipeline rewrite habit",
+   "added": "2026-11-22",
+   "words": 289
+  },
+  {
+   "title": "Making My Impact Last After I Left",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 165,
+   "theme": "The 1525 handing off pipeline to interns",
+   "added": "2026-11-22",
+   "words": 284
+  },
+  {
+   "title": "Strong Without Being Pushy",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 166,
+   "theme": "SeOnline remote negotiation tone",
+   "added": "2026-11-22",
+   "words": 285
+  },
+  {
+   "title": "Every Campaign Is Carried One Small Stone at a Time",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 167,
+   "theme": "Western Union Father's Day event internship",
+   "added": "2026-11-22",
+   "words": 288
+  },
+  {
+   "title": "Changing Direction Before Changing Destination",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 168,
+   "theme": "career direction toward agentic AI finance roles",
+   "added": "2026-11-22",
+   "words": 282
+  },
+  {
+   "title": "Patience With Myself While Learning Two Fields",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 169,
+   "theme": "self-patience learning finance and AI together",
+   "added": "2026-11-22",
+   "words": 293
+  },
+  {
+   "title": "Building the Platform I Wanted to Use",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 170,
+   "theme": "Outsette inventing the student tool",
+   "added": "2026-11-22",
+   "words": 286
+  },
+  {
+   "title": "Twenty People, One Reply Each",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 171,
+   "theme": "FARO, crash safety"
+  },
+  {
+   "title": "The Receipt Comes Before the Verdict",
+   "category": "Finance",
+   "source": "queue",
+   "id": 172,
+   "theme": "True-Cost Switcher, unknown costs"
+  },
+  {
+   "title": "Nomás Me Baño",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 173,
+   "theme": "Vuelta, speech recognition in Spanish"
+  },
+  {
+   "title": "The Bigger Model Lost",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 174,
+   "theme": "FARO, model size against harm"
+  },
+  {
+   "title": "The Rule I Couldn’t Find",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 175,
+   "theme": "Llegué, checking official sources"
+  },
+  {
+   "title": "A Good Surprise and a Falling Price",
+   "category": "Finance",
+   "source": "queue",
+   "id": 176,
+   "theme": "Night Desk, earnings reactions"
+  },
+  {
+   "title": "It Broke at My Own Counter",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 177,
+   "theme": "Vuelta, load testing"
+  },
+  {
+   "title": "I Kept the Bad Scores",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 178,
+   "theme": "Llegué and Rebound, publishing failures"
+  },
+  {
+   "title": "Seventeen of Eighteen",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 179,
+   "theme": "Rebound, second opinions that agree"
+  },
+  {
+   "title": "My Model Owed Twenty-One Goals",
+   "category": "Finance",
+   "source": "queue",
+   "id": 180,
+   "theme": "Performance Passport, calibration"
+  },
+  {
+   "title": "The Default Setting Cost Two Days",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 181,
+   "theme": "Rebound, privacy filter defaults"
+  },
+  {
+   "title": "Fee Waivers Have an End Date",
+   "category": "Finance",
+   "source": "queue",
+   "id": 182,
+   "theme": "True-Cost Switcher, temporary prices"
+  },
+  {
+   "title": "Open the Door and It Stops",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 183,
+   "theme": "By Ear, safe failures"
+  },
+  {
+   "title": "A Town in Three and a Half Megabytes",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 184,
+   "theme": "Llegué, limits and craft"
+  },
+  {
+   "title": "One day late",
+   "category": "Big",
+   "source": "essays/big.json",
+   "theme": "Llegué, margin of safety in days"
+  },
+  {
+   "title": "The average got better",
+   "category": "Big",
+   "source": "essays/big.json",
+   "theme": "Rebound, averages that hide a group"
+  },
+  {
+   "title": "Right answer, wrong plan",
+   "category": "Big",
+   "source": "essays/big.json",
+   "theme": "Vuelta, the second half of the sentence"
+  },
+  {
+   "title": "Two emails",
+   "category": "Big",
+   "source": "essays/big.json",
+   "theme": "FARO, asking instead of guessing"
+  }
+ ]
 }
