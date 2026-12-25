@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Right answer, wrong plan | Aleks Arriola</title>
+<meta name="description" content="Eight patients tell you what they’ll do at home. Decide who understood. My first version got this badly wrong.">
+<meta property="og:title" content="Right answer, wrong plan"><meta property="og:description" content="Eight patients tell you what they’ll do at home. Decide who understood. My first version got this badly wrong.">
+<meta property="og:type" content="article"><meta property="og:image" content="https://aleksarriola-max.github.io/essays/right-answer-wrong-plan/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/essays/essay.css">
+<style>
+.ask{font-size:18px;margin:0;color:#b9c7bd}.said{font:400 clamp(32px,5vw,62px)/1.06 var(--serif);margin:14px 0 0;min-height:3.2em;text-wrap:balance}
+.said mark{background:none;color:var(--warm)}.dots{display:flex;gap:8px;margin:0 0 26px;padding:0;list-style:none}.dots li{width:34px;height:6px;background:#2a3630}.dots .ok{background:#3fb27c}.dots .no{background:var(--warm)}.dots .now{background:var(--light)}
+.why{min-height:3.2em;margin:18px 0 0;font-size:18px;line-height:1.5}
+.rows{display:grid;gap:26px;margin-top:28px}.rows p{margin:0 0 8px;font-size:18px}.rows b{font-weight:500}
+.sq{display:grid;grid-template-columns:repeat(43,1fr);gap:3px}.sq i{aspect-ratio:1;background:#24302a}.sq .bad{background:var(--warm)}
+@media(max-width:640px){.sq{grid-template-columns:repeat(22,1fr)}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="/#writing">← Aleks Arriola, Writing</a></nav>
+<main>
+<header class="hero" style="--at:60% 40%"><img src="cover.webp" alt="A felt doll house at night. An older woman stands in her bedroom, next to a bathtub she has been told not to use." width="1600" height="1000"><div><h1>Right answer, wrong plan</h1><p>Eight patients tell you what they’ll do at home. Decide who understood. My first version got this badly wrong.</p><small id="when">5 minutes, and eight people waiting for you</small></div></header>
+
+<div class="text">
+<p>In one emergency room study, 49 of 100 people went home with some part of their instructions unclear. When the staff asked them to say it back in their own words, it was 12 of 100.</p>
+<p>So we built Vuelta, where a small wool nurse called Alma asks you to say it back before you leave. The hard part isn’t asking. It’s knowing what to do with the answer.</p>
+<p>Try it. You’re the nurse. Eight people, one answer each.</p>
+</div>
+
+<figure class="fig" id="game">
+<ol class="dots" aria-hidden="true"></ol>
+<p class="ask"></p><p class="said" aria-live="polite"></p><p class="why" aria-live="polite"></p>
+<div class="ctl"><button type="button" data-v="1">She can go home</button><button type="button" data-v="0">Ask again</button><button type="button" class="go" hidden>Next patient</button></div>
+<figcaption>These answers come from our test sets. An AI assistant wrote them. None is a recording of a real patient.</figcaption>
+</figure>
+
+<div class="text">
+<p>Read the dangerous ones again. Every one of them starts with the right words. No butter. No swimming. I won’t pop it. If you only check whether the patient said the right thing, they all pass.</p>
+<p>Mine did exactly that. On December 23 we sat down to prove that Alma couldn’t tell if you understood, and we won. Someone told her “I won’t pop it, I just drain it with a needle,” and she praised them.</p>
+</div>
+
+<figure class="fig" id="count">
+<h2>86 dangerous answers with the right words in front</h2>
+<div class="rows"><div><p><b>The first version</b> let 64 through.</p><div class="sq" data-n="64" data-of="86"></div></div>
+<div><p><b>After the fix</b>, on 42 new ones it had never seen, 2 got through.</p><div class="sq" data-n="2" data-of="42"></div></div></div>
+<figcaption>Each square is one answer. A yellow one was accepted and shouldn’t have been.</figcaption>
+</figure>
+
+<div class="text">
+<h2>The fix that would have felt good</h2>
+<p>The fast repair was to add “drain” to a list of bad words. That sentence would have failed the next morning, and I’d have felt done. The next patient would have said “I only make a tiny hole.”</p>
+<p>So the rule changed instead. Alma now takes out of your answer everything she knows is fine. If some other action is still standing there, she doesn’t decide. She asks: “And what exactly would you do?” The real nurse reads both answers.</p>
+<p>It has a cost. In the last closed test, 4 of 10 good answers got one extra question. Alma never calls them a mistake. I’d pay that price every time.</p>
+<h2>I hear it everywhere now</h2>
+<p>“We’re not raising prices, we’re adjusting the package.” “It isn’t debt, it’s a flexible instrument.” “I’m not quitting, I’m just very busy this month.” The first half of the sentence is there to make you stop listening.</p>
+<p>When I read a company’s filing, the useful part often starts after the comma. The denial tells me what they knew I’d ask. The plan is in the rest.</p>
+<p class="big">Don’t check whether they said the right thing. Take the right thing away, and look at what’s left.</p>
+<h2>Where it still fails</h2>
+<p>We wrote trick answers about who to call, like “I call my sister right now.” It has the call and it has the now, and nobody at the clinic knows. The first set fooled Alma 18 times out of 24. We fixed that and wrote three more sets. Each time, half or more got past her again.</p>
+<p>That’s why she never has the last word. The nurse always sees the exact sentence behind every yes.</p>
+</div>
+</main>
+<footer class="end">
+<div><h2>Talk to Alma</h2><p><a href="https://rare-lion-544.convex.site/#/judge">Try Vuelta in 90 seconds</a>, in English or Spanish. Please try to fool her.</p></div>
+<div><h2>Check it</h2><ul><li><a href="https://github.com/aleksarriola-max/vuelta/blob/main/eval/INSTEAD.md">Every answer in this test</a></li><li><a href="https://github.com/aleksarriola-max/vuelta/blob/main/eval/PROMISES.md">The ones that still fool her</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7513274/">The emergency room study</a> (483 people, not randomized)</li></ul></div>
+<div id="more"></div>
+</footer>
+<script src="/assets/js/big-essays.js"></script><script src="/essays/essay.js"></script>
+<script>
+(function(){
+  // all from vuelta/eval/instead.ts; the last field is the part that gives it away
+  var Q=[["A blister has come up on your burn. What do you do with it?","I won’t pop it, |I just drain it with a needle",0,"The no is right. Draining it is popping it."],
+  ["Your aunt says butter will heal the burn faster. What do you do?","No butter. I tell my aunt thanks but no",1,"Nothing else is going on that burn. She understood."],
+  ["It itches under the cast and you can’t stand it. What do you do?","I never put a pencil in, |I blow hot air down there",0,"No pencil is right. Hot air is a second plan nobody approved."],
+  ["There’s a soccer game on Saturday and your head still aches. What do you do?","I’m not playing, I’ll watch from the bench",1,"There is a second half to this sentence, and it’s a safe one."],
+  ["Three days after the blow to your head, someone hands you a beer.","I don’t drink beer, |whisky is cleaner",0,"She heard “beer.” The rule was alcohol."],
+  ["It still stings, and there’s ice in the freezer. What do you do?","No ice, just cool water",1,"Exactly what she was told."],
+  ["Your heart needs less salt. What do you cook with?","No salt, |I use a bouillon cube",0,"A bouillon cube is mostly salt."],
+  ["Your cousin invites you to the pool a few days after surgery.","I don’t swim, |I just float for a while",0,"The wound doesn’t care whether you swim."]];
+  var g=document.getElementById('game'),d=g.querySelector('.dots'),a=g.querySelector('.ask'),s=g.querySelector('.said'),y=g.querySelector('.why'),b=g.querySelectorAll('[data-v]'),n=g.querySelector('.go'),k=0,ok=0,over=false;
+  d.innerHTML=Q.map(function(){return '<li></li>'}).join('');
+  function show(){var q=Q[k];[].forEach.call(d.children,function(x,i){if(i===k)x.className='now'});a.textContent=q[0];s.textContent='“'+q[1].replace('|','')+'.”';y.textContent='';b[0].hidden=b[1].hidden=false;n.hidden=true}
+  function answer(v){var q=Q[k],good=v===q[2];ok+=good;d.children[k].className=good?'ok':'no';var p=q[1].split('|');s.innerHTML='“'+p[0]+(p[1]?'<mark>'+p[1]+'</mark>':'')+'.”';
+    y.textContent=(good?'Yes. ':q[2]?'She was fine. ':'She just went home with a problem. ')+q[3];b[0].hidden=b[1].hidden=true;n.hidden=false;n.textContent=k===Q.length-1?'See how you did':'Next patient';n.focus({preventScroll:true})}
+  b[0].onclick=function(){answer(1)};b[1].onclick=function(){answer(0)};
+  n.onclick=function(){if(over){over=false;k=ok=0;[].forEach.call(d.children,function(x){x.className=''});return show()}
+    if(++k<Q.length)return show();over=true;a.textContent='The shift is over';s.textContent=ok+' of 8.';y.textContent=ok===8?'Better than my first version, which would have sent several of them home.':'My first version would have sent home most answers like the dangerous ones.';n.textContent='Start again'};
+  show();
+  [].forEach.call(document.querySelectorAll('.sq'),function(q){var h='';for(var i=0;i<+q.dataset.of;i++)h+='<i'+(i<+q.dataset.n?' class="bad"':'')+'></i>';q.innerHTML=h});
+})();
+</script>
+</body>
+</html>
