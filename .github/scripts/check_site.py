@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 errors=[]
-html=sorted(glob.glob('*.html') + glob.glob('projects/**/index.html', recursive=True))
+html=sorted(glob.glob('*.html') + glob.glob('projects/**/index.html', recursive=True) + glob.glob('essays/*/index.html') + glob.glob('minute/index.html'))
 for f in html:
     c=open(f,encoding='utf-8').read()
     # 1) local file references must exist

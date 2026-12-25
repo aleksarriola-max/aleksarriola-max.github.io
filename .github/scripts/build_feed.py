@@ -18,6 +18,13 @@ for e in essays:
     except Exception: dt=datetime(2026,1,1,tzinfo=timezone.utc)
     items.append((int(e['id']),e['title'],e['tag'],desc,dt))
 
+# the Sunday essays have a page of their own
+big=[b for b in json.load(open('essays/big.json',encoding='utf-8')) if b.get('date')]
+for b in big: items.append((b['slug'],b['title'],'Sunday essay',b['summary'],datetime.strptime(b['date'],"%B %d, %Y").replace(tzinfo=timezone.utc)))
+items.sort(key=lambda i:i[4],reverse=True)
+to_iso=lambda d: datetime.strptime(d,'%B %d, %Y').date().isoformat()
+link=lambda n: f'{SITE}/#essay-{n}' if isinstance(n,int) else f'{SITE}/essays/{n}/'
+
 def esc(s): return html.escape(s,quote=True)
 rss=['<?xml version="1.0" encoding="UTF-8"?>',
      '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">','<channel>',
@@ -29,7 +36,7 @@ rss=['<?xml version="1.0" encoding="UTF-8"?>',
      f'<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>']
 for num,title,cat,desc,dt in items:
     rss+=['<item>',f'<title>{esc(title)}</title>',
-          f'<link>{SITE}/#essay-{num}</link>',
+          f'<link>{link(num)}</link>',
           f'<guid isPermaLink="false">essay-{num}</guid>',
           f'<category>{esc(cat)}</category>',
           f'<pubDate>{format_datetime(dt)}</pubDate>',
@@ -43,10 +50,11 @@ pages=sorted(p for p in glob.glob('*.html')
              if 'http-equiv="refresh"' not in open(p,encoding='utf-8').read())
 today=datetime.now(timezone.utc).date().isoformat()
 sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for b in big: sm+=['<url>',f"<loc>{SITE}/essays/{b['slug']}/</loc>",f'<lastmod>{to_iso(b["date"])}</lastmod>','<priority>0.9</priority>','</url>']
 for p in pages:
     loc=f"{SITE}/" if p=='index.html' else f"{SITE}/{p}"
     pri='1.0' if p=='index.html' else '0.7'
     sm+=['<url>',f'<loc>{loc}</loc>',f'<lastmod>{today}</lastmod>',f'<priority>{pri}</priority>','</url>']
-sm+=['</urlset>']
+sm+=['<url>',f'<loc>{SITE}/minute/</loc>','<priority>0.9</priority>','</url>','</urlset>']
 open('sitemap.xml','w',encoding='utf-8').write('\n'.join(sm))
 print(f"feed.xml: {len(items)} items | sitemap.xml: {len(pages)} pages")
