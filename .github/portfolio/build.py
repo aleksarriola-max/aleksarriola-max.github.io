@@ -85,6 +85,7 @@ def main():
         for a in ('summary','kicker'):
             if p.get(a+'_es'): es[p[a]]=p[a+'_es']
     js=('/* Generated from portfolio/projects/*.json by .github/portfolio/build.py. Edit those files instead. */\n'
+        'window.PROJECT_TOOLS = '+json.dumps({p['slug']:p['tools'] for p in ready if p.get('tools')},ensure_ascii=False)+';\n'
         'window.PROJECTS_ES = '+json.dumps(es,ensure_ascii=False,indent=1)+';\n'
         '(function (list) {\n  var P = window.PORTFOLIO; if (!P || !P.coding) return;\n'
         '  var have = {}; P.coding.forEach(function (c) { have[c.slug] = 1; });\n'

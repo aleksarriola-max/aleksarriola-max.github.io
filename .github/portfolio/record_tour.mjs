@@ -58,7 +58,15 @@ async function tour(browser,slug){
   const res=await page.goto(url,{waitUntil:'load',timeout:90000});
   if(res&&res.status()>=400)throw new Error(`${url} answered ${res.status()}`);
   await sleep(cfg.tour?.settle??5000);
-  const steps=cfg.tour?.steps?.length?cfg.tour.steps:[{say:cfg.title},{wait:2500},{scroll:700},{scroll:700},{scroll:700},{wait:1200}];
+  let steps=cfg.tour?.steps;
+  if(!steps?.length){   // nobody wrote a tour: show the top, then stop at the page's own headings
+    const heads=await page.evaluate(()=>{const o=[];let y=250;for(const h of document.querySelectorAll('h2,h3')){const t=h.innerText.trim().replace(/\s+/g,' '),r=h.getBoundingClientRect(),p=r.top+scrollY;if(r.height&&t.length>2&&t.length<70&&p-y>180){o.push([t,p]);y=p;}}return o.slice(0,4);});
+    const line=(cfg.summary||cfg.title).match(/^.*?[.!?](?=\s|$)/)?.[0]||cfg.summary||cfg.title;
+    steps=[{say:line.length<95?line:cfg.title,wait:3500,poster:true}];let y=0;
+    for(const[t,p]of heads){steps.push({say:t,scroll:Math.round(p-120-y),wait:2300});y=p-120;}
+    if(!heads.length)steps.push({scroll:500,wait:1500},{scroll:500,wait:1500});
+    steps.push({say:cfg.title,to:'css=body',wait:1500});
+  }
   const tmp=mkdtempSync(path.join(os.tmpdir(),'frames-'));const frames=[];
   let posterDone=false,rolling=false,film=0;const FPS=15;
   const cut=async()=>{await page.clock.fastForward(1000/FPS);const n=`${tmp}/${String(frames.length).padStart(5,'0')}.jpg`;await page.screenshot({path:n,type:'jpeg',quality:88,timeout:120000});frames.push([n,film]);film+=1/FPS;};
