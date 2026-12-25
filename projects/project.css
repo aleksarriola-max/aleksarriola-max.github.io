@@ -27,3 +27,7 @@ ol li + li { margin-top: .75rem; }
 /* The project's box from the vault on the home page */
 .box { width: 230px; aspect-ratio: 480 / 566; background-size: cover; margin: 0 0 1.5rem; box-shadow: 0 30px 60px -24px #000, 0 0 0 1px #2f4238; }
 @media (min-width: 800px) { .box { float: right; width: 300px; margin: 0 0 1.5rem 3rem; } header::after { content: ""; display: block; clear: both; } }
+/* A project without its own object: its video plays on the little screen */
+.box.has-screen { position: relative; }
+.box.has-screen video { position: absolute; left: 25.6%; top: 32.2%; width: 55.4%; height: 26.8%; object-fit: cover; border: 0; background: #0e1211; }
+.box.has-screen i { position: absolute; inset: 0; background-size: cover; }
