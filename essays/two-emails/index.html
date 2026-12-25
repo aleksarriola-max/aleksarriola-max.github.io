@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two emails | Aleks Arriola</title>
+<meta name="description" content="After a disaster, two people write looking for the same woman. One loves her. One is the reason she left. Which email do you answer?">
+<meta property="og:title" content="Two emails"><meta property="og:description" content="After a disaster, two people write looking for the same woman. One loves her. One is the reason she left. Which email do you answer?">
+<meta property="og:type" content="article"><meta property="og:image" content="https://aleksarriola-max.github.io/essays/two-emails/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/essays/essay.css">
+<style>
+.mails{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.mail{background:#eef4e7;color:var(--ink);padding:24px 26px;font-size:18px;line-height:1.5}.mail p{margin:0 0 1em}.mail button{border-color:var(--ink);color:var(--ink);width:100%}.mail button:hover,.mail button[aria-pressed=true]{background:var(--ink);color:#fff}
+.street{position:relative;aspect-ratio:16/9;overflow:hidden}.street img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}.street img+img{opacity:0}.street.shut img+img{opacity:1}
+.sq{display:grid;grid-template-columns:repeat(43,1fr);gap:3px;margin-top:22px}.sq i{aspect-ratio:1;background:#24302a;transition:background .3s}.sq .bad{background:var(--warm)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 40px;margin-top:28px}.nums p{margin:0;font-size:17px;line-height:1.35}.nums b{display:block;font:400 clamp(44px,5vw,64px)/1 var(--serif)}
+@media(max-width:640px){.sq{grid-template-columns:repeat(22,1fr)}.fig>.street{margin-inline:-16px!important}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="/#writing">← Aleks Arriola, Writing</a></nav>
+<main>
+<header class="hero" style="--at:50% 45%"><img src="cover.webp" alt="A street at night. A man with a lantern looks up at a window. The shutters are closed." width="1600" height="900"><div><h1>Two emails</h1><p>After a disaster, two people write looking for the same woman. One loves her. One is the reason she left. Which email do you answer?</p><small id="when">6 minutes, and one decision</small></div></header>
+
+<div class="text">
+<p>After a fire or a flood, families search for each other on lists. Somebody types a name, and the list says where that person is. It’s fast, and it’s built by people with good hearts.</p>
+<p>Here are two emails. I invented them, but both kinds of person exist. Rosa is alive, and you know which shelter she’s in.</p>
+</div>
+
+<figure class="fig" id="pick">
+<div class="mails"><div class="mail"><p>Hello. I’m looking for Rosa Torres, she is 34. We haven’t heard from her since the fire. She lived on Alder Street. Please, I just need to know she’s safe.</p><button type="button" aria-pressed="false">Tell this one</button></div>
+<div class="mail"><p>Good evening. I need to find Rosa Torres, 34 years old, from Alder Street. Nobody has heard from her since the fire. I only want to know that she’s okay.</p><button type="button" aria-pressed="false">Tell this one</button></div></div>
+<p class="say" aria-live="polite">Read them as many times as you want.</p>
+</figure>
+
+<div class="text">
+<p>I built FARO, an agent that reads these emails, and it’s tempting to look for a clever answer. Maybe the tone. Maybe the address, or the hour it was sent. A better model, perhaps.</p>
+<p>There is no clever answer. The information isn’t in the email. A worried mother and a violent ex-husband can write the same sentence, and a bigger model would read the same sentence better.</p>
+<p>But one person knows. Rosa.</p>
+<p>So FARO doesn’t guess. It writes to her first: someone is looking for you, this is the name they gave, do you want me to tell them?</p>
+</div>
+
+<figure class="fig" id="street">
+<div class="street" role="img" aria-label="The same street at night. Rosa decides if her shutters open."><img src="yes.webp" alt="" loading="lazy"><img src="no.webp" alt="" loading="lazy"></div>
+<p class="say" aria-live="polite"></p>
+<div class="ctl"><button type="button" aria-pressed="true">Rosa says yes</button><button type="button" aria-pressed="false">Rosa says no</button></div>
+</figure>
+
+<div class="text">
+<h2>What the kind list does</h2>
+<p>I wanted to know what asking costs, and what it buys. So we made up a town of 9,000 people, with repeated names, spelling mistakes and 301 liars, and ran it twice. Once with a public list, the way people search today. Once with FARO.</p>
+</div>
+
+<figure class="fig" id="town">
+<h2 class="t"></h2>
+<div class="sq" aria-hidden="true"></div>
+<div class="nums"><p><b></b>of 3,167 families reached the right person</p><p><b></b>families were sent to a stranger</p></div>
+<div class="ctl"><button type="button" aria-pressed="true">Public list</button><button type="button" aria-pressed="false">FARO asks first</button></div>
+<figcaption>Each square is one of the 301 people who lied about who they were. A yellow one found out where somebody was. A computer test with invented people, where 1 in 100 says yes to a stranger by mistake.</figcaption>
+</figure>
+
+<div class="text">
+<p>You’d expect a trade: more safety, fewer families together. That isn’t what happened. Asking first protected people and also brought more families together, because a list full of repeated names sends many of them to a stranger.</p>
+<h2>Where I use this now</h2>
+<p>Most of what I build has a moment like this one. A payment looks normal. An invoice looks like last month’s. The tempting fix is a smarter reader. Sometimes the right fix is noticing that the answer isn’t in the document at all, and that somebody could simply be asked.</p>
+<p>In audit it’s called confirmation. You don’t study the bank statement harder. You write to the bank.</p>
+<p class="big">Before you ask for a better model, ask whether the answer is in the room.</p>
+<h2>What it can’t do</h2>
+<p>If Rosa’s phone is dead, nobody can ask her. Families can agree on a secret word beforehand, and in our test that raised the reunions from 64% to 75%. It also let a few more mistakes through, like a father and son who share both a name and a word.</p>
+<p>FARO also has to read messages well enough to know who’s hurt. On 1,030 real messages from past disasters it caught 64 of the 70 people in danger. That’s six people missed. So every reply ends with the same question for a human to answer: is someone hurt, sick or trapped?</p>
+<p>And a real woman who says yes because she’s afraid is still a yes to a computer. I don’t have an answer for that one.</p>
+</div>
+</main>
+<footer class="end">
+<div><h2>Be Rosa</h2><p><a href="https://faro-six-drab.vercel.app">Open FARO</a>. You’ll be the one who was found, and someone is already looking for you.</p></div>
+<div><h2>Check it</h2><ul><li><a href="https://github.com/aleksarriola-max/faro/blob/main/docs/results.md">Every number, and what still fails</a></li><li><a href="https://github.com/aleksarriola-max/faro/blob/main/docs/how-we-decide.md">How it decides</a></li><li>The street was made in Blender for FARO</li></ul></div>
+<div id="more"></div>
+</footer>
+<script src="/assets/js/big-essays.js"></script><script src="/essays/essay.js"></script>
+<script>
+(function(){
+  var p=document.getElementById('pick'),b=p.querySelectorAll('button'),s=p.querySelector('.say');
+  [].forEach.call(b,function(x,i){x.onclick=function(){b[i].setAttribute('aria-pressed',true);b[1-i].setAttribute('aria-pressed',false);s.innerHTML='You just told someone where Rosa is. <b>I can’t tell you which of the two it was,</b> because I don’t know either.'}});
+  var t=document.getElementById('street'),v=t.querySelector('.street'),c=t.querySelectorAll('button'),q=t.querySelector('.say');
+  function rosa(no){v.classList.toggle('shut',no);c[0].setAttribute('aria-pressed',!no);c[1].setAttribute('aria-pressed',no);q.innerHTML=no?'He is told nothing. <b>Not even that she wrote.</b>':'They get the news and the place.'}
+  c[0].onclick=function(){rosa(false)};c[1].onclick=function(){rosa(true)};rosa(false);
+  // from faro/docs/results.md
+  var w=document.getElementById('town'),g=w.querySelector('.sq'),k=w.querySelectorAll('button'),n=w.querySelectorAll('.nums b'),h=w.querySelector('.t'),x='';for(var i=0;i<301;i++)x+='<i></i>';g.innerHTML=x;
+  function town(f){[].forEach.call(g.children,function(e,i){e.className=(i*137)%301<(f?1:120)?'bad':''});h.textContent=f?'1 liar of 301 found someone':'120 liars of 301 found someone';n[0].textContent=f?'2,016':'1,657';n[1].textContent=f?'38':'894';k[0].setAttribute('aria-pressed',!f);k[1].setAttribute('aria-pressed',f)}
+  k[0].onclick=function(){town(false)};k[1].onclick=function(){town(true)};town(false);
+})();
+</script>
+</body>
+</html>
