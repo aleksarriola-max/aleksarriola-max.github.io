@@ -5,7 +5,8 @@
   "tag": "Risk",
   "minutes": 6,
   "summary": "A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.",
-  "date": "December 24, 2026"
+  "date": "December 24, 2026",
+  "project": "llegue"
  },
  {
   "slug": "two-emails",
@@ -13,7 +14,17 @@
   "tag": "AI Systems",
   "minutes": 6,
   "summary": "After a disaster, two people write looking for the same woman. One loves her. One is the reason she left. Which email do you answer?",
-  "date": ""
+  "date": "",
+  "project": "faro"
+ },
+ {
+  "slug": "the-cheaper-fund",
+  "title": "The cheaper fund",
+  "tag": "Finance",
+  "minutes": 6,
+  "summary": "Moving $50,000 to a fund that charges eight times less can take almost five years to pay off. Or 22 days. Print both receipts.",
+  "date": "",
+  "project": "true-cost-switcher"
  },
  {
   "slug": "the-average-got-better",
@@ -21,7 +32,8 @@
   "tag": "Data",
   "minutes": 6,
   "summary": "I kept adding clinics to a shared model. The main number improved almost four times. A small group paid for it.",
-  "date": ""
+  "date": "",
+  "project": "rebound"
  },
  {
   "slug": "right-answer-wrong-plan",
@@ -29,6 +41,7 @@
   "tag": "AI Systems",
   "minutes": 5,
   "summary": "Eight patients tell you what they’ll do at home. Decide who understood. My first version got this badly wrong.",
-  "date": ""
+  "date": "",
+  "project": "vuelta"
  }
 ]

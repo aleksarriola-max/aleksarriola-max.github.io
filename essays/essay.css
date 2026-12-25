@@ -42,5 +42,5 @@ button:hover,button[aria-pressed=true]{background:var(--light);color:var(--ink)}
 button.go{background:var(--warm);border-color:var(--warm);color:#1c1505}button.go:hover{background:#f3c67b}
 .end{border-top:1px solid #b9c4bb;max-width:1080px;margin:0 auto;padding:36px 20px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 48px;font-size:17px;line-height:1.5}
 .end h2{font-size:26px;margin-bottom:8px}.end p{margin:0 0 .6em}.end ul{margin:0;padding:0;list-style:none}.end li{padding:5px 0}
-@media(max-width:640px){body{font-size:18px}.hero{min-height:84svh}}
+@media(max-width:640px){body{font-size:18px}.hero{min-height:84svh}.hero::after{background:linear-gradient(to top,rgba(7,10,9,.97) 0,rgba(7,10,9,.9) 42%,transparent 72%),linear-gradient(rgba(7,10,9,.7),transparent 90px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
