@@ -1300,7 +1300,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
       <article data-reveal="1" class="blueprint" style="background:var(--lilac);border-color:var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(24px,3.4vw,44px);margin-bottom:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <div id="{{ latest.anchor }}"><div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Latest short one · {{ latest.tag }} · {{ latest.date }}</div><h2 style="margin:0;font-size:clamp(32px,3.6vw,48px);line-height:0.98">{{ latest.title }}</h2></div>
-        <div style="grid-column:{{ latestSpan }};min-width:0"><sc-for list="{{ latest.body }}" as="para" hint-placeholder-count="3"><p style="font-size:16px;line-height:1.65;text-wrap:pretty">{{ para }}</p></sc-for></div>
+        <div style="grid-column:{{ latestSpan }};min-width:0"><sc-for list="{{ latest.body }}" as="para" hint-placeholder-count="3"><p style="font-size:16px;line-height:1.65;text-wrap:pretty">{{ para }}</p></sc-for><sc-if value="{{ latest.projHref }}" hint-placeholder-val="{{ false }}"><p style="margin:0"><a href="{{ latest.projHref }}" style="color:var(--ink);font-size:16px;text-underline-offset:4px">{{ latest.projName }} →</a></p></sc-if></div>
       </article>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px"><sc-for list="{{ essayChips }}" as="c" hint-placeholder-count="4"><button class="btn" sc-camel-on-click="{{ c.go }}" style="background:{{ c.bg }};color:{{ c.fg }};border-color:{{ c.bd }}">{{ c.label }}</button></sc-for></div>
       <div style="border-top:1px solid var(--color-text)">
@@ -1316,7 +1316,7 @@ input[type=range]{accent-color:var(--coral);width:100%}
             <div style="padding:4px 0 28px {{ essayIndent }};max-width:760px">
               <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-neutral-700);margin-bottom:12px">{{ e.tag }} · {{ e.date }}</div>
               <sc-for list="{{ e.body }}" as="para" hint-placeholder-count="3"><p style="font-size:16px;line-height:1.7;margin:0 0 14px;text-wrap:pretty">{{ para }}</p></sc-for>
-              <a href="#{{ e.anchor }}" style="font-size:13px">Link to this essay</a>
+              <div style="display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px"><sc-if value="{{ e.projHref }}" hint-placeholder-val="{{ false }}"><a href="{{ e.projHref }}">{{ e.projName }} →</a></sc-if><a href="#{{ e.anchor }}">Link to this essay</a></div>
             </div>
           </sc-if>
           </div>
@@ -1807,7 +1807,7 @@ class Component extends DCLogic {
     const MON = { January: 'Jan', February: 'Feb', March: 'Mar', April: 'Apr', May: 'May', June: 'Jun', July: 'Jul', August: 'Aug', September: 'Sep', October: 'Oct', November: 'Nov', December: 'Dec' };
     if (Array.isArray(window.ESSAYS) && window.ESSAYS.length) D.essays = window.ESSAYS.map(e => {
       const [mo, dy] = e.date.replace(',', '').split(' ');
-      return { id: e.id, anchor: 'essay-' + e.id, tag: e.tag, date: e.date, short: (MON[mo] || mo) + ' ' + dy, title: e.title, body: e.body || [] };
+      return { id: e.id, anchor: 'essay-' + e.id, tag: e.tag, date: e.date, short: (MON[mo] || mo) + ' ' + dy, title: e.title, body: e.body || [], project: e.project || '' };
     });
     D.areas = D.areas.map((a, i) => ({ ...a, n: String(i + 1).padStart(2, '0') }));
     D.client = D.client.map(c => ({ ...c, fig: this.FIGS[c.title] || null }));
@@ -1877,12 +1877,13 @@ class Component extends DCLogic {
       return { ...c, open, expanded: open ? 'true' : 'false', href: inf.href || '', hasLink: !!inf.href, check: inf.href ? '✓' : '', kind: inf.kind || '', desc: inf.desc || '', skills: (inf.skills || []).join(' · '), bg: open ? 'var(--paper)' : 'transparent', span: open ? '1 / -1' : 'auto',
         toggle: this.go['cert' + c.title] || (this.go['cert' + c.title] = () => this.setState(st => ({ openCert: st.openCert === c.title ? null : c.title }))) };
     });
+    const projOf = e => { const c = e.project && D.coding.find(x => x.slug === e.project); return { projHref: e.project ? 'projects/' + e.project + '/' : '', projName: c ? c.title.replace(' — Orcen Capital', '') : e.project === 'lifeline' ? 'Lifeline' : e.project || '' }; };
     const ef = this.state.ef, essayList = (ef === 'All' ? D.essays : D.essays.filter(e => e.tag === ef)).map(e => {
       const open = this.state.openEssay === e.id;
-      return { ...e, short: e.short || e.date, anchor: e.anchor || '', body: e.body || [], words: e.title.split(' '), open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', openBg: open ? 'color-mix(in srgb, var(--butter) 55%, transparent)' : 'transparent', toggle: this.toggleEssay(e.id) };
+      return { ...e, ...projOf(e), short: e.short || e.date, anchor: e.anchor || '', body: e.body || [], words: e.title.split(' '), open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', openBg: open ? 'color-mix(in srgb, var(--butter) 55%, transparent)' : 'transparent', toggle: this.toggleEssay(e.id) };
     });
     const latestE = D.essays[0] || { tag: '', date: '', title: '', body: D.featuredEssay };
-    const latest = { anchor: 'essay-latest', tag: latestE.tag, date: latestE.date, title: latestE.title, body: latestE.body && latestE.body.length ? latestE.body : D.featuredEssay };
+    const latest = { ...projOf(latestE), anchor: 'essay-latest', tag: latestE.tag, date: latestE.date, title: latestE.title, body: latestE.body && latestE.body.length ? latestE.body : D.featuredEssay };
     const yr = s => (String(s).match(/\d{4}/) || [''])[0];
     const first = D.essays[D.essays.length - 1] || {}, last = D.essays[0] || {};
     const tapeRange = first.short && last.short ? `${first.short.split(' ')[0]}${yr(first.date) !== yr(last.date) ? ' ' + yr(first.date) : ''} → ${last.short.split(' ')[0]} ${yr(last.date)}` : '';

@@ -10,7 +10,7 @@ with another topic and another project than the last ones. Anything too close to
 The rules for writing are in ESSAY_RULES.md.
 """
 
-import html, json, math, os, re, sys
+import glob, html, json, math, os, re, sys
 from collections import Counter
 from datetime import date
 
@@ -20,9 +20,15 @@ STATE_FILE = "essay_state.json"
 BIG_FILE = "essays/big.json"
 BIG_JS = "assets/js/big-essays.js"
 HEADER = "/* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */\n"
-PROJECTS = ["Orcen", "OpsFlow", "Red-Flag Scanner", "Health Scanner", "Lifeline", "PitMind", "Tallyhound", "StoryForge", "MissionMind", "MatchMind", "DeepBook",
-            "Vuelta", "By Ear", "FARO", "Night Desk", "Rebound", "Llegué", "Token Station", "BookSwap", "Perfume Passport", "Performance Passport", "Mercado",
-            "True-Cost", "Orcen Tax", "Outsette", "Adaptive Funding"]
+# The older projects, written by hand. Every new one published on the site adds itself from portfolio/projects/*.json.
+PROJECTS = {"Orcen Tax": "orcen-tax", "Orcen": "orcen-valuation-kit", "OpsFlow": "opsflow", "Red-Flag Scanner": "", "Health Scanner": "", "Lifeline": "lifeline", "PitMind": "pitmind",
+            "Tallyhound": "tallyhound", "StoryForge": "storyforge", "MissionMind": "missionmind", "MatchMind": "matchmind", "DeepBook": "deepbook-market-os",
+            "Outsette": "outsette", "Adaptive Funding": "adaptive-funding-engine", "Mercado": "mercado-bruma"}
+for _f in sorted(glob.glob("portfolio/projects/*.json")):
+    with open(_f, encoding="utf-8") as _h:
+        _p = json.load(_h)
+    if _p["slug"] not in PROJECTS.values():
+        PROJECTS[_p["title"]] = _p["slug"]
 STOP = set("the a an and or but of to in on for with that this it is was are were be been i my me you your they them their not no as at by from what when which who how if than then so do does did have has had can could would should will one more most every each into out up about there here because only just also its it’s i’m don’t isn’t we our us he she his her".split())
 
 
@@ -81,7 +87,16 @@ def alike(a, b):
 
 
 def projects(text):
-    return {p for p in PROJECTS if p in text}
+    found = {p for p in PROJECTS if p in text}
+    return found - {"Orcen"} if "Orcen Tax" in found else found
+
+
+def about(essay, text):
+    """The project an essay is about: said in the queue, or the first one it names."""
+    if essay.get("project"):
+        return essay["project"]
+    named = sorted(projects(text), key=text.find)
+    return next((PROJECTS[n] for n in named if PROJECTS[n]), "")
 
 
 def closest(text, published):
@@ -97,7 +112,8 @@ def pick(queue, idx, essays):
     best, best_score = idx, 99
     for i in range(idx, len(queue)):
         text = " ".join(body_paragraphs(queue[i]["body"]))
-        score = 2 * bool(projects(text) & recent) + 1.5 * (queue[i]["category"] == last) + (i - idx) * .1
+        mine = about(queue[i], text)
+        score = 2 * bool(projects(text) & recent or mine and mine in [e.get("project") for e in essays[:3]]) + 1.5 * (queue[i]["category"] == last) + (i - idx) * .1
         if score < best_score:
             best, best_score = i, score
     return best
@@ -122,7 +138,10 @@ def publish_short():
         if near > .5 or any(e["title"].lower() == title.lower() for e in essays):
             print(f"::warning::Dropped “{title}”: too close to “{other}” ({near:.2f})")
             continue
-        essays.insert(0, {"id": essay["id"], "tag": essay["category"], "date": today_label(), "title": title, "body": body})
+        new = {"id": essay["id"], "tag": essay["category"], "date": today_label(), "title": title, "body": body}
+        if about(essay, " ".join(body)):
+            new["project"] = about(essay, " ".join(body))
+        essays.insert(0, new)
         save_essays(essays)
         print(f"Published essay {essay['id']}: {title}")
         break
@@ -186,7 +205,25 @@ def check():
     sys.exit(1 if bad else 0)
 
 
+def coverage():
+    """python publish_essay.py projects — how many essays each project has. The ones with none are the next to write."""
+    with open(QUEUE_FILE, encoding="utf-8") as f:
+        queue = json.load(f)[load_state()["next_index"]:]
+    out, wait, big = Counter(e.get("project") for e in load_essays()), Counter(), Counter()
+    for q in queue:
+        wait[about(q, " ".join(body_paragraphs(q["body"])))] += 1
+    if os.path.exists(BIG_FILE):
+        with open(BIG_FILE, encoding="utf-8") as f:
+            big = Counter(b.get("project") for b in json.load(f))
+    print("project                    out  waiting  Sunday")
+    for s in sorted({s for s in PROJECTS.values() if s}, key=lambda s: (out[s] + wait[s] + big[s], s)):
+        print(f"{s:<26} {out[s]:>3}  {wait[s]:>7}  {big[s]:>6}{'   <- WRITE ABOUT THIS ONE' if not out[s] + wait[s] + big[s] else ''}")
+
+
 if __name__ == "__main__":
+    if "projects" in sys.argv:
+        coverage()
+        sys.exit(0)
     if "check" in sys.argv:
         check()
     if date.today().weekday() != 6 or not publish_big():

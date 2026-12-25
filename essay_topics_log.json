@@ -1372,6 +1372,117 @@
    "category": "Big",
    "source": "essays/big.json",
    "theme": "FARO, asking instead of guessing"
+  },
+  {
+   "title": "A Good Document for the Wrong Question",
+   "category": "Finance",
+   "source": "queue",
+   "id": 185,
+   "theme": "token-station: evidence that answers another question"
+  },
+  {
+   "title": "Retailers Never Count",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 186,
+   "theme": "perfume-passport: what makes a fact verified"
+  },
+  {
+   "title": "A Price With Five Witnesses",
+   "category": "Finance",
+   "source": "queue",
+   "id": 187,
+   "theme": "bookswap: when to refuse an estimate"
+  },
+  {
+   "title": "One Hundred Times Too Good",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 188,
+   "theme": "orcen-tax: checking results that please you"
+  },
+  {
+   "title": "Every Purchase Moves the Price",
+   "category": "Finance",
+   "source": "queue",
+   "id": 189,
+   "theme": "mercado-bruma: market impact in a board game"
+  },
+  {
+   "title": "A Hundred Is Rare on Purpose",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 190,
+   "theme": "performance-passport: grade inflation"
+  },
+  {
+   "title": "Twenty-Six Innocent Things",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 191,
+   "theme": "tallyhound: false alarms in audit"
+  },
+  {
+   "title": "The Agent That Suspends Itself",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 192,
+   "theme": "opsflow: self-imposed limits"
+  },
+  {
+   "title": "Perfect Fills Don’t Exist",
+   "category": "Finance",
+   "source": "queue",
+   "id": 193,
+   "theme": "deepbook-market-os: optimistic backtests"
+  },
+  {
+   "title": "Where the Unearned Money Goes",
+   "category": "Finance",
+   "source": "queue",
+   "id": 194,
+   "theme": "adaptive-funding-engine: incentives in grants"
+  },
+  {
+   "title": "Which Part Did You Write?",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 195,
+   "theme": "storyforge: proof of authorship"
+  },
+  {
+   "title": "Two Briefings, One Set of Facts",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 196,
+   "theme": "missionmind: explaining at two depths"
+  },
+  {
+   "title": "The Checker Missed the Swap",
+   "category": "AI Systems",
+   "source": "queue",
+   "id": 197,
+   "theme": "matchmind: weak fact-checking"
+  },
+  {
+   "title": "The Drawer Had to Match",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 198,
+   "theme": "tallyhound: first job in cash control"
+  },
+  {
+   "title": "The Tool Had to Work Without Me",
+   "category": "Perspective",
+   "source": "queue",
+   "id": 199,
+   "theme": "orcen-valuation-kit: handing work over"
+  },
+  {
+   "title": "The cheaper fund",
+   "category": "Big",
+   "source": "essays/big.json",
+   "theme": "True-Cost Switcher, the price of leaving"
   }
  ]
 }
