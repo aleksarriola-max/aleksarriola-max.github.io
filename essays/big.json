@@ -1,0 +1,34 @@
+[
+ {
+  "slug": "one-day-late",
+  "title": "One day late",
+  "tag": "Risk",
+  "minutes": 6,
+  "summary": "A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.",
+  "date": "December 24, 2026"
+ },
+ {
+  "slug": "two-emails",
+  "title": "Two emails",
+  "tag": "AI Systems",
+  "minutes": 6,
+  "summary": "After a disaster, two people write looking for the same woman. One loves her. One is the reason she left. Which email do you answer?",
+  "date": ""
+ },
+ {
+  "slug": "the-average-got-better",
+  "title": "The average got better",
+  "tag": "Data",
+  "minutes": 6,
+  "summary": "I kept adding clinics to a shared model. The main number improved almost four times. A small group paid for it.",
+  "date": ""
+ },
+ {
+  "slug": "right-answer-wrong-plan",
+  "title": "Right answer, wrong plan",
+  "tag": "AI Systems",
+  "minutes": 5,
+  "summary": "Eight patients tell you what they’ll do at home. Decide who understood. My first version got this badly wrong.",
+  "date": ""
+ }
+]
