@@ -385,14 +385,21 @@ def deepbook():   # an order book, literally: bids rise on one page and asks on 
         coin.location = (.09 * sin(t), -.05, .5 + .045 * cos(2 * t)); coin.rotation_euler.z = TAU * t
     go(0); return go
 
-BOXES = [('lifeline', lifeline), ('pitmind', pitmind), ('vuelta', vuelta), ('faro', faro), ('llegue', llegue), ('night-desk', nightdesk), ('performance-passport', performance), ('perfume-passport', perfume), ('token-station', token), ('mercado-bruma', mercado), ('tallyhound', tallyhound), ('opsflow', opsflow), ('true-cost-switcher', truecost), ('bookswap', bookswap), ('orcen-valuation-kit', orcen), ('rebound', rebound), ('by-ear', byear), ('storyforge', storyforge), ('missionmind', missionmind), ('orcen-tax', orcentax), ('outsette', outsette), ('matchmind', matchmind), ('adaptive-funding-engine', funding), ('deepbook-market-os', deepbook)]
+def newproject():   # for a project nobody has modelled yet: a small screen that plays its own video. The glass is a hole; the page puts the video behind it.
+    box(0, .1, .36, .62, .035, .37, 'dark', .02); box(0, .083, .36, .56, .012, .315, 'hole', 0)
+    cyl(0, .1, .1, .022, .17, 'brass', bevel=.004); cyl(0, .08, .015, .16, .03, 'wood', bevel=.008); [cyl(.225 + k * .03, .081, .185, .006, .01, 'greenglow' if k == 0 else 'brass', (R(90), 0, 0)) for k in range(2)]
+    tag = group([line([(0, 0, 0), (-.012, 0, -.05), (0, 0, -.1)], .004, 'red'), box(0, 0, -.155, .115, .01, .11, 'tan', .012), ring(0, -.006, -.115, .011, .003, 'brass', (R(90), 0, 0)), text('new', 0, -.007, -.165, .05, 'ink', ext=.001)], (-.3, .04, .5))
+    def go(t): tag.rotation_euler = (0, R(13) * sin(t), R(16) * sin(t + .15))
+    go(0); return go
+
+BOXES = [('lifeline', lifeline), ('pitmind', pitmind), ('vuelta', vuelta), ('faro', faro), ('llegue', llegue), ('night-desk', nightdesk), ('performance-passport', performance), ('perfume-passport', perfume), ('token-station', token), ('mercado-bruma', mercado), ('tallyhound', tallyhound), ('opsflow', opsflow), ('true-cost-switcher', truecost), ('bookswap', bookswap), ('orcen-valuation-kit', orcen), ('rebound', rebound), ('by-ear', byear), ('storyforge', storyforge), ('missionmind', missionmind), ('orcen-tax', orcentax), ('outsette', outsette), ('matchmind', matchmind), ('adaptive-funding-engine', funding), ('deepbook-market-os', deepbook), ('new-project', newproject)]
 
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; M()
 m = bpy.data.materials.new('beam'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); o = nt.nodes.new('ShaderNodeOutputMaterial'); e = nt.nodes.new('ShaderNodeEmission'); t = nt.nodes.new('ShaderNodeBsdfTransparent'); x = nt.nodes.new('ShaderNodeMixShader')
 e.inputs[0].default_value = hexc('#ffdf9c'); e.inputs[1].default_value = 1.2; x.inputs[0].default_value = .13; nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(e.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], o.inputs[0]); MATS['beam'] = m
 for n, c, st, mix in (('mist', '#ffe2b8', .9, .35), ('steam', '#ffffff', .5, .1), ('ghost', '#000000', 0, 0)):
     k = m.copy(); k.name = n; b = k.node_tree; [setattr(q.inputs[0], 'default_value', hexc(c)) or setattr(q.inputs[1], 'default_value', st) for q in b.nodes if q.type == 'EMISSION']; [setattr(q.inputs[0], 'default_value', mix) for q in b.nodes if q.type == 'MIX_SHADER']; MATS[n] = k
-mat('okay', '#9fe0b4', .5); mat('pitch', '#1f6236', .85); mat('terra', '#b9603c', .8, bump=.2, scale=60); mat('soil', '#3a2618', 1, bump=.8, scale=90); mat('mint', '#4fc98a', .45); mat('warm', '#f0913a', .6, emit=.35); mat('flame', '#ff9a3c', .5, emit=5)
+mat('okay', '#9fe0b4', .5); q = bpy.data.materials.new('hole'); q.use_nodes = True; q.node_tree.nodes.clear(); a_, b_ = q.node_tree.nodes.new('ShaderNodeHoldout'), q.node_tree.nodes.new('ShaderNodeOutputMaterial'); q.node_tree.links.new(a_.outputs[0], b_.inputs[0]); MATS['hole'] = q; mat('pitch', '#1f6236', .85); mat('terra', '#b9603c', .8, bump=.2, scale=60); mat('soil', '#3a2618', 1, bump=.8, scale=90); mat('mint', '#4fc98a', .45); mat('warm', '#f0913a', .6, emit=.35); mat('flame', '#ff9a3c', .5, emit=5)
 ease = lambda t: t * t * (3 - 2 * t)
 FONT = None
 for f in ('C:/Windows/Fonts/georgia.ttf', 'C:/Windows/Fonts/times.ttf'):
@@ -436,7 +443,7 @@ except Exception as ex: print('CPU', ex)
 for i, (slug, make) in enumerate(BOXES):
     if ONLY and slug not in ONLY: continue
     COL = bpy.data.collections.new(slug); sc.collection.children.link(COL)
-    n0 = set(COL.objects); go = make(); g = group([o for o in COL.objects if o not in n0], (.035, .4, Z0), (0, 0, 0), 1.02); num.data.body = f'{i + 1:02d}'
+    n0 = set(COL.objects); go = make(); g = group([o for o in COL.objects if o not in n0], (.035, .4, Z0), (0, 0, 0), 1.02); num.data.body = f'{i + 1:02d}' if slug != 'new-project' else 'NEW'; num.data.size = .115 if slug != 'new-project' else .085; r.film_transparent = slug == 'new-project'; r.image_settings.color_mode = 'RGBA' if slug == 'new-project' else 'RGB'
     def shoot(name):
         r.filepath = os.path.join(OUT, slug, name); bpy.ops.render.render(write_still=True)
     def door_at(a): piv.rotation_euler = (0, 0, -R(84) * a); inner.energy = 9 * a; front.energy = 3.2 * a
