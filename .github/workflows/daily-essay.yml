@@ -30,6 +30,6 @@ jobs:
         run: |
           git config user.name "Aleks Portfolio Bot"
           git config user.email "aleksarriola@gmail.com"
-          git add assets/js/essays.js essay_state.json feed.xml sitemap.xml
-          git diff --staged --quiet || git commit -m "Daily essay: $(date +'%Y-%m-%d')"
+          git add assets/js/essays.js assets/js/big-essays.js essays/big.json essay_queue.json essay_state.json feed.xml sitemap.xml
+          git diff --staged --quiet || git commit -m "Essay: $(date +'%Y-%m-%d')"
           git push
