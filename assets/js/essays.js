@@ -10,7 +10,8 @@ window.ESSAYS = [
    "Optimism hides in spreadsheets in quiet ways. A growth rate gets nudged in one tab and not another. A hardcoded number survives three revisions because nobody remembers why it is there. After a few weeks, the model reflects a series of small hopeful edits rather than a set of stated assumptions. Putting every assumption in one config file forces each one into the open, where it can be read, questioned and changed deliberately.",
    "Version control adds the other half. If my fair value moves, I can see exactly which assumption moved it and when. That turns an argument about whether a stock is attractive into a narrower argument about a specific input. It also means I cannot quietly rewrite history. The record shows what I believed at each point, which is uncomfortable in the best possible way, and exactly the point.",
    "I do not think Graham meant that arithmetic removes judgment. Every input in the config is still a judgment call. What reproducibility does is keep those judgments honest by making them visible and repeatable. If two people run the same file and get the same answer, they can argue productively about the inputs. If the answer depends on who touched the spreadsheet last, the arithmetic is decoration on top of optimism."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 142,
@@ -46,7 +47,8 @@ window.ESSAYS = [
    "The habits behind PitMind were not glamorous. Learning how Formula 1 telemetry is structured. Building the Driver Soul, Momentum and Race Forecast models one at a time and checking whether their outputs made sense to people who follow the sport. Designing separate Fan and Engineer modes because the two audiences needed different levels of explanation. None of that work felt award-worthy while I was doing it, and most of it was repetitive.",
    "Treating awards as lagging indicators changes how I respond to them. It is tempting to treat recognition as proof that the current approach is right and should be repeated exactly. But the conditions that produced one success rarely repeat. What transfers is the process: choosing a domain I care about, learning it properly and building for a specific user. Those leading indicators are what I try to protect, regardless of outcomes.",
    "I think this applies to any visible milestone in a career, whether an offer, a promotion or a public result. Each one is information about the past. The more useful question is always what I am doing this week that will show up in results a year from now. If the answer is nothing, then the most recent win is already the high point, and no amount of celebrating it will change that."
-  ]
+  ],
+  "project": "pitmind"
  },
  {
   "id": 139,
@@ -70,7 +72,8 @@ window.ESSAYS = [
    "I do not mean a long list of new projects. I already maintain several live apps, and the hidden cost of maintenance is real. The goal is depth over count: projects that are more reliable, better documented and closer to how professionals would actually use them. Tallyhound being open source is part of that. A tool other people can read, run and criticize is worth more than another demo only I understand.",
    "I also want the writing to keep compounding. These essays started as a way to think in public, and over time they have become a record of how my thinking has changed. By graduation, I would like that record to show a clear arc from learning the tools of finance and AI to forming independent judgments about how they should be combined. That arc is harder to fake than any single credential.",
    "Setting goals this way has changed how I spend weeks. When a choice comes up between a new certificate and improving something already live, I tend to choose the improvement. When I am tempted to start something fresh, I ask whether finishing something existing would matter more. Graduation is a fixed date, and treating it as a deadline for useful, public work has made the time ahead feel concrete."
-  ]
+  ],
+  "project": "tallyhound"
  },
  {
   "id": 137,
@@ -154,7 +157,8 @@ window.ESSAYS = [
    "We had plenty of ideas that would have made Lifeline more impressive on paper: more data sources, more dashboards, more automation. Each one would have added a place for the system to break during the demo. Instead we focused on one complete loop, from damage data to a ranked queue to a human-approved dispatch plan, running locally on a single workstation. A finished loop beats three half-built features every time.",
    "The constraint also clarified what the product was for. When you cannot build everything, you are forced to name the one decision the system supports. For Lifeline, that decision was which collapsed structure a rescue team should go to next, and who approves it. Everything we kept served that question. Everything that did not serve it, however interesting, waited for another day that never needed to come.",
    "I have tried to bring that discipline into longer projects, where it is much harder to hold. With weeks instead of hours, scope expands quietly because there always seems to be time for one more thing. The hackathon taught me to ask, at regular intervals, what the smallest complete version looks like right now, and whether I am building toward it or around it. That single question has saved me more time than any tool I use."
-  ]
+  ],
+  "project": "lifeline"
  },
  {
   "id": 130,
@@ -178,7 +182,8 @@ window.ESSAYS = [
    "Smaller models are faster, which matters when an explanation needs to appear alongside live data. They are cheaper to call repeatedly, which matters when a second validation pass doubles the number of calls. And their behavior is easier to constrain, because there is less general capability pulling the output toward creative answers. In a hallucination-sensitive context, a model with fewer ideas of its own can actually be an advantage.",
    "The trade-off is that small models need more structure around them. They depend on well-shaped inputs, explicit instructions and output formats that leave little room for drift. That structure is work, but it is work I would want to do anyway, because it is what makes a system testable. A large model can hide a sloppy pipeline behind fluent output. A small one exposes it immediately, which helps during development.",
    "My rule now is to start with the smallest model that can plausibly do the job and only move up when a specific failure demands it. Defaulting to the biggest model treats capability as free, and it rarely is. It costs latency, money and predictability. Choosing the model to match the task, rather than choosing the task to justify the model, has made every project I have shipped simpler to run."
-  ]
+  ],
+  "project": "pitmind"
  },
  {
   "id": 128,
@@ -190,7 +195,8 @@ window.ESSAYS = [
    "A human committee can say that delays will be handled case by case. A contract has to specify exactly how much value a recipient loses per day late, when the clock starts, and what happens at the boundary. Every ambiguity becomes a design decision. Several times I realized the fair answer was not obvious, and the discomfort of choosing was a sign that the original program had simply been deferring those decisions to whoever happened to be reviewing.",
    "The recycling rule was the clearest case. In most grant programs, unspent money sits idle or gets returned at the end of a cycle, while qualified applicants wait. Encoding a path from unused funds to the waitlist forced me to define what unused means, how long to wait before reallocating, and who goes next. Each answer is debatable, but at least it is visible and the same for everyone.",
    "I think this is the underappreciated value of putting logic into code, whether on a blockchain or not. It makes implicit policy explicit, and explicit policy can be criticized and improved. Opaque discretion feels flexible, but it often hides inconsistency. A rule written precisely may be imperfect, yet it is applied identically to every recipient, and its flaws are there for anyone to read and argue with."
-  ]
+  ],
+  "project": "adaptive-funding-engine"
  },
  {
   "id": 127,
@@ -202,7 +208,8 @@ window.ESSAYS = [
    "The constraint forced better design decisions than I expected. Without a backend to precompute aggregates, I had to think carefully about what the console actually needs to show and how to derive it efficiently from public state. Without mock inputs, every edge case in the real markets showed up immediately, including thin order books and stale prices. The product could not look better than the data, which kept it honest.",
    "It also changes the trust model. A typical trading dashboard asks users to believe that the company behind it is reporting market data faithfully. A client that reads the chain directly lets anyone verify what they see against the same public source. For financial interfaces, that property matters more than polish. The most valuable thing a market tool can offer is confidence that the numbers are not curated.",
    "I think the no-backend pattern is underrated beyond crypto. Many internal tools carry a database whose only purpose is to cache data that already exists in an authoritative system somewhere else, and that cache becomes a second source of truth that slowly diverges. Reading from the source directly is often slower to build and occasionally slower to run, but it removes an entire category of reconciliation problems before they start."
-  ]
+  ],
+  "project": "deepbook-market-os"
  },
  {
   "id": 126,
@@ -238,7 +245,8 @@ window.ESSAYS = [
    "A tool that requires clean inputs is a tool that requires someone to prepare them, and that someone is usually the finance staff it was meant to help. If using the audit console means an hour of spreadsheet cleanup first, it will be used once and abandoned. Accepting the messy format moves the burden from the user to the software, which is where it belongs, and it makes adoption a matter of dropping in a file.",
    "It also matters for correctness. Every time a person reformats data by hand before analysis, they introduce a chance to change it. In audit work, the original export is the evidence. Tallyhound checks every quoted line against the source file, and that check only means something if the source file is the one the accounting system actually produced, not a tidied copy someone edited along the way.",
    "I think AI engineering discussions spend too much time on models and too little on ingestion. The impressive part of a system is rarely the reasoning step. It is whether the system can take the data people really have, in the shape they really have it, and do something reliable with it. Most AI pilots I have seen fail not at the model but at the first file a real user uploads."
-  ]
+  ],
+  "project": "tallyhound"
  },
  {
   "id": 123,
@@ -250,7 +258,8 @@ window.ESSAYS = [
    "Adding it felt wasteful at first. Every finding now costs an extra model call, and the Skeptic sometimes kills findings that were correct. But the alternative was worse. An audit tool that produces too many false positives trains its users to ignore it, and once a reviewer starts clicking through alerts without reading them, the tool is worse than nothing. Precision is not a nice-to-have in auditing. It is what keeps human attention available for the real issues.",
    "The design works because the Skeptic has a different objective from the finder. A single agent asked to find problems and also double-check itself tends to defend its own output. A second agent rewarded for finding flaws approaches the same evidence with the opposite bias, and the tension between them produces a better filter than either alone. It is the same reason audit firms separate preparers from reviewers.",
    "I think adversarial review is underused in agent design. Teams invest heavily in making generators better and very little in making critics sharper. Yet in most business workflows, the cost of a wrong output is much higher than the cost of a missed one, because a wrong output consumes someone’s time and erodes trust. Spending compute to say less, but say it with more confidence, is usually a good trade."
-  ]
+  ],
+  "project": "tallyhound"
  },
  {
   "id": 122,
@@ -262,7 +271,8 @@ window.ESSAYS = [
    "Routing vehicles under constraints is a problem with decades of mathematics behind it. A solver respects every constraint you give it, produces the same answer from the same inputs, and can tell you when no feasible plan exists. A language model asked to do the same thing will produce something that looks like a plan, may quietly violate a constraint, and will never tell you it failed. For dispatch, that difference is not academic.",
    "Where the model earns its place is in the parts that require interpretation and communication: summarizing why a structure ranks highly, flagging which inputs are live versus simulated, and presenting a plan so a human commander can review and authorize it quickly. That division of labor let each component do what it is reliable at. The solver handled feasibility. The model handled explanation. The human handled the decision.",
    "I now start every AI project by asking which parts of the problem already have a correct algorithm. Scheduling, routing, matching under constraints and arithmetic all do. Those parts should go to code that is provably right, and the model should sit around them as an interface rather than inside them as an engine. The result is less impressive in a demo and far more trustworthy when it matters."
-  ]
+  ],
+  "project": "lifeline"
  },
  {
   "id": 121,
@@ -274,7 +284,8 @@ window.ESSAYS = [
    "The reason is that missing data and negative data are different things, and most systems quietly treat them as the same. A sensor that reads nothing may be broken, out of range, or blocked by rubble. A score computed from absent inputs looks just as precise as one computed from real readings, and that false precision is dangerous when the decision is where to send a rescue team. So Lifeline marked those structures visibly rather than burying them.",
    "This pattern shows up in nearly every AI system I have built since. A retrieval step that finds no documents is not evidence that the answer is no. A financial model with a missing line item is not a company with zero of that item. When a pipeline converts absence into a default value, it destroys information the human downstream needed. The fix is usually simple: carry a flag for unknown all the way to the interface.",
    "I think honest handling of missing data is one of the clearest tests of whether a system was designed for real use. Demos run on complete inputs. Reality arrives with gaps, and the gaps are often concentrated exactly where the stakes are highest. A system that shows its blind spots lets a person compensate for them. A system that hides them invites confident decisions built on nothing at all."
-  ]
+  ],
+  "project": "lifeline"
  },
  {
   "id": 120,
@@ -334,7 +345,8 @@ window.ESSAYS = [
    "That is why Tallyhound is built around a payment gate rather than a fraud score. Every line in a payment run is either held or released, and each hold comes with the evidence behind it: the matching invoice number, the near-identical vendor record, the amount that does not match the purchase order. The fixed rules catch most of it. The local AI agents propose findings the rules miss, but a person makes every release decision.",
    "Working on it changed how I think about internal controls in general. A control is not a policy document; it is a moment in a process where something can be stopped. If the stop happens after the money is gone, it is not a control, it is an investigation. The most valuable place to put scrutiny is the last point before cash moves, because everything after that point costs more to fix.",
    "Auditors talk about the control environment as if it were a culture. In my experience building this tool, it is mostly plumbing. Can the payment be held? Is the evidence attached? Is the decision recorded in a way that cannot be rewritten later? Fraud makes headlines, but a well-designed payment gate prevents far more loss simply by catching the ordinary mistakes that happen every week in every finance team."
-  ]
+  ],
+  "project": "tallyhound"
  },
  {
   "id": 115,
@@ -346,7 +358,8 @@ window.ESSAYS = [
    "Building it exposed how often my own stories and numbers disagreed. I would write that a company had strong pricing power, then model gross margins flat for five years. I would describe a market as saturated, then keep revenue growth above GDP. Neither the story nor the spreadsheet was wrong on its own. They were simply describing different companies, and without a bridge between them, a reader had no way of knowing which one I believed.",
    "The bridge also makes disagreement productive. When someone challenges a valuation, the argument usually wanders between narrative and math without landing anywhere. With each assumption tied to a sentence, the conversation becomes concrete: do you dispute the claim that margins can expand, or only the size of the expansion? That shift turns a debate about whether you like a stock into a debate about a specific, testable belief.",
    "I now think the narrative is the real product of a valuation, and the spreadsheet is its audit. Numbers without a story are arbitrary, and a story without numbers cannot be wrong in any useful way. The work is in keeping them consistent, line by line, so that a reader who disagrees knows exactly which sentence to argue with and exactly how much the answer would change if they won."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 114,
@@ -358,7 +371,8 @@ window.ESSAYS = [
    "What surprised me was how differently I forecast once I knew the ledger was watching. I widened ranges that I had been drawing too narrow because a tight range felt more confident. I stopped anchoring next year’s growth on the last quarter. The ledger did not make me smarter about any company in particular. It made me more honest about how uncertain I was, which is the part of forecasting most people skip because nobody checks.",
    "Calibration is different from accuracy. A forecaster who says seventy percent and is right seventy percent of the time is well calibrated even when individual calls miss. Markets reward this quietly. A well-calibrated analyst sizes positions correctly and avoids the large losses that come from false certainty. A poorly calibrated one can be right often and still lose money, because the few confident misses are the ones that hurt the most.",
    "I think every analyst should keep some version of this ledger, even a spreadsheet with three columns. Memory is a generous editor. It rounds our misses into near misses and our lucky calls into insight. Writing predictions down before the outcome arrives is the only reliable way I know to learn from forecasting, because it removes the option of deciding afterward what I meant all along."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 113,
@@ -370,7 +384,8 @@ window.ESSAYS = [
    "The bias is well documented. Once you have spent hours building a model, you have an investment in its conclusion, and you start reading new information as confirmation. The Anti-Thesis Simulator interrupts that by forcing the inputs a skeptic would change: a lower terminal growth rate, a compressed multiple, a margin that mean-reverts instead of holding. It then asks how much of the original thesis survives those changes, and the report prints the answer next to the base case.",
    "The point is not to be bearish. On the Apple run, the kit still landed on HOLD, and seeing the anti-thesis printed beside the verdict was informative in its own right. It showed me how much of the conclusion depended on assumptions a skeptic would push on. When a thesis collapses under a single reasonable change, I want to know that before I present it, not after someone in a meeting finds it for me.",
    "I have come to think the bear case should be written first, not last. Writing it last turns it into a formality, a paragraph of risks nobody weighs. Writing it first sets the bar the bull case has to clear. Most of the discipline in valuation is not about finding the right number. It is about building a process that keeps you honest when you have already decided what you want the number to be."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 112,
@@ -515,7 +530,8 @@ window.ESSAYS = [
    "PitMind runs three custom models, Driver Soul, Momentum and Race Forecast, on live 2025 Formula 1 telemetry. Working with real race data cured me of an instinct I did not know I had: trusting a forecast because it looks smooth. A clean projected line feels authoritative. In a race, it is almost always wrong in the ways that matter.",
    "Races are punctuated by discrete events: safety cars, pit stops, tire failures, rain. A model that interpolates smoothly between laps hides exactly the uncertainty a strategist needs to see. The useful output is not a single predicted finishing order but a spread of outcomes and the conditions under which the picture changes. So I redesigned Race Forecast to expose scenarios rather than one line, and to say clearly which assumptions each scenario rests on.",
    "The broader point applies far beyond motorsport, including to the financial models I build. Smoothness is a presentation choice, not evidence of accuracy. When a forecast is presented as a confident curve, I ask what events it has quietly assumed away. Real decision-makers rarely need a point estimate. They need to know which developments would change the call and how prepared they should be. Models that communicate their own fragility are more useful than those that project calm, and building PitMind taught me to value the first kind."
-  ]
+  ],
+  "project": "pitmind"
  },
  {
   "id": 99,
@@ -526,7 +542,8 @@ window.ESSAYS = [
    "OpsFlow assigns vendors a trust score and runs fraud detection before the agent acts on a payment request. My early instinct was to treat the score as a gate: above a threshold, proceed, below it, block. That worked until I looked at the edge cases, where a brand-new legitimate vendor looks identical to a suspicious one because both have no history.",
    "A trust score is better understood as a prior, a starting belief that new evidence should update. A vendor with a long clean record deserves a light touch. A new one deserves scrutiny proportional to the amount involved, not an automatic rejection. So the system now uses the score to set how much verification is required, and the size of the request to set how much that matters. A small payment to an unknown vendor and a large one should not trigger the same response.",
    "This is a general lesson about risk scoring. A single threshold forces a binary choice from information that is really continuous, and it hides the cost of each kind of error. False positives annoy honest users, and false negatives lose money, and those costs differ by situation. Using the score to shape a graduated response, with human review for the ambiguous middle, matched reality better than any hard cutoff. The number is evidence about trust. The decision still has to be made with the stakes in view."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 98,
@@ -537,7 +554,8 @@ window.ESSAYS = [
    "OpsFlow is policy-bound, which means the agent never holds open-ended power. On Sui, the authority it exercises is explicitly granted, scoped and revocable. A person delegates a defined capability, and can take it back at any moment. I came to think this is the right primitive for any agent that touches real resources, and that most agent frameworks get it backwards.",
    "The common pattern is to give an agent broad credentials and then rely on instructions to keep it in bounds. That is trust by hope. Revocable authority inverts the arrangement: the agent can only do what it has been explicitly allowed, and the allowance itself carries limits on amount, counterparty and duration. If something looks wrong, revoking the grant stops the behavior immediately, without needing to understand the cause first. Safety no longer depends on the model behaving.",
    "What I like is how it shifts the design conversation. Instead of asking whether the agent can be trusted, I ask what the smallest authority is that lets it do its job, and how quickly a person can withdraw it. Those questions have concrete answers I can implement and test. Natural-language convenience is wonderful for the request side, but the permission side should be as boring and rigid as a bank mandate. An agent that is easy to instruct and easy to stop is more deployable than one that is merely smart."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 97,
@@ -559,7 +577,8 @@ window.ESSAYS = [
    "MatchMind offers five persona-based explanation styles, from a casual fan to a more technical analyst. When I started, I thought of personas as tone settings, a way to make the same text sound friendlier or more formal. That framing produced exactly the failure you would expect: the content drifted between personas, and the technical version sometimes contradicted the casual one.",
    "The fix was to separate what is said from how it is said. The facts and metrics come from one fixed evidence set, computed from real formulas, and the persona only controls selection, ordering and vocabulary. Each persona became a contract specifying what to include, what to leave out and how much jargon is allowed, while the underlying claims stay identical. If two personas disagree on a fact, that is a bug, not a style difference.",
    "This turned out to be a useful pattern beyond sports. Whenever one system must serve several audiences, the risk is that each audience quietly gets a different truth. Anchoring everything to a shared evidence layer and varying only the presentation keeps them consistent and makes testing straightforward, since I can check the facts once and the style separately. A persona should change how a model speaks, never what it is willing to claim. Treating it as a presentation contract rather than a creative flourish made the whole system more trustworthy."
-  ]
+  ],
+  "project": "matchmind"
  },
  {
   "id": 95,
@@ -570,7 +589,8 @@ window.ESSAYS = [
    "MatchMind explains football decisions using live and historical World Cup data, and every explanation passes through a two-layer firewall. The first layer is a lexical evidence check: does each claim in the explanation trace back to a metric or fact actually in the data? The second is a validation pass by a separate IBM Granite call that reviews the explanation against the evidence. Outputs are then labeled Verified or Unverified.",
    "The design works because the two layers fail differently. A lexical check is rigid and cheap. It catches invented numbers and unsupported names but misses a claim that reuses real words in a misleading way. A model validator understands context and catches that kind of distortion, but it can be fooled by fluent text and is itself capable of error. Stacking them means a hallucination has to slip past both mechanisms, which is a much harder target than either alone.",
    "Building it also taught me what the firewall cannot do. It verifies faithfulness to the evidence, not the quality of the evidence or the wisdom of the interpretation. An explanation can be fully Verified and still be shallow. So I treat the label as a statement about grounding, not about truth. The honest framing, which I put in the interface, is that Verified means every claim has support, and Unverified means something does not. Being precise about what a safeguard guarantees matters more than adding another one."
-  ]
+  ],
+  "project": "matchmind"
  },
  {
   "id": 94,
@@ -581,7 +601,8 @@ window.ESSAYS = [
    "Building the AI advisor inside Outsette forced me to confront a problem every advice product faces: the model is happy to sound confident about things it cannot know. Ask it whether a student should take a particular internship and it will produce a polished, plausible answer. That fluency is exactly the danger, because the student may act on it.",
    "What made the advisor useful was not a better model but tighter boundaries. It works from the student’s actual tracker, their stated goals and the real listings in the system, rather than from general knowledge. Where the data runs out, it says so. I treated the advisor less like an oracle and more like a well-briefed assistant who knows which questions it is qualified to answer. Grounding narrowed what it could say and, in doing so, raised how much of it could be trusted.",
    "I believe this generalizes. Advice systems fail when they optimize for sounding helpful instead of being accountable to evidence. The design question I now ask is what the system is allowed to claim and where those claims come from. A constrained advisor that occasionally answers I do not have enough information is more valuable than a fluent one that never does. Students can recover from an advisor that admits a limit. They cannot easily recover from one that confidently invents a path."
-  ]
+  ],
+  "project": "outsette"
  },
  {
   "id": 93,
@@ -592,7 +613,8 @@ window.ESSAYS = [
    "Outsette is the project where I stopped thinking of AI as a feature and started thinking of it as a supply chain. The platform delivers daily briefings, an internship tracker, an AI career advisor and club events, all behind real accounts on its own domain. The visible part is a clean page. The real product is everything that runs before a student opens it.",
    "A daily AI briefing sounds simple until you ask what has to happen each morning: collect sources, filter them, deduplicate, summarize, check the output, store it, and publish on time. Any step can fail silently. A summary can be fluent and wrong. A source can disappear. A job can run twice. Users never see the model, but they see every one of those failures as a bad briefing or a missing one. Reliability, I realized, is what they were actually buying.",
    "So most of my effort went into the unglamorous layer: scheduling, retries, validation and monitoring. The model call became one small step in a longer chain, and often not the riskiest one. This changed how I judge AI projects, including my own. When I see a demo, I no longer ask how impressive the output is. I ask what happens at 6 a.m. when nobody is watching and one dependency has changed. The answer to that question tells you whether you are looking at a product or a prototype."
-  ]
+  ],
+  "project": "outsette"
  },
  {
   "id": 92,
@@ -603,7 +625,8 @@ window.ESSAYS = [
    "One feature of MissionMind I almost left out was plan-versus-actual tracking. The console already showed the mission dashboard and flagged anomalies, and it felt like enough. But I kept noticing that I could not tell whether the autonomous system was doing well. I could see what it did. I could not see how far reality had drifted from what it intended.",
    "Plan-versus-actual is the oldest control mechanism in operations, and it transfers cleanly to agents. The system states what it expects to happen, then the log records what did happen, and the gap becomes the signal. Small, steady gaps suggest the system understands its environment. A widening gap suggests its model of the world is wrong, often long before any single failure appears. Humans supervising an autonomous system rarely need every decision. They need to know when the system has stopped being right about its own predictions.",
    "I have since applied the idea to my other agent work. Whenever an agent takes a multi-step action, I want it to record a prediction before acting and compare it afterward. It costs little and produces a measurement of the thing that matters most, which is calibration. An agent that is often wrong but knows when, is far safer to supervise than one that is usually right but never signals the exceptions. Autonomy without that ledger is just unsupervised guessing with good manners."
-  ]
+  ],
+  "project": "missionmind"
  },
  {
   "id": 91,
@@ -614,7 +637,8 @@ window.ESSAYS = [
    "When I built MissionMind for the IBM Bob AI Challenge, I started with the assumption that explainability was something a model either had or lacked. Pick an interpretable approach, attach some feature importances, and call it explained. By the time I had a working mission console, I had changed my mind. Explanation turned out to be a property of what the human sees, not of the model underneath.",
    "A mission operator watching a spacecraft does not want a list of weights. They want to know what the system noticed, what it decided, what it expects to happen next, and what would change its mind. So the anomaly investigation view shows the evidence trail behind each flag, and the autonomy explainer states in plain language why an action was chosen over the alternatives. The same model, presented badly, would have been opaque. Presented well, it became auditable.",
    "The practical lesson is that explainability should be designed with the same care as any other feature, starting from the question a specific person needs answered at a specific moment. That reframing made my decisions easier. Instead of asking whether the model was interpretable in the abstract, I asked whether an operator could challenge a decision in under a minute. If they could not, the system was not explainable no matter how transparent the algorithm was, and the fix lived in the interface rather than the math."
-  ]
+  ],
+  "project": "missionmind"
  },
  {
   "id": 90,
@@ -868,7 +892,8 @@ window.ESSAYS = [
    "Language models are fluent enough that a malformed or subtly wrong structured output often looks fine on a quick read — a field with the wrong type, a required key silently omitted, a number formatted as a string that breaks downstream arithmetic. These are the bugs that survive casual testing and surface later, in production, on an input nobody thought to test.",
    "Schema validation converts a large class of these silent failures into loud, immediate ones: the output either conforms or it does not, and a nonconforming output triggers a retry rather than propagating downstream. This is unglamorous engineering, not a model capability improvement, and it fixed more real bugs than any of the model upgrades I tried over the same period.",
    "The lesson is not that better models do not matter. It is that a meaningful share of agent reliability problems are conventional software engineering problems wearing an AI costume, and they respond to conventional software engineering fixes."
-  ]
+  ],
+  "project": "pitmind"
  },
  {
   "id": 68,
@@ -892,7 +917,8 @@ window.ESSAYS = [
    "The fix was a structural one, not a prompting one: separate every agent action into a proposed write and a committed write, with the commit step requiring either a human approval or a narrow, independently verified precondition check that does not rely on the same reasoning that produced the proposal in the first place. This adds latency to every action. That is the cost, and it is worth paying.",
    "What made this hard to accept initially is that it feels like it defeats the purpose of automation — if a human has to approve every write, how much time is actually being saved. The honest answer is that the time savings come from the proposal step, which is genuinely faster than a human doing the analysis from scratch, even if the commit step stays human-gated for anything irreversible.",
    "I now treat “can this action be cheaply undone” as the single most important variable in deciding how much autonomy an agent gets over it, more important than how good the underlying model is."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 66,
@@ -904,7 +930,8 @@ window.ESSAYS = [
    "None of that work is visible in a demo. All of it determines whether anything built on top of it is trustworthy. A beautifully designed signal running on a price series with an unhandled stock split will produce a confident, wrong result, and it will look identical to a correct one until someone checks.",
    "I think this ratio — ten percent interesting model work, ninety percent unglamorous data infrastructure — generalizes to most serious applied AI systems, and it is systematically underrepresented in how these projects get discussed publicly, because infrastructure work does not make for a compelling demo screenshot.",
    "The systems that actually hold up in production are usually the ones where someone was willing to spend most of their time on the part nobody will ever see."
-  ]
+  ],
+  "project": "deepbook-market-os"
  },
  {
   "id": 65,
@@ -916,7 +943,8 @@ window.ESSAYS = [
    "Building the loop was harder than building the initial decision logic, because outcomes in funding decisions arrive late and noisily. A decision that looks wrong after one quarter can look right after four, and a system that adapts too eagerly to short-term outcome noise will overfit to it, chasing signal that is really variance.",
    "The design choice that mattered most was decoupling the rate of adaptation from the rate of decision-making — the engine makes decisions continuously but only updates its own weighting on a much slower cadence, after enough outcome data has accumulated to distinguish signal from noise. That patience is not a natural instinct for a system built on models that can, technically, update instantly.",
    "A system that can update immediately should not always update immediately. Knowing when to hold a belief steady is as much a part of the design as knowing how to update it."
-  ]
+  ],
+  "project": "adaptive-funding-engine"
  },
  {
   "id": 64,
@@ -928,7 +956,8 @@ window.ESSAYS = [
    "Matching is a well-studied optimization problem with exact and near-exact algorithms that guarantee properties an LLM cannot: stability, optimality within a defined objective, and reproducibility. Handing that problem to a language model instead of a solver is choosing a fuzzier tool for a task where a sharper one already exists and is cheaper to run.",
    "The architecture that worked put the LLM at the edges, not the center: it extracts and normalizes unstructured attributes from candidate and opportunity descriptions into structured features, and a conventional matching algorithm does the actual pairing on those features. The model is good at turning messy text into structured input. It is not good at solving the optimization problem underneath.",
    "The broader lesson is about knowing which parts of a system need a language model and which parts need a fifty-year-old algorithm. Novelty is not the same as fit."
-  ]
+  ],
+  "project": "matchmind"
  },
  {
   "id": 63,
@@ -940,7 +969,8 @@ window.ESSAYS = [
    "The fix was to shift the task from generation to structured extraction. Instead of asking the model to describe what a slide says, I ask it to populate a fixed schema — market size claim, source cited, time horizon, growth rate — with a pointer back to the exact slide and text span it came from. The model still does real work, but the work is constrained to a verifiable retrieval task rather than an open-ended writing task.",
    "This trades some flexibility for a property that matters more in this use case: every claim in the output can be checked against its source in seconds, because the system tells you exactly where to look. A free-form summary offers no such anchor.",
    "The general principle: if the output needs to be trusted rather than just read, prefer extraction with provenance over generation with fluency, even when generation would produce a nicer-sounding result."
-  ]
+  ],
+  "project": "pitmind"
  },
  {
   "id": 62,
@@ -952,7 +982,8 @@ window.ESSAYS = [
    "Narrowing its scope to a specific, well-bounded set of policy-governed operations — with a fixed vocabulary of allowed actions and explicit preconditions for each — made it dramatically more reliable, not because the underlying model got better, but because the space of things that could go wrong shrank to something a human could actually reason about and test exhaustively.",
    "There is a real tradeoff here that I do not think the current enthusiasm for general agents takes seriously enough. A general agent is more impressive in a demo. A narrow agent is more trustworthy in production, because trust in an automated system is mostly a function of how completely you can enumerate its failure modes, and that enumeration gets exponentially harder as the action space grows.",
    "I would rather ship ten narrow agents that each do one policy-bound thing reliably than one broad agent that does many things at a confidence level I cannot actually verify."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 61,
@@ -1072,7 +1103,8 @@ window.ESSAYS = [
    "This reframes what a valuation model is. Most finance courses teach the formula as the product: discount the cash flows, apply the multiple, sanity-check against comps. But a formula applied to bad inputs just produces a confident wrong answer faster. The valuation kit spends most of its code on parsing, normalizing, and flagging inconsistent inputs — the unglamorous plumbing that never shows up in a case study.",
    "Once the pipeline is solid, the valuation itself becomes almost boring, which is exactly the point. A model that requires heroics to run correctly is a model that will eventually be run incorrectly by someone in a hurry. I would rather have a valuation kit that is slow and impossible to misuse than one that is fast and easy to get wrong under deadline pressure.",
    "The broader takeaway applies past finance: any analytical tool is mostly data engineering wearing a finance costume. The interesting question was never “what is the right multiple.” It was “how do I trust the number before the multiple even gets applied.”"
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 51,
@@ -1403,7 +1435,8 @@ window.ESSAYS = [
    "WACC looks like a precise number. It has decimals. It comes out of a formula. And that precision is exactly what makes it dangerous, because almost every input is an estimate wearing a lab coat.",
    "The equity risk premium is a debated range, not a fact. Beta depends on the lookback window you happen to choose. The cost of debt assumes a capital structure that may not persist. Move any of these half a point and the terminal value swings by double digits. The formula is real; the confidence it projects is mostly borrowed.",
    "This isn’t an argument against discounting — it’s an argument for humility about it. In the Orcen Capital valuation stack I treat the discount rate as a scenario variable, not a constant. If a thesis only works at an 8% WACC and falls apart at 9%, that fragility is the finding. The honest move is to show the range and let the sensitivity speak."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 21,
@@ -1428,7 +1461,8 @@ window.ESSAYS = [
    "In the Orcen Capital system, the comps section pulls from a structured peer database and applies explicit selection criteria that are logged and version-controlled alongside the model. The criteria don’t remove the judgment — they make the judgment explicit, so it can be examined and challenged. A comp set selected with documented criteria is worth more than an undocumented one because you can identify exactly which assumption is driving the output and test whether it holds.",
    "The output of comps analysis is a range, not a number. Treating it as a number — the average of the peer multiples applied precisely to the subject — is false precision. The real output is a distribution of plausible values conditional on the comp set being appropriate. That conditionality matters.",
    "Comps tell you what the market is paying for similar businesses. They tell you nothing about whether the market is right."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 19,
@@ -1442,7 +1476,8 @@ window.ESSAYS = [
    "In OpsFlow, every major architectural decision I made was in the direction of explicitness over elegance. The action proposals are structured JSON, not natural language. The policy enforcement is if-else logic, not another model call. The state is stored in SQLite rows, not inferred from conversation history. Each of these choices sacrifices some flexibility for a significant gain in predictability.",
    "The counterargument is that boring architecture limits capability. This is sometimes true. But capability is only valuable if the system behaves correctly when capability is exercised. A system that can theoretically handle any workflow but fails unpredictably is less useful than one that handles a narrower set of workflows reliably.",
    "The most impressive AI demos use the most sophisticated architecture. The most useful AI systems use the simplest architecture that gets the job done. These are almost never the same thing."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 18,
@@ -1457,7 +1492,8 @@ window.ESSAYS = [
    "Building to professional standards without professional oversight is also the fastest way to find out where your understanding is incomplete. I can convince myself I understand a DCF by building one that produces a number. I can’t convince myself when the terminal value calculation has to survive scrutiny from someone who does this for a living. The gap between what I think I understand and what I can actually build correctly is exactly where the learning is.",
    "There’s also a longer-term logic. The tools I build now, to standards I can’t fully use now, are the tools I’ll be reaching for when I have the access and the capital to use them properly. The work is an investment in the version of me that exists in a few years, not just the version that exists today.",
    "Building things you can’t fully use is how you prepare for the moment you can."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 17,
@@ -1471,7 +1507,8 @@ window.ESSAYS = [
    "The 84-sheet valuation model I built for Orcen Capital includes a dedicated quality of earnings section that flags these patterns explicitly. The inputs are the same public filings everyone else has access to — but the analysis compares revenue recognition timing to cash collection timing, tracks the accruals ratio over multiple periods, and flags any instance where reported income consistently outpaces operating cash flow. The flags don’t prove a problem. They direct attention to where the assumptions in the model deserve extra scrutiny.",
    "What quality of earnings analysis catches, more than anything else, is the pattern of choices. A single aggressive accounting decision is noise. A consistent pattern of aggressive choices in the same direction, applied across multiple line items over multiple periods, is signal.",
    "The numbers are rarely wrong. The choices that produce them sometimes are."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 16,
@@ -1499,7 +1536,8 @@ window.ESSAYS = [
    "In OpsFlow, the authority matrix encodes this logic. Routine vendor payments within approved ranges and to verified vendors execute autonomously. Payments to new vendors, amounts above threshold, or any action flagged as novel by the system goes to a human approval queue. The agent doesn’t stop on a fixed schedule — it stops when the risk profile of the action warrants it.",
    "The deeper design principle is that human oversight should be proportional to uncertainty, not proportional to action category. The value of autonomy is that it handles the predictable efficiently. The value of human review is that it catches the unpredictable before it becomes a problem. Designing the handoff between the two is where most of the real engineering work in agentic systems lives.",
    "The goal isn’t to minimize interruptions. It’s to interrupt only when the interruption is worth more than the cost of the delay."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 14,
@@ -1513,7 +1551,8 @@ window.ESSAYS = [
    "In the Orcen Capital system, LBO analysis sits alongside DCF, comparable companies, and precedent transactions as one of four valuation anchors. What I’ve found is that the LBO floor is often the most useful data point — not because it gives the right price, but because it surfaces how much the business’s cash flow characteristics constrain what any financial buyer could rationally pay. When the LBO-implied value is significantly below the public market price, the business is either genuinely exceptional or the market is pricing in an assumption that financial buyers can’t make work.",
    "The blended valuation output averages across methods, but the divergences between them are where the real information sits. A business trading at a 40% premium to its LBO value is a business where the public market is pricing in something that the debt markets aren’t willing to finance.",
    "LBO models are best understood as a discipline, not a formula. They ask whether the business can support its own acquisition — a useful question even for investors who have no intention of buying the whole thing."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 13,
@@ -1541,7 +1580,8 @@ window.ESSAYS = [
    "Building OpsFlow forced me to treat state as a first-class concern. Every action the agent proposes is logged to an SQLite ledger before execution. Every approval is recorded with its authority level and timestamp. Every pending item has an explicit status. The model doesn’t need to reconstruct state from the conversation history — it reads from a structured record that was written deterministically. What the model said it would do and what the system recorded it as doing are two separate things, and the system’s record is authoritative.",
    "The practical benefit is auditability. But the design benefit is more important: when state lives in the database rather than in the model’s context window, the system doesn’t fail when the context gets long, doesn’t forget commitments made three steps ago, and doesn’t make inconsistent assumptions about what has already happened.",
    "State management is boring infrastructure. It’s also the difference between a demo and a system that works in production."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 11,
@@ -1555,7 +1595,8 @@ window.ESSAYS = [
    "What this surfaces is that management quality varies dramatically as a forecasting signal. Some teams guide conservatively and beat consistently — their guidance is actionable information. Others guide aggressively and miss, or guide conservatively only when they lack conviction. The Trust Coefficient separates these behaviors in a way that qualitative analyst commentary rarely does.",
    "The deeper issue is what guidance actually communicates. It’s not a forecast of what will happen. It’s a social contract about what management is willing to be held accountable for. That contract is priced very differently depending on who’s making it — and ignoring that difference is one of the more expensive mistakes in fundamental investing.",
    "The market prices the number. The analysis should price the credibility of the person giving it."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 5,
@@ -1570,7 +1611,8 @@ window.ESSAYS = [
    "This distinction reshapes the design problem entirely. A tool fails when it produces a bad output. A system fails when it takes a bad action. The failure modes are categorically different in severity, which is why system design requires things that tool design doesn’t — state management, rollback capability, audit trails, and hard boundaries on what the system can do autonomously.",
    "Most AI demos are tools pretending to be systems. They show an LLM completing a multi-step workflow — reading input, deciding a plan, executing steps, producing a result — and call it agentic. What they don’t show is what happens when the plan is wrong, when the context window loses track of a prior step, or when the execution environment changes mid-run. A genuine system has answers to those questions built into its architecture. A demo doesn’t need to.",
    "Building systems rather than tools is harder. It requires thinking about failure before you experience it, which goes against the natural instinct to get something working first and harden it later. But the moment you connect an AI to real consequences — real money, real communications, real decisions — you’re building a system whether you planned to or not. Better to design it that way from the start."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 6,
@@ -1585,7 +1627,8 @@ window.ESSAYS = [
    "The deeper issue is what terminal growth rates actually assume. Most analysts plug in a number between one and three percent and label it “long-run GDP growth.” What they’re implicitly assuming is that the company, in perpetuity, grows at the rate of the economy it operates in — no faster, no slower. For most companies, that’s probably the right central estimate. But for companies with durable competitive advantages, it understates value. For companies in structurally declining industries, it overstates it. The same input means something different depending on the business.",
    "The most honest thing a DCF can do is make its sensitivity to terminal value explicit. Not a single number, but a range — and a clear statement of how much the output moves as the terminal assumptions change. The model doesn’t know the future. The value of building it carefully is that it tells you exactly where your uncertainty lives.",
    "Most analysts present DCF outputs as if the model produced them. In reality, the analyst produced them and the model formatted them. The difference matters when you’re deciding how much to trust the result."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 7,
@@ -1599,7 +1642,8 @@ window.ESSAYS = [
    "Solo building also changes your relationship with failure. In a team, a broken feature is a shared problem with distributed ownership. Solo, a broken feature is yours. That accountability sounds punishing, but it’s clarifying. You learn exactly what you got wrong because you have to fix it yourself, and you remember the fix because you earned it.",
    "The constraint I’ve found most valuable isn’t the technical depth it forces — it’s the product thinking. When you’re building alone, there are no internal customers to blame for bad requirements. If you build the wrong thing, you built the wrong thing. That keeps you honest about what actually matters versus what’s interesting to build.",
    "I’ll work in teams. The best systems are built by groups of people who each understand their domain deeply and communicate well across domains. But building alone first — really alone, with no one to fill the gaps — is one of the better ways I know to find out what you actually understand versus what you thought you understood. The gap between those two things is usually where the real learning is."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 8,
@@ -1614,7 +1658,8 @@ window.ESSAYS = [
    "The divergences between equity consensus and options-implied probabilities are where the most interesting analysis lives. When an analyst has a buy rating with a twelve-month target implying thirty percent upside, but the options market is pricing a put-call skew suggesting significant downside protection demand — those two things can’t both be right. One of them is missing information the other has. Usually it’s the analyst.",
    "This doesn’t mean the options market is always correct. Options prices can be distorted by hedging demand, liquidity constraints, and positioning dynamics that have nothing to do with fundamental value. But they’re forward-looking by construction, updated in real time, and priced by participants who have money at risk. That combination gives them information content that backward-looking financial models frequently miss.",
    "The most useful skill in equity research might be learning to read both signals simultaneously — understanding what the income statement says the company is worth, and understanding what the options market says could go wrong. The gap between them is where the real risk lives."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 9,
@@ -1643,7 +1688,8 @@ window.ESSAYS = [
    "Building the narrative bridge module for Orcen Capital — the component that converts qualitative text into structured DCF parameter shocks — required solving this problem at scale. The same earnings call transcript produced wildly different parameter outputs depending on how I structured the information passed to the model. The turning point wasn’t finding better phrasing. It was building a preprocessing layer that extracted specific claim types — guidance revisions, margin commentary, demand signals — and presented them in a standardized structure before the model ever saw them. The model’s job became easier because the information it received was better organized, not because the instructions changed.",
    "The prompt engineering framing also encourages fragility. A carefully tuned prompt that works for one model version, one temperature setting, one use case is brittle. An architecture that gives the model well-organized information and clear reasoning objectives tends to generalize. You’re working with the model’s capabilities rather than around its limitations.",
    "The most useful skill in working with LLMs isn’t knowing what words to use. It’s knowing what information a reasoning system needs to do good work, and how to present it clearly. That skill transfers across models, versions, and use cases. The prompt tricks don’t."
-  ]
+  ],
+  "project": "orcen-valuation-kit"
  },
  {
   "id": 4,
@@ -1677,7 +1723,8 @@ window.ESSAYS = [
    "Think of it like the relationship between a junior analyst and a compliance department. The analyst can be creative, thorough, insightful. But the compliance rules exist precisely because individual judgment — even good judgment — isn’t sufficient for high-stakes decisions. The rules run independently of how confident the analyst sounds.",
    "The secondary benefit is auditability. When every action passes through a deterministic layer before execution, you get a complete record of what was proposed, what was validated, what was rejected, and why. Not just logs of what the model said, but a verifiable trail of what the system actually did. In regulated environments, that trail isn’t optional.",
    "The insight I keep coming back to: trustworthy agentic systems aren’t built by making models more reliable. They’re built by designing systems where model unreliability has bounded consequences. The model can be wrong. The system shouldn’t be."
-  ]
+  ],
+  "project": "opsflow"
  },
  {
   "id": 2,
@@ -1709,6 +1756,7 @@ window.ESSAYS = [
    "My background creates a specific kind of advantage: I know what the workflows are actually trying to accomplish, so I can design systems that fit the workflow rather than systems the workflow has to accommodate. The user of an agentic system doesn’t think in API calls and state machines. They think in business logic. Building for them requires fluency in both.",
    "Purely technical builders often produce systems that are sophisticated and brittle — technically impressive but operationally naive. A payment system that doesn’t model the approval hierarchy correctly isn’t a payment system. An AI document processor that doesn’t understand the compliance context of what it’s processing creates liability rather than efficiency.",
    "In the class of problems where AI is going to create the most value — automating knowledge work inside complex organizations — the combination of domain depth and technical skill is more powerful than either alone. And that combination is rare enough, right now, to be a genuine edge."
-  ]
+  ],
+  "project": "opsflow"
  }
 ];

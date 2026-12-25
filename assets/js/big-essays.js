@@ -6,6 +6,7 @@ window.BIG_ESSAYS = [
   "tag": "Risk",
   "minutes": 6,
   "summary": "A family can plan everything right and still lose the rent over a learner’s permit. Push the doors and find the day it happens.",
-  "date": "December 24, 2026"
+  "date": "December 24, 2026",
+  "project": "llegue"
  }
 ];
