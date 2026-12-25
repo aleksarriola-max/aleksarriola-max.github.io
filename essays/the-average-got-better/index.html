@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The average got better | Aleks Arriola</title>
+<meta name="description" content="I kept adding clinics to a shared model. The main number improved almost four times. A small group paid for it.">
+<meta property="og:title" content="The average got better"><meta property="og:description" content="I kept adding clinics to a shared model. The main number improved almost four times. A small group paid for it.">
+<meta property="og:type" content="article"><meta property="og:image" content="https://aleksarriola-max.github.io/essays/the-average-got-better/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/essays/essay.css">
+<style>
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,56px);align-items:center}
+.dish{position:relative;aspect-ratio:1/.56}.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.dish img.on{opacity:1}
+.bars{display:grid;gap:26px}.bars p{margin:0;font-size:17px;line-height:1.35}.bars b{display:block;font:400 clamp(40px,5vw,60px)/1 var(--serif);font-variant-numeric:tabular-nums;margin-top:4px}
+.bars i{display:block;height:10px;margin-top:10px;background:#1b2420;position:relative}.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c);transition:width .35s}
+.lines{width:100%;height:auto;display:block;margin-top:14px;overflow:visible;font:400 17px Barlow,sans-serif}
+@media(max-width:640px){.lines text{font-size:36px}}
+@media(max-width:760px){.two{grid-template-columns:1fr}.dish{margin-inline:-16px}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="/#writing">← Aleks Arriola, Writing</a></nav>
+<main>
+<header class="hero" style="--at:50% 60%"><img src="cover.webp" alt="A wooden dish crowded with pale marbles. Three green ones are almost lost among them." width="2000" height="1120"><div><h1>The average got better</h1><p>I kept adding clinics to a shared model. The main number improved almost four times. A small group paid for it.</p><small id="when">6 minutes, with two things to move</small></div></header>
+
+<div class="text">
+<p>Rebound is a tool I’m building for people healing from a skin treatment. It has to learn how many days skin takes to settle, and that can differ with skin tone. To learn it well you need many clinics. But a clinic can’t hand its patients’ records to strangers.</p>
+<p>There’s a neat way around it. Each clinic trains on its own patients and sends only what its copy of the model learned. A server averages the copies and sends the result back. The records never leave. It’s called federated learning, and NVIDIA makes a free tool for it, FLARE.</p>
+<p>I made up the patients, so I’d know the right answer. In every test the same 36 people with the deepest skin tone go to the same three clinics. Those are the green marbles. Then I let more clinics join.</p>
+</div>
+
+<figure class="fig" id="join">
+<div class="two"><div class="dish" role="img" aria-label="A dish of marbles, one for each clinic. Three are green."></div>
+<div class="bars"><p>Lighter skin: the model is off by<b></b><i style="--c:#d9d3c2"></i></p><p>Deepest skin: the model is off by<b></b><i style="--c:#3fb27c"></i></p></div></div>
+<p class="say" aria-live="polite"></p>
+<div class="ctl"><label><output>6 clinics</output> share the model<input type="range" min="0" max="4" value="0" step="1"></label><button type="button" aria-pressed="false">Count votes by patients like you</button></div>
+<figcaption>Days between what the model learned and the truth, after 20 rounds. Mean of 200 invented worlds. A clinic working alone is off by 5.5 days for the deepest skin.</figcaption>
+</figure>
+
+<div class="text">
+<p>With 96 clinics, the error for lighter skin falls from 0.38 days to 0.10. If that were the only number on the slide, the project would get more budget.</p>
+<p>For the deepest skin it goes from 0.62 days to 4.98. At that point the shared model has almost lost what it could have learned, and those patients would be nearly as well off with their own clinic and no network at all.</p>
+<h2>Nobody did anything wrong</h2>
+<p>No clinic was careless and no line of code is a mistake. The usual method gives each clinic a vote the size of all its patients. A clinic that never saw the deepest skin tone still votes on it, and its vote is “no change.” Three clinics are saying something. Ninety-three are politely saying nothing, louder.</p>
+<p>Press the button above and each clinic counts only as much as the patients it has of that kind. The error stays near 0.56 days however many clinics join.</p>
+<h2>It looks finished before it is</h2>
+<p>The model isn’t stuck. It’s slow. Given ten times more rounds, it gets there for everyone.</p>
+</div>
+
+<figure class="fig" id="stop">
+<h2>When would you stop training?</h2>
+<svg class="lines" viewBox="0 0 1000 330" role="img" aria-label="Error for the deepest skin at 96 clinics by training rounds: 5.0 days at 20 rounds, 3.1 at 50, 1.5 at 100 and 0.6 at 200."></svg>
+<p class="say" aria-live="polite"></p>
+<div class="ctl"><label>Stop after <output>20 rounds</output><input type="range" min="0" max="3" value="0" step="1"></label></div>
+<figcaption>Deepest skin tone, 96 clinics. The first point is the mean of 200 worlds, the others of 20.</figcaption>
+</figure>
+
+<div class="text">
+<p>At round 20 the lighter-skin error is already at 0.10 days. The chart everyone watches is flat, and flat looks like done. The people who still needed 180 more rounds aren’t on the chart.</p>
+<h2>Banks have the same problem</h2>
+<p>Think of a lender. Grow the safe loans quickly and the overall default rate falls, even while one corner of the book gets worse every month. Nobody lied. The mix changed. The way to catch it is dull: split the number by group before you celebrate it, and put the smallest group first.</p>
+<p>I now ask that of every average I’m shown, including mine. Who is inside it? And who would have to shout for it to move?</p>
+<p class="big">An average can improve because you helped people, or because you added people who were already fine.</p>
+<h2>What I got wrong</h2>
+<p>I wrote my predictions down before running anything. I expected that having only one clinic with those patients, out of twelve, would push the error past two days. It was 1.0. How many <em>other</em> clinics joined mattered more than I thought.</p>
+<h2>What this doesn’t prove</h2>
+<p>Nothing here is about real skin. The people, the treatment and the noise are invented, and the model has seven numbers. FLARE isn’t broken either: it does what the method says, and researchers already knew about the effect. What I added is a measurement of it in one case. The fix also has a price, because each clinic has to say how many patients of each type it saw.</p>
+</div>
+</main>
+<footer class="end">
+<div><h2>See the project</h2><p><a href="https://rebound-8xg.pages.dev">Open Rebound</a>, built for L’Oréal Brandstorm 2027 and still in progress.</p></div>
+<div><h2>Check it</h2><ul><li><a href="https://github.com/aleksarriola-max/rebound/blob/main/nvidia/MEDIDO.md">Every measurement</a></li><li><a href="https://github.com/aleksarriola-max/rebound/blob/main/nvidia/PREDICTIONS.md">The predictions, written first</a></li><li><a href="/blender/essay_marbles.py">How the marbles were made in Blender</a></li></ul></div>
+<div id="more"></div>
+</footer>
+<script src="/assets/js/big-essays.js"></script><script src="/essays/essay.js"></script>
+<script>
+(function(){
+  // from rebound/nvidia/MEDIDO.md, section 1
+  var N=[6,12,24,48,96],A=[.38,.27,.20,.14,.10],B=[.62,.70,1.82,3.55,4.98],F=[.63,.60,.58,.56,.56];
+  var f=document.getElementById('join'),d=f.querySelector('.dish'),r=f.querySelector('input'),o=f.querySelector('output'),v=f.querySelectorAll('.bars b'),w=f.querySelectorAll('.bars i'),say=f.querySelector('.say'),fix=f.querySelector('button'),on=false;
+  d.innerHTML=N.map(function(n){return '<img alt="" width="1000" height="560" src=m'+n+'.webp>'}).join('');
+  function draw(){var k=+r.value,b=on?F[k]:B[k];o.textContent=N[k]+' clinics';[].forEach.call(d.children,function(x,i){x.className=i===k?'on':''});
+    // the lighter-skin row is only measured the usual way
+    v[0].textContent=A[k].toFixed(2)+' days';v[1].textContent=b.toFixed(2)+' days';w[0].style.setProperty('--w',A[k]/5*100+'%');w[1].style.setProperty('--w',b/5*100+'%');fix.setAttribute('aria-pressed',on);
+    say.innerHTML=on?'Counted by their own patients, the three clinics are heard at any size.':k===0?'Six clinics, three of them green. Everyone is heard.':k===1?'Better for most people. A little worse for a few.':k===2?'The main number keeps improving. The other one has <b>almost tripled</b>.':k===3?'The best result so far, for the people who are easy to see.':'Almost four times better for most. <b>Eight times worse</b> for the rest.'}
+  r.addEventListener('input',draw);fix.onclick=function(){on=!on;draw()};draw();
+  var g=document.getElementById('stop'),s=g.querySelector('svg'),q=g.querySelector('input'),qo=g.querySelector('output'),qs=g.querySelector('.say'),X=[20,50,100,200],Y=[4.98,3.1,1.5,.6];
+  var px=function(x){return 60+(x-20)/180*860},py=function(y){return 280-y/5*230};
+  s.innerHTML='<line x1="60" x2="960" y1="280" y2="280" stroke="#3c4a42"/><path d="M'+X.map(function(x,i){return px(x)+' '+py(Y[i])}).join('L')+'" fill="none" stroke="#3fb27c" stroke-width="3"/>'+X.map(function(x,i){return '<circle cx="'+px(x)+'" cy="'+py(Y[i])+'" r="8" fill="#070a09" stroke="#3fb27c" stroke-width="3"/><text x="'+(px(x)+14)+'" y="'+(py(Y[i])-14)+'" fill="#eef4e7">'+Y[i].toFixed(1)+' days</text><text x="'+px(x)+'" y="308" fill="#b9c7bd" text-anchor="middle">'+x+'</text>'}).join('');
+  function stop(){var k=+q.value;qo.textContent=X[k]+' rounds';[].forEach.call(s.querySelectorAll('circle'),function(c,i){c.setAttribute('fill',i===k?'#e9b45c':'#070a09')});qs.innerHTML=['Stop here and they get a model that is <b>five days off</b>.','Better, and still three days off.','A day and a half off.','Now it works for them too.'][k]}
+  q.addEventListener('input',stop);stop();
+})();
+</script>
+</body>
+</html>
