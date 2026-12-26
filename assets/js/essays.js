@@ -1,6 +1,20 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 185,
+  "tag": "Finance",
+  "date": "December 26, 2026",
+  "title": "A Good Document for the Wrong Question",
+  "body": [
+   "Some funds hold US Treasury bills and exist as tokens on a blockchain. Token Station keeps a map of them: who holds the assets, who audits them, who issued what. On one fund, two things were missing. Nobody was on record as the auditor, and nobody was on record as the custodian, the company that actually keeps the assets.",
+   "Then a real filing turned up with a company’s name in it. It would have been easy to feel relieved and close both gaps.",
+   "The filing named the auditor. It said nothing about custody. So the system lets a reviewer accept it for the first question and refuses it for the second. The auditor gap closes. The custody gap stays open, exactly as loud as before.",
+   "I built that rule because I know how I read when I’m tired. I look for a document, I find one, it’s official, it’s about the right fund, and my brain files the whole thing under “solved.” The document wasn’t wrong. My question had changed while I was reading.",
+   "Now I try to write the question down before I open the PDF. It’s a small habit, and it’s embarrassing how often the answer turns out to be to something else."
+  ],
+  "project": "token-station"
+ },
+ {
   "id": 171,
   "tag": "AI Systems",
   "date": "December 25, 2026",

@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 25 Dec 2026 16:07:30 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 15:25:00 +0000</lastBuildDate>
+<item>
+<title>A Good Document for the Wrong Question</title>
+<link>https://aleksarriola-max.github.io/#essay-185</link>
+<guid isPermaLink="false">essay-185</guid>
+<category>Finance</category>
+<pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+<description>Some funds hold US Treasury bills and exist as tokens on a blockchain. Token Station keeps a map of them: who holds the assets, who audits them, who issued what. On one fund, two things were missing. Nobody was on record as the auditor, and nobody was on record as the custodian, the company that act</description>
+</item>
 <item>
 <title>Twenty People, One Reply Each</title>
 <link>https://aleksarriola-max.github.io/#essay-171</link>
