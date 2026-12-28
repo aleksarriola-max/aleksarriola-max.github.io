@@ -1,6 +1,20 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 186,
+  "tag": "Perspective",
+  "date": "December 28, 2026",
+  "title": "Retailers Never Count",
+  "body": [
+   "How many places have to repeat something before it’s true? For Perfume Passport I had to pick a number, because the catalogue has about six thousand perfumes and every fact in it carries a label.",
+   "The rule is this. A fact is “verified” if the house that makes the perfume says it, or if two independent sources from different sites agree. Shops never count, however many there are. If ten stores list the same notes, it usually means one of them wrote it and nine copied.",
+   "That rule costs a lot. More than ten thousand facts are marked “not verified,” and you can see the label on the page. It would look much better without it.",
+   "Before going further, I had 16 perfumes picked at random and checked fact by fact against their sources. Fifteen held up. One didn’t: its own house page supported only three of the nine notes we listed. It went back to being a draft.",
+   "I like that number more than a perfect one. Fifteen of sixteen tells me the method works and tells me where it breaks. “Trust us” would have told me neither."
+  ],
+  "project": "perfume-passport"
+ },
+ {
   "id": 185,
   "tag": "Finance",
   "date": "December 26, 2026",
