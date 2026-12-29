@@ -1,6 +1,19 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 172,
+  "tag": "Finance",
+  "date": "December 29, 2026",
+  "title": "The Receipt Comes Before the Verdict",
+  "body": [
+   "I built a tool that answers one narrow question: if I move from this fund to a cheaper one, when do I get my money back?",
+   "It would be easy to show a big green number. Instead it prints a receipt. The spread, the slippage, the fee on each side and the tax if you ask for it, each with its formula, its source and the date I read it. The verdict comes last, and it has names like “pays back,” “not within your plan” and “never.”",
+   "The rule I care about most is what happens when a line is missing. The tool doesn’t fill it with a reasonable guess. It writes “unknown” and marks the whole result incomplete. That looks worse on a screen. It’s also the only honest way to say that a cost exists and I couldn’t find it.",
+   "Most bad comparisons I’ve read aren’t wrong in the arithmetic. They leave a line out and don’t tell you. A total with a hole in it should look like a total with a hole in it."
+  ],
+  "project": "true-cost-switcher"
+ },
+ {
   "id": 186,
   "tag": "Perspective",
   "date": "December 28, 2026",
