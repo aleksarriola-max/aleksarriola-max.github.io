@@ -1,6 +1,19 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 173,
+  "tag": "AI Systems",
+  "date": "December 30, 2026",
+  "title": "Nomás Me Baño",
+  "body": [
+   "In Mexico, “nomás me baño” means “I’ll just take a shower.” If you have a fresh wound that has to stay dry, it’s a dangerous sentence.",
+   "When we read our test answers out loud to Vuelta, the speech recognition wrote it down as “no más me baño.” That looks like a no. No more showers. So a patient announcing a shower was being marked as someone who had understood.",
+   "The transcript had one extra space in it. Every word was spelled correctly, and no error appeared anywhere.",
+   "I speak Spanish and I still didn’t see it coming, because I had tested what people write and not what they say. We fixed that sentence. What stayed with me is the general version: a system can be tested in two languages and still only in one way of speaking them. The next one like this is probably in there right now, and I’ll only find it by reading more answers out loud."
+  ],
+  "project": "vuelta"
+ },
+ {
   "id": 172,
   "tag": "Finance",
   "date": "December 29, 2026",

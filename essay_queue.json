@@ -963,20 +963,20 @@
     "project": "true-cost-switcher"
   },
   {
-    "id": 187,
-    "category": "Finance",
-    "date_label": "",
-    "title": "A Price With Five Witnesses",
-    "body": "<p style=\"margin-bottom:1.4rem;\">BookSwap helps neighbors sell each other used books, and the first thing people want to know is what to charge. So I looked at real offers for three popular books in the exact same edition and condition.</p><p style=\"margin-bottom:1.4rem;\">For two of them I found five sellers each, enough to show a range. For the third I found three. The rule says five is the minimum, so the answer for that book is “not enough data,” with no “but it’s probably around.” Most books in the app get that same answer today.</p><p style=\"margin-bottom:1.4rem;\">It would be simple to fill the gap. Take the three prices, average them, put a dollar sign in front. Nobody would complain, because nobody could tell. A number on a screen looks the same whether it stands on three sellers or three hundred.</p><p style=\"margin-bottom:1.4rem;\">There was a second lesson in the same data. For one of the books, the price with shipping was more than three dollars above the listed price of about six. The number I could see easily was the wrong half of the story.</p><p style=\"margin-bottom:1.4rem;\">These were asking prices too, not sales. So the screen says “asking price,” because what someone hopes to get and what someone paid are two different facts.</p>",
-    "project": "bookswap"
-  },
-  {
     "id": 173,
     "category": "AI Systems",
     "date_label": "",
     "title": "Nomás Me Baño",
     "body": "<p style=\"margin-bottom:1.4rem;\">In Mexico, “nomás me baño” means “I’ll just take a shower.” If you have a fresh wound that has to stay dry, it’s a dangerous sentence.</p><p style=\"margin-bottom:1.4rem;\">When we read our test answers out loud to Vuelta, the speech recognition wrote it down as “no más me baño.” That looks like a no. No more showers. So a patient announcing a shower was being marked as someone who had understood.</p><p style=\"margin-bottom:1.4rem;\">The transcript had one extra space in it. Every word was spelled correctly, and no error appeared anywhere.</p><p style=\"margin-bottom:1.4rem;\">I speak Spanish and I still didn’t see it coming, because I had tested what people write and not what they say. We fixed that sentence. What stayed with me is the general version: a system can be tested in two languages and still only in one way of speaking them. The next one like this is probably in there right now, and I’ll only find it by reading more answers out loud.</p>",
     "project": "vuelta"
+  },
+  {
+    "id": 187,
+    "category": "Finance",
+    "date_label": "",
+    "title": "A Price With Five Witnesses",
+    "body": "<p style=\"margin-bottom:1.4rem;\">BookSwap helps neighbors sell each other used books, and the first thing people want to know is what to charge. So I looked at real offers for three popular books in the exact same edition and condition.</p><p style=\"margin-bottom:1.4rem;\">For two of them I found five sellers each, enough to show a range. For the third I found three. The rule says five is the minimum, so the answer for that book is “not enough data,” with no “but it’s probably around.” Most books in the app get that same answer today.</p><p style=\"margin-bottom:1.4rem;\">It would be simple to fill the gap. Take the three prices, average them, put a dollar sign in front. Nobody would complain, because nobody could tell. A number on a screen looks the same whether it stands on three sellers or three hundred.</p><p style=\"margin-bottom:1.4rem;\">There was a second lesson in the same data. For one of the books, the price with shipping was more than three dollars above the listed price of about six. The number I could see easily was the wrong half of the story.</p><p style=\"margin-bottom:1.4rem;\">These were asking prices too, not sales. So the screen says “asking price,” because what someone hopes to get and what someone paid are two different facts.</p>",
+    "project": "bookswap"
   },
   {
     "id": 188,
