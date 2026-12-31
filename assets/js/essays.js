@@ -1,6 +1,20 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 187,
+  "tag": "Finance",
+  "date": "December 31, 2026",
+  "title": "A Price With Five Witnesses",
+  "body": [
+   "BookSwap helps neighbors sell each other used books, and the first thing people want to know is what to charge. So I looked at real offers for three popular books in the exact same edition and condition.",
+   "For two of them I found five sellers each, enough to show a range. For the third I found three. The rule says five is the minimum, so the answer for that book is “not enough data,” with no “but it’s probably around.” Most books in the app get that same answer today.",
+   "It would be simple to fill the gap. Take the three prices, average them, put a dollar sign in front. Nobody would complain, because nobody could tell. A number on a screen looks the same whether it stands on three sellers or three hundred.",
+   "There was a second lesson in the same data. For one of the books, the price with shipping was more than three dollars above the listed price of about six. The number I could see easily was the wrong half of the story.",
+   "These were asking prices too, not sales. So the screen says “asking price,” because what someone hopes to get and what someone paid are two different facts."
+  ],
+  "project": "bookswap"
+ },
+ {
   "id": 173,
   "tag": "AI Systems",
   "date": "December 30, 2026",
