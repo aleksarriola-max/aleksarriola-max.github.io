@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 31 Dec 2026 16:54:05 +0000</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 17:00:01 +0000</lastBuildDate>
+<item>
+<title>One Hundred Times Too Good</title>
+<link>https://aleksarriola-max.github.io/#essay-188</link>
+<guid isPermaLink="false">essay-188</guid>
+<category>AI Systems</category>
+<pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+<description>The worst mistake in my tax tool was the kind that makes you happy. Orcen Tax takes a month of business figures and suggests ways to pay less. For the United States, the savings on the screen looked wonderful. They were also a hundred times too high. What bothers me isn’t the error. It’s that the co</description>
+</item>
 <item>
 <title>A Price With Five Witnesses</title>
 <link>https://aleksarriola-max.github.io/#essay-187</link>

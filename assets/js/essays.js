@@ -1,6 +1,20 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 188,
+  "tag": "AI Systems",
+  "date": "January 1, 2027",
+  "title": "One Hundred Times Too Good",
+  "body": [
+   "The worst mistake in my tax tool was the kind that makes you happy.",
+   "Orcen Tax takes a month of business figures and suggests ways to pay less. For the United States, the savings on the screen looked wonderful. They were also a hundred times too high.",
+   "What bothers me isn’t the error. It’s that the code had been public for months with it inside. A saving that comes out a hundred times too low gets caught the same afternoon, because a disappointing number makes you open the code. A pleasant one makes you show it to somebody.",
+   "Now the savings have to add up, line by line, to the total at the top, and the page says clearly that these are planning estimates with simplified rates and not a tax return.",
+   "I’ve read plenty about confirmation bias, and I always pictured it as something that happens to people with strong opinions. It turns out it also happens to anyone who wants their project to work. So I added a question to my list, and I ask it before the others: is this result something I wanted? If it is, it gets checked first."
+  ],
+  "project": "orcen-tax"
+ },
+ {
   "id": 187,
   "tag": "Finance",
   "date": "December 31, 2026",
