@@ -1,6 +1,20 @@
 /* Published essays, newest first. Maintained by publish_essay.py — do not hand-edit the JSON shape. */
 window.ESSAYS = [
  {
+  "id": 189,
+  "tag": "Finance",
+  "date": "January 2, 2027",
+  "title": "Every Purchase Moves the Price",
+  "body": [
+   "I learned market impact from a board game, and I had to build the game first.",
+   "In Mercado, you trade wood, clay, grain, fiber and metal on a small island. The price of each one is on the board. When you buy a unit, the price goes up by one. When you buy the next one, you pay the new price. If you need four, you aren’t buying four at today’s price. You’re buying one at today’s price and three at prices you created.",
+   "In class that idea has a name and a formula. In the game it has a face, because someone at the table is happy that you overpaid for metal.",
+   "There’s also a rule I’m fond of. Your first trade of each good in a round decides your direction. If you buy grain, you can’t sell grain until the next round. It stops people from buying and selling in circles, and it makes the first move mean something.",
+   "A quoted price is an offer for the next unit, not for all the ones you want. You can read that many times. You believe it when you run out of coins."
+  ],
+  "project": "mercado-bruma"
+ },
+ {
   "id": 188,
   "tag": "AI Systems",
   "date": "January 1, 2027",

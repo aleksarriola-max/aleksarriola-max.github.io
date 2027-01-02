@@ -6,7 +6,15 @@
 <description>Essays on AI systems, quantitative finance, and building at their intersection.</description>
 <language>en-us</language>
 <atom:link href="https://aleksarriola-max.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 01 Jan 2027 17:00:01 +0000</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 15:55:41 +0000</lastBuildDate>
+<item>
+<title>Every Purchase Moves the Price</title>
+<link>https://aleksarriola-max.github.io/#essay-189</link>
+<guid isPermaLink="false">essay-189</guid>
+<category>Finance</category>
+<pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+<description>I learned market impact from a board game, and I had to build the game first. In Mercado, you trade wood, clay, grain, fiber and metal on a small island. The price of each one is on the board. When you buy a unit, the price goes up by one. When you buy the next one, you pay the new price. If you nee</description>
+</item>
 <item>
 <title>One Hundred Times Too Good</title>
 <link>https://aleksarriola-max.github.io/#essay-188</link>

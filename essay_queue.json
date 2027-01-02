@@ -987,20 +987,20 @@
     "project": "orcen-tax"
   },
   {
-    "id": 174,
-    "category": "AI Systems",
-    "date_label": "",
-    "title": "The Bigger Model Lost",
-    "body": "<p style=\"margin-bottom:1.4rem;\">We had a small reader inside FARO, the agent that reads emails after a disaster. It made mistakes, so we tried the obvious thing. We asked the same questions to a model about 35 times larger.</p><p style=\"margin-bottom:1.4rem;\">It was better at some things. It noticed more messages about a death, and it understood double meanings about as well as ours. Then we counted the mistakes that could hurt somebody. On our 70 hardest messages, the small reader made 12. The large one made 21. We gave the large one a round of extra training and it made 22.</p><p style=\"margin-bottom:1.4rem;\">On real messages from past disasters, someone was hurt, sick or trapped in 70 of them. The small reader marked 64. The large one marked 45.</p><p style=\"margin-bottom:1.4rem;\">I don’t think this says small models are better. One round of training was probably too little, and ours had been taught exactly this job. What it says is that “larger” is not a result. If I had only looked at which one seemed smarter in a chat, I would have switched, and I’d have been proud of it.</p>",
-    "project": "faro"
-  },
-  {
     "id": 189,
     "category": "Finance",
     "date_label": "",
     "title": "Every Purchase Moves the Price",
     "body": "<p style=\"margin-bottom:1.4rem;\">I learned market impact from a board game, and I had to build the game first.</p><p style=\"margin-bottom:1.4rem;\">In Mercado, you trade wood, clay, grain, fiber and metal on a small island. The price of each one is on the board. When you buy a unit, the price goes up by one. When you buy the next one, you pay the new price. If you need four, you aren’t buying four at today’s price. You’re buying one at today’s price and three at prices you created.</p><p style=\"margin-bottom:1.4rem;\">In class that idea has a name and a formula. In the game it has a face, because someone at the table is happy that you overpaid for metal.</p><p style=\"margin-bottom:1.4rem;\">There’s also a rule I’m fond of. Your first trade of each good in a round decides your direction. If you buy grain, you can’t sell grain until the next round. It stops people from buying and selling in circles, and it makes the first move mean something.</p><p style=\"margin-bottom:1.4rem;\">A quoted price is an offer for the next unit, not for all the ones you want. You can read that many times. You believe it when you run out of coins.</p>",
     "project": "mercado-bruma"
+  },
+  {
+    "id": 174,
+    "category": "AI Systems",
+    "date_label": "",
+    "title": "The Bigger Model Lost",
+    "body": "<p style=\"margin-bottom:1.4rem;\">We had a small reader inside FARO, the agent that reads emails after a disaster. It made mistakes, so we tried the obvious thing. We asked the same questions to a model about 35 times larger.</p><p style=\"margin-bottom:1.4rem;\">It was better at some things. It noticed more messages about a death, and it understood double meanings about as well as ours. Then we counted the mistakes that could hurt somebody. On our 70 hardest messages, the small reader made 12. The large one made 21. We gave the large one a round of extra training and it made 22.</p><p style=\"margin-bottom:1.4rem;\">On real messages from past disasters, someone was hurt, sick or trapped in 70 of them. The small reader marked 64. The large one marked 45.</p><p style=\"margin-bottom:1.4rem;\">I don’t think this says small models are better. One round of training was probably too little, and ours had been taught exactly this job. What it says is that “larger” is not a result. If I had only looked at which one seemed smarter in a chat, I would have switched, and I’d have been proud of it.</p>",
+    "project": "faro"
   },
   {
     "id": 175,
